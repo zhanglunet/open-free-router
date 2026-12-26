@@ -40,11 +40,6 @@
       "availability": "unverified",
       "latency_ms": null,
       "reason": "服务器探测返回 HTTP 400"
-    },
-    "stepfun": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "服务器探测账户在该提供商没有可用额度，未能取得该模型的证据"
     }
   },
   "models": {
@@ -243,13 +238,6 @@
       "checked_at": "2026-12-26T07:15:03.258Z",
       "status": "http_400",
       "reason": "服务器探测返回 HTTP 400"
-    },
-    "stepfun/step-3.5-flash": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:03.593Z",
-      "status": "http_402",
-      "reason": "服务器探测账户在该提供商没有可用额度，未能取得该模型的证据"
     }
   }
 }

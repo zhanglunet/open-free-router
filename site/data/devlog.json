@@ -1,9 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T09:32:52.594Z",
+  "updated_at": "2026-12-26T09:39:04.807Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-26-默认清单去掉阶跃-stepfun",
+      "date": "2026-12-26",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "默认清单去掉阶跃 StepFun",
+      "summary": "阶跃官方定价页显示 step-3.5-flash 按用量收费，不是免费模型，所以移出默认清单，现在是 7 家、25 个。",
+      "items": [
+        "已经在本机配置了阶跃的用户不受影响，仍可用自己的密钥调用"
+      ]
+    },
     {
       "id": "2026-12-26-auto-free-新安装即可使用",
       "date": "2026-12-26",
