@@ -14,11 +14,11 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "src/open_free_router"))
+sys.path.insert(0, str(REPO / "src/open_free_router/experimental"))
 TESTS = Path(__file__).resolve().parent
 
 from sticky_sessions import (  # noqa: E402
-    StickySessionManager, HandoffGenerator)
+    StickySessionManager)
 
 NOW = 1000000.0
 T1 = 1000000.0 + 60       # 窗口内（60 秒后）
@@ -28,15 +28,10 @@ NEW = "deepseek/deepseek-chat（占位）"
 
 
 def full_chain():
-    """全链：绑定→粘住→批注发回→交接→切换→新粘性。"""
+    """全链：绑定→粘住→批注发回→切换→新粘性。"""
     led = StickySessionManager(now=NOW)
     led.bind(session_id="s-001", model=STICKY)
     sticky = led.resolve(session_id="s-001")
-    gen = HandoffGenerator()
-    handoff = gen.generate(from_model=STICKY, to_model=NEW,
-                           summary="用户讨论 X 方案（占位摘要）",
-                           key_topics=["X 方案（占位）", "边界条件（占位）"],
-                           turn_count=5)
     led.now = T1     # 批注发回后到 T1 仍在窗口内
     sticky_at_t1 = led.resolve(session_id="s-001")
     # 换模型：失效旧粘性，绑定新粘性
@@ -45,7 +40,7 @@ def full_chain():
     led.bind(session_id="s-001", model=NEW)
     new_sticky = led.resolve(session_id="s-001")
     return {"sticky": sticky, "sticky_at_t1": sticky_at_t1,
-            "handoff": handoff, "new_sticky": new_sticky}
+            "new_sticky": new_sticky}
 
 
 class TestAcceptance(unittest.TestCase):
@@ -58,12 +53,6 @@ class TestAcceptance(unittest.TestCase):
         run = full_chain()
         self.assertEqual(run["sticky"]["sticky_model"], STICKY)
         self.assertEqual(run["sticky_at_t1"]["sticky_model"], STICKY)
-
-    def test_handoff_coherent(self):
-        run = full_chain()
-        self.assertEqual(run["handoff"]["key_topics"],
-                         ["X 方案（占位）", "边界条件（占位）"])
-        self.assertEqual(run["handoff"]["to_model"], NEW)
 
     def test_new_sticky_bound(self):
         run = full_chain()
@@ -82,18 +71,6 @@ class TestFailureDrills(unittest.TestCase):
         led.bind(session_id="s-001", model=STICKY)
         out = led.resolve(session_id="s-001", model_available_fn=lambda m: False)
         self.assertIsNone(out)
-
-    def test_handoff_never_contains_original_text(self):
-        run = full_chain()
-        dumped = json.dumps(run["handoff"]).lower()
-        for word in ("api_key", "password", "sk-", "secret"):
-            self.assertNotIn(word, dumped, word)
-
-    def test_empty_topics_refused(self):
-        gen = HandoffGenerator()
-        with self.assertRaises(Exception):
-            gen.generate(from_model=STICKY, to_model=NEW, summary="s（占位）",
-                         key_topics=[], turn_count=1)
 
     def test_chain_rerun_green(self):
         """链复跑：T2+T3/T4 测试子进程复跑 exit 0。"""

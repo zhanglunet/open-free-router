@@ -126,6 +126,28 @@ class CredentialState:
     # Distinct models this slot was forbidden from, bounded by the escalation
     # threshold. Model IDs are already registry-public; no credential material.
     forbidden_models: list = field(default_factory=list)
+    # model -> [consecutive 429s that declared no wait, blocked until]. Kept per
+    # model: a busy model says nothing about the others on the same key.
+    rate_limits: dict = field(default_factory=dict)
+
+
+# Longest wait this router guesses on its own, and how long an unanswered 429
+# streak stays evidence after its wait ended.
+RATE_LIMIT_BACKOFF_CAP_SECONDS = 3600.0
+
+
+def _safe_rate_limits(value, now: float) -> dict:
+    """Drop malformed entries and streaks too old to mean anything."""
+    result = {}
+    if not isinstance(value, dict):
+        return result
+    for model, entry in value.items():
+        if not isinstance(entry, (list, tuple)) or len(entry) != 2:
+            continue
+        strikes, until = int(_safe_float(entry[0])), _safe_float(entry[1])
+        if strikes > 0 and until + RATE_LIMIT_BACKOFF_CAP_SECONDS > now:
+            result[str(model)[:256]] = [strikes, until]
+    return result
 
 
 def _safe_float(value, default: float = 0.0) -> float:
@@ -215,6 +237,7 @@ class ResilienceManager:
                 or state.forbidden_models
                 or state.quota
                 or state.last_success_at
+                or state.rate_limits
             ],
             "models": [
                 {"provider": provider, "model": model, **asdict(state)}
@@ -297,8 +320,9 @@ class ResilienceManager:
                     str(entry)[:256] for entry in item.get("forbidden_models", [])
                     if isinstance(entry, str)
                 ][:self.credential_forbidden_threshold]
+                rate_limits = _safe_rate_limits(item.get("rate_limits"), now)
                 active = state == "terminal" or (state == "cooldown" and until > now)
-                if active or quota or last_success_at or forbidden:
+                if active or quota or last_success_at or forbidden or rate_limits:
                     if not active:
                         state, until = "ready", 0.0
                     terminal = state == "terminal"
@@ -319,6 +343,7 @@ class ResilienceManager:
                             # A probe cannot survive the process that reserved it.
                             probe_in_flight=False,
                             forbidden_models=forbidden,
+                            rate_limits=rate_limits,
                         )
                     )
             models: dict[tuple[str, str], ModelState] = {}
@@ -373,6 +398,11 @@ class ResilienceManager:
                     credential.reason = ""
                     credential.cooldown_until = 0.0
                     self._persist_locked()
+                if (
+                    credential.state != "terminal"
+                    and now < credential.rate_limits.get(model, (0, 0.0))[1]
+                ):
+                    return False, "model_rate_limited"
 
             model_state = self._models.get((provider, model))
             if model_state and now < model_state.lockout_until:
@@ -503,8 +533,13 @@ class ResilienceManager:
                         state="cooldown", cooldown_until=now + delay, reason=decision.kind,
                         quota=current.quota if current else {},
                         last_success_at=current.last_success_at if current else 0.0,
+                        rate_limits=current.rate_limits if current else {},
                     )
                     changed = True
+                if retry_after <= 0 and self._credentials[key].state != "terminal":
+                    changed = self._extend_rate_limit(
+                        self._credentials[key], model, delay, now
+                    ) or changed
 
             if decision.model_lockout:
                 key = (provider, model)
@@ -517,6 +552,25 @@ class ResilienceManager:
                     changed = True
             if changed:
                 self._persist_locked()
+
+    @staticmethod
+    def _extend_rate_limit(
+        credential: CredentialState, model: str, base: float, now: float
+    ) -> bool:
+        """Double the wait while one model keeps answering 429 with no wait time.
+
+        A fixed guess retries an exhausted daily budget every minute. Repeats
+        are evidence the guess was short; a success or an old streak resets it.
+        """
+        limits = _safe_rate_limits(credential.rate_limits, now)
+        strikes, until = limits.get(model, (0, 0.0))
+        if now < until:
+            return False  # a concurrent duplicate, not a fresh refusal
+        cap = max(base, RATE_LIMIT_BACKOFF_CAP_SECONDS)
+        strikes = min(strikes + 1, 16)
+        limits[model] = [strikes, now + min(cap, base * 2 ** (strikes - 1))]
+        credential.rate_limits = limits
+        return True
 
     def record_success(
         self, provider: str, model: str, credential_slot: int = 0,
@@ -539,6 +593,8 @@ class ResilienceManager:
                 (provider, credential_slot), CredentialState()
             )
             credential.last_success_at = now
+            if credential.rate_limits.pop(model, None) is not None:
+                changed = True
             # A success is proof the credential works, including one that arrived
             # on a terminal slot's recovery probe. Clearing terminal here is what
             # lets a restored quota or a rotated key heal without an operator.
@@ -673,6 +729,9 @@ class ResilienceManager:
                     self._models.pop(key, None)
             else:
                 self._models.pop((provider, model), None)
+                for (name, _), credential in self._credentials.items():
+                    if name == provider:
+                        credential.rate_limits.pop(model, None)
             self._persist_locked()
 
     def snapshot(self) -> dict:

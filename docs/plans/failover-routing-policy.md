@@ -23,7 +23,7 @@
 | # | 信号 | kind | 转移动作 | 状态影响 | 理由 |
 |---|---|---|---|---|---|
 | 1 | 408 / 500 / 502 / 503 / 504 | `provider_unavailable` | 换下一个候选 | provider 失败计数 +1（`ResilienceManager.record_failure(provider_failure=True)`） | 上游服务挂了/网关坏了，是临时故障，换一家大概率能好 |
-| 2 | 429（普通限流文案） | `rate_limited` | 同候选等 `Retry-After` 重试 1 次（§2）；或换候选 | credential 冷却 60s（`credential_cooldown=True`） | 限流是暂时的；等一会儿或换一家都能解 |
+| 2 | 429（普通限流文案） | `rate_limited` | 同候选等 `Retry-After` 重试 1 次（§2）；或换候选 | credential 冷却 60s（`credential_cooldown=True`）；同一模型连续 429 逐次加长，见 §3.2 | 限流是暂时的；等一会儿或换一家都能解 |
 | 3 | 429（含 quota/credit/balance 措辞） | `quota_exhausted` | **换候选**（不等） | credential 冷却 480s（60s × 8，`QUOTA_COOLDOWN_SCALE`） | 措辞暗示额度见底，等几分钟没用；但措辞不可靠，不做永久判死 |
 | 4 | 连接失败 / 连接超时 | `transport_error` | 换下一个候选 | provider 失败计数 +1 | 到上游的路不通，换一家 |
 | 5 | 首字节超时（§2 默认 30s） | `transport_error` | 换下一个候选 | provider 失败计数 +1 | 首字节还没来，仍在首字节边界内，换候选安全 |
@@ -115,8 +115,8 @@ delay_n = min(backoff_cap_seconds, backoff_base_seconds * backoff_factor^(n-1))
 
 | 信号 | 动作 | 默认值 |
 |---|---|---|
-| 429 普通 | `cooldown` | 60s（`credential_cooldown`）；到期自动回 `ready` |
-| 429 quota 措辞 | `cooldown` | 480s（60 × 8） |
+| 429 普通 | `cooldown` | 60s（`credential_cooldown`）；到期自动回 `ready`。同一模型连续 429 且上游没给等待时间时，该模型在这个 Key 上的等待逐次翻倍（60s、120s、240s…），上限 1 小时，成功一次或间隔 1 小时后清零，期间 `can_attempt` 返回 `model_rate_limited`；同 Key 的其他模型不受影响 |
+| 429 quota 措辞 | `cooldown` | 480s（60 × 8），连续时同样逐次翻倍，上限 1 小时 |
 | 401 / 402 | `terminal` | **不是一扇单向门**：`terminal_since + 900s × 2^(terminal_failures-1)`（上限 8 倍 = 7200s）后放 1 个恢复探测；成功则复活——换了新 Key 不用人手工重置（`CLAUDE.md` "Never leave a one-way door"） |
 | 403 累计 | 3 个**不同**模型被拒 → `terminal`（`credential_forbidden_threshold`） | 单个模型被拒只锁模型（§3.3）；跨模型累计才定钥匙的罪 |
 | 同 provider 多 slot | 401 只 terminal 出错的 slot；其他 slot 照常用 | 钥匙是按 slot 隔离的，一把坏不连坐 |
@@ -259,8 +259,8 @@ failover:
 | 新鲜的数字观测 | 槽内 requests/tokens `remaining/limit` 取最小；eligible slots 取最大，只用于 cost；<0.10 按 §4.4 ×0.5 | 新观测更新排序；数值 0 是低分，不单靠数值创造新的 terminal 或无限封锁 |
 | 缺失/null | 中性 0.5；来源 never_measured（或未提供 runtime signal 时 missing_default）；不猜余额 | 收到新的有效观测 |
 | 过期、时间缺失/异常、未来时间观测 | 路由忽略数值，中性 0.5，保留 stale 来源；1800s 边界仍新鲜，>1800s 过期 | 收到时间有效的新观测；重置时间本身不能证明余额已经恢复 |
-| 普通 429 | 可解析 Retry-After 在 **0–120s（含端点）**时同候选只重试一次，占用总 attempt；无效/缺失或 >120s 切换；保留普通 credential cooldown 60s | 冷却到期；仅授权的同候选重试在已等待声明时间后绕过本次 cooldown |
-| quota 类 429 | 不做同候选等待重试；先可用备选槽，再候选；无声明等待时沿用 cooldown ×8（默认 480s），不永久判死 | 冷却到期；沿用现有 Retry-After 优先于默认冷却、结构化 reset 可延长等待的语义。新观测不会越过这道门 |
+| 普通 429 | 可解析 Retry-After 在 **0–120s（含端点）**时同候选只重试一次，占用总 attempt；无效/缺失或 >120s 切换；保留普通 credential cooldown 60s，同一模型连续 429 且无声明等待时该模型逐次翻倍，上限 1 小时 | 冷却到期；仅授权的同候选重试在已等待声明时间后绕过本次 cooldown |
+| quota 类 429 | 不做同候选等待重试；先可用备选槽，再候选；无声明等待时沿用 cooldown ×8（默认 480s），同一模型连续时逐次翻倍，上限 1 小时，不永久判死 | 冷却到期；沿用现有 Retry-After 优先于默认冷却、结构化 reset 可延长等待的语义。新观测不会越过这道门 |
 | 401 | 先同 provider 备选槽，耗尽后停止，不跨 provider | terminal 的有界恢复探测 |
 | 402 | 显式模型停止；虚拟模型可继续其他 provider | terminal 的有界恢复探测 |
 | context overflow | 只允许后续更大 context_window；没有更大模型直接返回 | model lockout 到期；不盲试相同或更小上下文 |

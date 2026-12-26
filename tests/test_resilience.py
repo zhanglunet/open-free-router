@@ -291,3 +291,65 @@ def test_half_open_allows_only_one_probe_under_concurrency():
         thread.join()
     assert sum(allowed for allowed, _ in results) == 1
     assert {reason for allowed, reason in results if not allowed} == {"provider_half_open_busy"}
+
+
+def test_repeated_429_without_a_declared_wait_backs_off_per_model():
+    manager = ResilienceManager()
+    limited = classify_failure(429, "Too many requests")
+    now, waits = 1_000.0, []
+    for _ in range(8):
+        manager.record_failure("p", "busy", limited, now=now)
+        manager.record_failure("p", "busy", limited, now=now + 1)  # concurrent duplicate
+        until = manager.snapshot()["credentials"]["p:slot-0"]["rate_limits"]["busy"][1]
+        waits.append(until - now)
+        assert manager.can_attempt("p", "busy", now=until - 1)[0] is False
+        assert manager.can_attempt("p", "busy", now=until) == (True, "ready")
+        now = until
+    assert waits == [60, 120, 240, 480, 960, 1920, 3600, 3600]
+
+
+def test_429_backoff_leaves_other_models_on_the_key_alone():
+    manager = ResilienceManager()
+    limited = classify_failure(429)
+    manager.record_failure("p", "busy", limited, now=100)
+    manager.record_failure("p", "busy", limited, now=160)
+    assert manager.can_attempt("p", "busy", now=221) == (False, "model_rate_limited")
+    assert manager.can_attempt("p", "idle", now=221) == (True, "ready")
+
+
+def test_429_backoff_resets_on_success_age_and_operator_reset():
+    limited = classify_failure(429)
+
+    def second_wait(between):
+        manager = ResilienceManager()
+        manager.record_failure("p", "m", limited, now=100)
+        now = between(manager)
+        manager.record_failure("p", "m", limited, now=now)
+        return manager.snapshot()["credentials"]["p:slot-0"]["rate_limits"]["m"][1] - now
+
+    assert second_wait(lambda m: 160) == 120
+    assert second_wait(lambda m: m.record_success("p", "m", now=160) or 170) == 60
+    assert second_wait(lambda m: m.reset("p", "m") or 160) == 60
+    assert second_wait(lambda m: 160 + 3600) == 60
+
+
+def test_declared_wait_is_used_as_is_and_never_escalates():
+    manager = ResilienceManager()
+    limited = classify_failure(429)
+    for now in (100, 110, 120):
+        manager.record_failure("p", "m", limited, retry_after=10, now=now)
+        assert manager.can_attempt("p", "m", now=now + 10) == (True, "ready")
+
+
+def test_429_backoff_survives_restart(tmp_path):
+    import time
+
+    path = tmp_path / "state.json"
+    manager = ResilienceManager(state_path=path)
+    now = time.time()
+    limited = classify_failure(429)
+    manager.record_failure("p", "m", limited, now=now - 61)
+    manager.record_failure("p", "m", limited, now=now)
+    restored = ResilienceManager(state_path=path)
+    assert restored.can_attempt("p", "m", now=now + 61) == (False, "model_rate_limited")
+    assert restored.can_attempt("p", "m", now=now + 121) == (True, "ready")

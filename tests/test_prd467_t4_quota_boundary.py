@@ -9,19 +9,20 @@ Ledger/Store 方法面封闭。零网络；全合成占位。
 import ast
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from open_free_router.quota_ledger import (  # noqa: E402
+from open_free_router.experimental.quota_ledger import (  # noqa: E402
     COMPLETION_RESERVE_DEFAULT, ERROR_CODES, QUOTA_COUNTER_LOST, QuotaLedger,
     QuotaLedgerError, WINDOW_SECONDS, count_key)
-from open_free_router.quota_ledger_store import (  # noqa: E402
+from open_free_router.experimental.quota_ledger_store import (  # noqa: E402
     QuotaLedgerStore)
 
 NOW = 1000000.0
 MODULES = ["quota_ledger.py", "quota_ledger_store.py"]
-SRC_ROUTER = Path(__file__).resolve().parents[1] / "src/open_free_router"
+SRC_ROUTER = Path(__file__).resolve().parents[1] / "src/open_free_router/experimental"
 
 
 def _imports_of(path: Path) -> set:
@@ -136,15 +137,15 @@ class TestBehaviorPins(unittest.TestCase):
             "can_dispatch_pool", "windows", "limits", "leases",
             "counter_lost", "completion_reserve",
             "observations_under_reserve"}, methods)
-        store = QuotaLedgerStore(Path(__file__).resolve().parents[1] / "src"
-                                 / "open_free_router" / "_probe_unused.db")
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        store = QuotaLedgerStore(Path(tmp.name) / "unused.db")
         store_methods = {n for n in dir(store) if not n.startswith("_")}
         self.assertLessEqual(store_methods,
                              {"checkpoint", "restore_into", "purge_dead",
                               "close", "db_path", "conn"},
                              store_methods)
         store.close()
-        (SRC_ROUTER / "_probe_unused.db").unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

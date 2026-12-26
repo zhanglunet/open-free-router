@@ -17,6 +17,7 @@ venv/
 # Config (may contain API keys)
 config.yaml
 registry.yaml
+registry.yaml.defaults-offered.json
 *.token
 .env
 .env.*

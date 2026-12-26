@@ -2,7 +2,7 @@
 """PRD-471/T4 测试（trend #2278 的 T4 环节）：粘性会话划界断言。
 运行：.venv/bin/python -m pytest tests/test_prd471_t4_sticky_boundary.py -q
 覆盖（T1 §3/§5 边界）：routing/failover/probe/executor/translate/BYOS 零导入
-+freellmapi 零符号+标准库-only+AST 零网络+交接零原文密钥+粘性立即失效+
++freellmapi 零符号+标准库-only+AST 零网络+粘性立即失效+
 schema 封闭。零网络；全合成占位。
 """
 import ast
@@ -12,9 +12,9 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/open_free_router"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/open_free_router/experimental"))
 from sticky_sessions import (  # noqa: E402
-    STICKY_WINDOW_SECONDS, StickyError, StickySessionManager, HandoffGenerator)
+    STICKY_WINDOW_SECONDS, StickyError, StickySessionManager)
 
 NOW = 1000000.0
 STICKY = "groq/llama（占位）"
@@ -42,7 +42,7 @@ def _code_names(path: Path) -> set:
 
 
 MODULES = ["sticky_sessions.py"]
-SRC_ROUTER = Path(__file__).resolve().parents[1] / "src/open_free_router"
+SRC_ROUTER = Path(__file__).resolve().parents[1] / "src/open_free_router/experimental"
 
 
 class TestBoundary(unittest.TestCase):
@@ -91,17 +91,6 @@ class TestBehaviorPins(unittest.TestCase):
         out = led.resolve(session_id="s-001",
                           model_available_fn=lambda m: False)
         self.assertIsNone(out)
-
-    def test_handoff_never_contains_original_text(self):
-        """交接说明不含用户原文与密钥（T4/T5 钉值）。"""
-        gen = HandoffGenerator()
-        out = gen.generate(from_model=STICKY, to_model="deepseek（占位）",
-                           summary="摘要（占位）",
-                           key_topics=["topic1（占位）", "topic2（占位）"],
-                           turn_count=3)
-        dumped = json.dumps(out).lower()
-        for word in ("api_key", "password", "sk-", "secret"):
-            self.assertNotIn(word, dumped, word)
 
     def test_sticky_window_closed(self):
         self.assertEqual(STICKY_WINDOW_SECONDS, 1800)
