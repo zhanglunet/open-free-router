@@ -75,15 +75,15 @@ def cmd_refresh(args):
 def cmd_merge_defaults(args):
     """Bring newer shipped defaults into an existing registry; preview by default."""
     from open_free_router.defaults_merge import (
-        OFFERED_FILE, load_offered, merge_defaults, save_offered, shipped_entries,
+        load_offered, merge_defaults, offered_path, save_offered, shipped_entries,
     )
     cfg = Config()
     if not cfg.registry_path.exists():
         print("No registry yet: the first `open-free-router serve` creates it from the current defaults.")
         return
-    offered_path = cfg.data_dir / OFFERED_FILE
+    history = offered_path(cfg.registry_path)
     try:
-        offered = load_offered(offered_path)
+        offered = load_offered(history)
     except ValueError as exc:
         print(f"✗ {exc}\n  Nothing was changed. Fix or remove that file, then run this again.")
         sys.exit(1)
@@ -114,7 +114,7 @@ def cmd_merge_defaults(args):
     if changed:
         merged.save(cfg.registry_path)
     if not args.evidence_only:
-        save_offered(offered_path, offered | shipped_entries(shipped))
+        save_offered(history, offered | shipped_entries(shipped))
     if changed:
         print("\n✔ registry updated (previous version kept as a .bak file)")
         print("  Restart `open-free-router serve`: a running one keeps the old list and can write it back.")

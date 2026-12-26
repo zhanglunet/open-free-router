@@ -20,7 +20,10 @@ from urllib.parse import urlsplit
 from open_free_router.evidence import FreeTierEvidence, _parse_time
 from open_free_router.registry import ModelInfo, ProviderConfig, Registry
 
-OFFERED_FILE = "defaults-offered.json"
+
+def offered_path(registry_path: Path) -> Path:
+    """History sits beside its registry: configs may share one data directory."""
+    return registry_path.with_name(f"{registry_path.name}.defaults-offered.json")
 
 
 def _key(provider: str, model: ModelInfo | None = None) -> str:

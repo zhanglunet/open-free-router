@@ -71,7 +71,7 @@ def test_preview_writes_nothing(install, capsys):
     before = (install.path / "registry.yaml").read_bytes()
     install.run(apply=False)
     assert (install.path / "registry.yaml").read_bytes() == before
-    assert not (install.path / "data" / "defaults-offered.json").exists()
+    assert not (install.path / "registry.yaml.defaults-offered.json").exists()
     assert "p/a" in capsys.readouterr().out
 
 
@@ -130,11 +130,23 @@ def test_shipped_evidence_never_vouches_for_another_service(install):
 
 def test_damaged_history_stops_instead_of_restoring_removed_models(install):
     install.write({"p": _provider([])}, {"p": _provider([{"id": "a"}])})
-    (install.path / "data").mkdir()
-    (install.path / "data" / "defaults-offered.json").write_text("{broken")
+    (install.path / "registry.yaml.defaults-offered.json").write_text("{broken")
     with pytest.raises(SystemExit):
         install.run()
     assert _ids(Registry.load(install.path / "registry.yaml")) == []
+
+
+def test_history_belongs_to_one_registry(install, monkeypatch):
+    # Two configs with the default, shared data_dir.
+    install.write({"p": _provider([])}, {"p": _provider([{"id": "a"}])})
+    install.run()
+    other = install.path / "other.yaml"
+    other.write_text(yaml.safe_dump({"p": _provider([])}))
+    config = install.path / "config-other.yaml"
+    config.write_text(yaml.safe_dump({"registry": str(other), "data_dir": str(install.path / "data")}))
+    monkeypatch.setenv("OPEN_FREE_ROUTER_CONFIG", str(config))
+    install.run()
+    assert _ids(Registry.load(other)) == ["a"]
 
 
 def test_real_template_merges_into_itself_without_changes(install, capsys):
