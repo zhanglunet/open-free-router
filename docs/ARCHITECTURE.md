@@ -31,7 +31,7 @@ flowchart LR
     DB[(usage.db)]
   end
 
-  subgraph U[10 家上游]
+  subgraph U[9 家上游]
     Providers[OpenRouter / NVIDIA NIM / Groq / Google AI Studio / ...]
   end
 

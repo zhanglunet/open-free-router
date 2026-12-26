@@ -13,7 +13,6 @@ import pytest
 
 from open_free_router.refresh_sources import (
     bigmodel_glm_coding,
-    deepseek,
     google_ai_studio,
     groq,
     nous,
@@ -28,7 +27,6 @@ DEFAULT_REGISTRY = Path(__file__).parents[1] / "src/open_free_router/registry.de
 
 ALLOWLISTED = {
     "bigmodel-glm-coding": bigmodel_glm_coding,
-    "deepseek": deepseek,
     "google-ai-studio": google_ai_studio,
     "groq": groq,
     "nvidia-nim": nvidia_nim,

@@ -247,36 +247,5 @@
       "updated_at": "2026-10-18",
       "confidence": "estimated"
     }
-  },
-  "deepseek": {
-    "zh_name": "DeepSeek 开放平台",
-    "organization": "深度求索 DeepSeek",
-    "region": "中国",
-    "background_zh": "深度求索提供的通用与推理模型 API 平台，以 DeepSeek Chat 和 Reasoner 系列为核心。",
-    "strengths_zh": [
-      "中文与代码任务",
-      "推理模型",
-      "OpenAI 兼容接口"
-    ],
-    "cautions_zh": "本项目最新状态未配置可用密钥；官方 API 并不等同于永久免费。",
-    "official_url": "https://api-docs.deepseek.com/",
-    "key_url": "https://platform.deepseek.com/",
-    "key_steps_zh": [
-      "注册 DeepSeek 开放平台账户",
-      "打开控制台的 API Keys 管理页面创建密钥",
-      "按量计费，充值后可用"
-    ],
-    "free_quota_zh": "官方 API 为付费按量计费（历史上有赠送额度活动）；并非永久免费，请留意余额。",
-    "free_tier": {
-      "has_free_tier": false,
-      "requests_per_day": null,
-      "tokens_per_minute": null,
-      "rate_limit_rpm": null,
-      "over_limit_behavior": "402",
-      "source": "docs/provider-profiles.json free_quota_zh",
-      "source_note_zh": "官方 API 为付费按量计费，并非永久免费；余额不足时返回 402，请留意余额。数值字段暂未收录公开可验证的确切数字，留空不编造；以各官方文档/控制台为准。",
-      "updated_at": "2026-10-18",
-      "confidence": "documented"
-    }
   }
 }
