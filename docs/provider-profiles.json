@@ -125,36 +125,6 @@
       "confidence": "estimated"
     }
   },
-  "nous": {
-    "zh_name": "Nous Research Inference",
-    "organization": "Nous Research",
-    "region": "美国",
-    "background_zh": "Nous Research 的模型与推理服务入口，本项目当前使用其免费后缀模型进行文本推理。",
-    "strengths_zh": [
-      "开放模型社区",
-      "免费模型入口",
-      "OpenAI 兼容调用"
-    ],
-    "cautions_zh": "免费模型容量和服务稳定性需以实时验证为准。",
-    "official_url": "https://nousresearch.com/",
-    "key_url": "https://portal.nousresearch.com/api-keys",
-    "key_steps_zh": [
-      "注册/登录 Nous Research Portal",
-      "打开 API Keys 页面创建密钥"
-    ],
-    "free_quota_zh": "Portal 提供免费额度与免费后缀模型；容量与稳定性以实测为准。",
-    "free_tier": {
-      "has_free_tier": true,
-      "requests_per_day": null,
-      "tokens_per_minute": null,
-      "rate_limit_rpm": null,
-      "over_limit_behavior": "unknown",
-      "source": "docs/provider-profiles.json free_quota_zh",
-      "source_note_zh": "Portal 提供免费额度与免费后缀模型；容量与稳定性以实测为准。数值字段暂未收录公开可验证的确切数字，留空不编造；以各官方文档/控制台为准。",
-      "updated_at": "2026-10-18",
-      "confidence": "estimated"
-    }
-  },
   "poolside": {
     "zh_name": "Poolside Inference",
     "organization": "Poolside",

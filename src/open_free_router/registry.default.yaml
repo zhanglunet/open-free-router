@@ -148,18 +148,6 @@ nvidia-nim:
       expires_at: '2027-03-26T00:00:00Z'
       terms_warning_zh: NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产
   prefix: nv
-nous:
-  upstream_url: https://inference-api.nousresearch.com/v1
-  auto_refresh: false
-  refresh_method: nous_api
-  api_key: ''
-  models:
-  - id: solar-mini-4-5:free
-    upstream_id: upstage/solar-mini-4-5:free
-    context_window: 524288
-    reasoning: true
-    tool_calling: true
-  prefix: ns
 poolside:
   upstream_url: https://inference.poolside.ai/v1
   auto_refresh: true

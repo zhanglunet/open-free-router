@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T09:39:04.807Z",
+  "updated_at": "2026-12-26T11:12:52.707Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-26-默认清单去掉-nous",
+      "date": "2026-12-26",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "默认清单去掉 Nous",
+      "summary": "Nous 唯一的免费模型要求请求带归属标签 tags，官方接口文档没有说明第三方客户端该填什么，所以从默认清单去掉。",
+      "items": [
+        "默认清单现在是 6 家、24 个模型",
+        "不冒用 Hermes Agent 的标签去绕过检查",
+        "本机已有的 Nous 配置不会被改动，刷新功能保留"
+      ]
+    },
     {
       "id": "2026-12-26-默认清单去掉阶跃-stepfun",
       "date": "2026-12-26",
