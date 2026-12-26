@@ -32,7 +32,7 @@ jobs:
           node-version: "22"
 
       - name: Fetch the deployed catalog
-        run: curl -fsS --max-time 30 https://oaf.asia/data/catalog.json -o deployed.json
+        run: curl -fsS --max-time 30 https://open-free-router.zhanglu-net.workers.dev/data/catalog.json -o deployed.json
 
       - name: Check age and shape
         # The threshold is deliberately looser than the build gate's 7 days: a
@@ -65,7 +65,7 @@ jobs:
         # worker/probe.js now degrades it correctly, so the visible symptom is
         # everything reading 待验证 rather than anything looking broken.
         run: |
-          curl -fsS --max-time 30 https://oaf.asia/api/health -o health.json
+          curl -fsS --max-time 30 https://open-free-router.zhanglu-net.workers.dev/api/health -o health.json
           node -e '
             const health = require("./health.json");
             const asOf = Date.parse(health.provider_probe_as_of ?? "");

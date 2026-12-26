@@ -3,12 +3,9 @@
   "name": "open-free-router",
   "main": "./worker/index.js",
   "compatibility_date": "2026-08-01",
-  "routes": [
-    {
-      "pattern": "oaf.asia",
-      "custom_domain": true
-    }
-  ],
+  // 站点只有这一个地址：open-free-router.zhanglu-net.workers.dev。
+  // 以后加 routes 时这一行也要留着，否则部署会把 workers.dev 关掉。
+  "workers_dev": true,
   "assets": {
     "directory": "./web",
     "binding": "ASSETS",

@@ -10,7 +10,7 @@ import {
 } from "../worker/benchmarks.js";
 
 function request(token) {
-  return new Request("https://oaf.asia/api/internal/benchmarks", token ? { headers: { Authorization: `Bearer ${token}` } } : {});
+  return new Request("https://open-free-router.zhanglu-net.workers.dev/api/internal/benchmarks", token ? { headers: { Authorization: `Bearer ${token}` } } : {});
 }
 
 test("internal benchmark authorization fails closed", () => {

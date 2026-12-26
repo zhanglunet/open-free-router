@@ -47,4 +47,4 @@ Logo 由开放门廊、中心路由节点和三条模型航路组成。外轮廓
 4. 强调本地控制、凭据隔离和用户选择权。
 5. 保留原始项目来源与 MIT License 署名。
 
-完整视觉示例和可下载资产见 [`/brand/`](https://oaf.asia/brand/)。
+完整视觉示例和可下载资产见 [`/brand/`](https://open-free-router.zhanglu-net.workers.dev/brand/)。

@@ -8,10 +8,10 @@
   <meta name="description" content="模力自由港完整安装指南：一键安装、Codex CLI、Codex 客户端、免费大模型配置与完整 API。">
   <meta property="og:title" content="安装与使用指南 · 模力自由港">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:url" content="https://oaf.asia/guide/">
+  <meta property="og:url" content="https://open-free-router.zhanglu-net.workers.dev/guide/">
   <meta property="og:type" content="website">
   <meta property="og:description" content="一键安装并把已验证免费大模型接入 Codex CLI 与客户端。">
-  <meta property="og:image" content="https://oaf.asia/assets/brand/og-modelport.jpg">
+  <meta property="og:image" content="https://open-free-router.zhanglu-net.workers.dev/assets/brand/og-modelport.jpg">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>安装与使用指南 · 模力自由港</title>
   <link rel="icon" type="image/png" href="/assets/brand/favicon.png">
@@ -45,10 +45,10 @@
       <div class="code-card"><div><span>npm：安装并运行体检</span><button data-copy="install-npm">复制</button></div><pre id="install-npm"><code>npm install -g open-free-router
 open-free-router doctor</code></pre></div>
       <div class="code-card"><div><span>推荐：下载、检查、安装</span><button data-copy="install-safe">复制</button></div><pre id="install-safe"><code>f=$(mktemp)
-curl -fsSLo "$f" https://oaf.asia/install.sh
+curl -fsSLo "$f" https://open-free-router.zhanglu-net.workers.dev/install.sh
 less "$f"
 bash "$f" --codex --auto-discovery</code></pre></div>
-      <div class="code-card"><div><span>快捷：安装、配置 Codex 并启用模型雷达</span><button data-copy="install-one">复制</button></div><pre id="install-one"><code>curl -fsSL https://oaf.asia/install.sh | bash -s -- --codex --auto-discovery</code></pre></div>
+      <div class="code-card"><div><span>快捷：安装、配置 Codex 并启用模型雷达</span><button data-copy="install-one">复制</button></div><pre id="install-one"><code>curl -fsSL https://open-free-router.zhanglu-net.workers.dev/install.sh | bash -s -- --codex --auto-discovery</code></pre></div>
       <div class="steps"><article><b>1</b><h3>配置密钥</h3><pre><code>open-free-router setup</code></pre><p>逐个填写已有供应商的 Key；可跳过暂时不用的供应商。</p></article><article><b>2</b><h3>启动全部服务</h3><pre><code>open-free-router serve</code></pre><p>同时启动代理 8337、管理页 9057 和定时发现任务。</p></article><article><b>3</b><h3>检查健康状态</h3><pre><code>curl http://127.0.0.1:8337/health</code></pre><p>端口已占用通常表示服务已经启动，不要重复运行。</p></article></div>
     </section>
 
@@ -295,7 +295,7 @@ open-free-router sync --agent codex</code></pre></div>
 
     <section class="guide-section" id="api">
       <header><p class="eyebrow"><span></span> API SURFACE</p><h2>程序提供的接口</h2><p>推理接口只监听本机并要求 Bearer Token；网站目录 API 不包含上游凭据。</p></header>
-      <div class="api-table"><div><b>GET</b><code>/health</code><span>本地代理健康检查</span></div><div><b>GET</b><code>/v1/models</code><span>可用模型目录（Codex / Claude Code 自动发现）</span></div><div><b>POST</b><code>/v1/chat/completions</code><span>OpenAI Chat Completions</span></div><div><b>POST</b><code>/v1/responses</code><span>Codex Responses API 兼容层</span></div><div><b>POST</b><code>/v1/messages</code><span>Anthropic Messages 兼容层（Claude Code）</span></div><div><b>POST</b><code>/v1/messages/count_tokens</code><span>输入 token 本地估算</span></div><div><b>POST</b><code>/v1/completions</code><span>传统文本补全</span></div><div><b>POST</b><code>/v1/embeddings</code><span>向量接口透传</span></div><div><b>GET/POST</b><code>/api/resilience[/reset]</code><span>脱敏三层保护状态与精确重置（需代理 token）</span></div><div><b>GET</b><code>/api/routes[/ID]</code><span>有界脱敏路由决策历史与单次详情</span></div><div><b>GET</b><code>/api/metrics</code><span>本机成功率、延迟、Fallback 与 Token 聚合</span></div><div><b>GET</b><code>/api/metrics/export</code><span>安全 JSON / CSV 指标导出</span></div><div><b>GET/POST</b><code>:9057/api/probe</code><span>实时可用性探测（POST 需仪表盘 token）</span></div><div><b>STDIO</b><code>open-free-router mcp</code><span>MCP JSON-RPC：默认 8 个、显式开启后 10 个工具</span></div><div><b>GET</b><code>https://oaf.asia/api/install</code><span>一键安装清单与后续命令</span></div><div><b>GET</b><code>https://oaf.asia/api/catalog</code><span>脱敏正式模型、状态与候选</span></div><div><b>GET</b><code>https://oaf.asia/api/discovery</code><span>持续发现候选快照</span></div></div>
+      <div class="api-table"><div><b>GET</b><code>/health</code><span>本地代理健康检查</span></div><div><b>GET</b><code>/v1/models</code><span>可用模型目录（Codex / Claude Code 自动发现）</span></div><div><b>POST</b><code>/v1/chat/completions</code><span>OpenAI Chat Completions</span></div><div><b>POST</b><code>/v1/responses</code><span>Codex Responses API 兼容层</span></div><div><b>POST</b><code>/v1/messages</code><span>Anthropic Messages 兼容层（Claude Code）</span></div><div><b>POST</b><code>/v1/messages/count_tokens</code><span>输入 token 本地估算</span></div><div><b>POST</b><code>/v1/completions</code><span>传统文本补全</span></div><div><b>POST</b><code>/v1/embeddings</code><span>向量接口透传</span></div><div><b>GET/POST</b><code>/api/resilience[/reset]</code><span>脱敏三层保护状态与精确重置（需代理 token）</span></div><div><b>GET</b><code>/api/routes[/ID]</code><span>有界脱敏路由决策历史与单次详情</span></div><div><b>GET</b><code>/api/metrics</code><span>本机成功率、延迟、Fallback 与 Token 聚合</span></div><div><b>GET</b><code>/api/metrics/export</code><span>安全 JSON / CSV 指标导出</span></div><div><b>GET/POST</b><code>:9057/api/probe</code><span>实时可用性探测（POST 需仪表盘 token）</span></div><div><b>STDIO</b><code>open-free-router mcp</code><span>MCP JSON-RPC：默认 8 个、显式开启后 10 个工具</span></div><div><b>GET</b><code>https://open-free-router.zhanglu-net.workers.dev/api/install</code><span>一键安装清单与后续命令</span></div><div><b>GET</b><code>https://open-free-router.zhanglu-net.workers.dev/api/catalog</code><span>脱敏正式模型、状态与候选</span></div><div><b>GET</b><code>https://open-free-router.zhanglu-net.workers.dev/api/discovery</code><span>持续发现候选快照</span></div></div>
     </section>
 
     <section class="guide-section troubleshooting"><header><p class="eyebrow"><span></span> TROUBLESHOOTING</p><h2>常见问题</h2></header><details><summary>Address already in use</summary><p>8337 已被占用通常表示 open-free-router 已经运行。先执行 <code>lsof -nP -iTCP:8337 -sTCP:LISTEN</code>，不要启动第二个实例。</p></details><details><summary>模型出现在列表里，但工具调用失败</summary><p>“可见”不等于“工具已验证”。模型雷达会分别显示推理和工具能力；自动发现接入默认不会宣称工具调用已验证。</p></details><details><summary>Codex 看不到第三方 provider</summary><p>provider 必须放在用户级 profile，不能放项目级 .codex/config.toml。重新执行 <code>open-free-router sync --agent codex</code>，并用 <code>codex --profile open-free-router</code> 启动。</p></details></section>

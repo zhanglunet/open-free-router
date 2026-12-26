@@ -134,7 +134,7 @@ function requestFor(provider, model, credential, signal) {
   };
   if (credential) headers.Authorization = `Bearer ${credential}`;
   if (provider.id === "openrouter") {
-    headers["HTTP-Referer"] = "https://oaf.asia/";
+    headers["HTTP-Referer"] = "https://open-free-router.zhanglu-net.workers.dev/";
     headers["X-Title"] = "FreeModel Port server probe";
   }
   return [

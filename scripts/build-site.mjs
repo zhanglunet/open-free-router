@@ -250,7 +250,7 @@ if (!freshness.ok) {
   throw new Error(`公开目录数据新鲜度校验失败：\n  - ${freshness.errors.join("\n  - ")}`);
 }
 
-for (const marker of ["免费大模型", "真实实测", "本地优先", "复制朋友圈文案", "https://oaf.asia/"]) {
+for (const marker of ["免费大模型", "真实实测", "本地优先", "复制朋友圈文案", "https://open-free-router.zhanglu-net.workers.dev/"]) {
   if (!storyHtml.includes(marker) && !storyJs.includes(marker)) {
     throw new Error(`Generated recommendation story is missing required content: ${marker}`);
   }
@@ -267,7 +267,7 @@ for (const route of ["/", "/models/", "/status/", "/validation/", "/benchmarks/"
 for (const marker of ["页面关系结构", "全部页面链接", "推荐路径", "15 PAGES"]) {
   if (!sitemapHtml.includes(marker)) throw new Error(`Generated site map is missing required content: ${marker}`);
 }
-if ((sitemapXml.match(/<url>/g) || []).length !== 15 || !robotsTxt.includes("https://oaf.asia/sitemap.xml")) {
+if ((sitemapXml.match(/<url>/g) || []).length !== 15 || !robotsTxt.includes("https://open-free-router.zhanglu-net.workers.dev/sitemap.xml")) {
   throw new Error("Machine-readable sitemap and robots.txt must expose all 15 public pages");
 }
 for (const marker of ["模型评测", "任务适配分", "Artificial Analysis", "不从图片猜分", "35%", "25%", "30%", "10%"]) {
