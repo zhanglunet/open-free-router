@@ -1,347 +1,347 @@
 {
-  "as_of": "2026-10-31T10:15:02.720Z",
+  "as_of": "2026-12-26T07:45:02.382Z",
   "method": "Cloudflare 服务器端最小请求探测快照，经公开只读接口 /api/status 取回；不保留任何凭据。仅 available 原样通过，其余一律降级为 unverified，避免把一次采样的限流或未覆盖当成提供商故障发布。",
   "model_evidence": {
-    "covered": 0,
+    "covered": 39,
     "total": 40
   },
   "providers": {
-    "google-ai-studio": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "groq": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "nvidia-nim": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "openrouter": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "poolside": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "sensenova": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
     "bigmodel-glm-coding": {
       "availability": "unverified",
       "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "reason": "服务器尚未配置该提供商的专用 API Key"
     },
     "deepseek": {
       "availability": "unverified",
       "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "reason": "服务器凭据无效或没有访问权限"
+    },
+    "google-ai-studio": {
+      "availability": "available",
+      "latency_ms": 1317,
+      "reason": "Cloudflare 服务器已验证 1/2 个模型可用"
+    },
+    "groq": {
+      "availability": "available",
+      "latency_ms": 77,
+      "reason": "Cloudflare 服务器已验证 2/6 个模型可用"
     },
     "nous": {
       "availability": "unverified",
       "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "nvidia-nim": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "reason": "服务器探测返回 HTTP 410"
     },
     "opencode-zen-free": {
       "availability": "unverified",
       "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "reason": "服务器探测返回 HTTP 400"
+    },
+    "openrouter": {
+      "availability": "available",
+      "latency_ms": 824,
+      "reason": "Cloudflare 服务器已验证 1/9 个模型可用"
+    },
+    "poolside": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "reason": "服务器探测返回 HTTP 400"
+    },
+    "sensenova": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "reason": "服务器探测返回 HTTP 400"
     },
     "stepfun": {
       "availability": "unverified",
       "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "reason": "服务器探测账户在该提供商没有可用额度，未能取得该模型的证据"
     }
   },
   "models": {
-    "google-ai-studio/gemini-2.5-flash": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "google-ai-studio/gemini-2.5-pro": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "groq/llama-3.3-70b": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "groq/llama-3.1-8b": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "groq/compound": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "groq/compound-mini": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "groq/gpt-oss-20b": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "groq/gpt-oss-120b": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "nvidia-nim/minimax-m3": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "nvidia-nim/nemotron-3-ultra": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "nvidia-nim/step-3.7-flash": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "nvidia-nim/glm-5.2": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "nvidia-nim/deepseek-v4-flash": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "openrouter/nemotron-3-ultra:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "openrouter/ling-3.0-flash:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "openrouter/gemma-4-26b:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "openrouter/gemma-4-31b:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "openrouter/nemotron-3-super:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "openrouter/north-mini-code:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "openrouter/nemotron-3-nano-r:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "openrouter/nemotron-3-nano:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "openrouter/gpt-oss-20b:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "poolside/laguna-s:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "poolside/laguna-xs:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "sensenova/v4-flash": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "sensenova/glm-5.2": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
     "bigmodel-glm-coding/glm-5.2": {
       "availability": "unverified",
       "latency_ms": null,
       "checked_at": "",
       "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "reason": "本次快照未覆盖该模型"
     },
     "bigmodel-glm-coding/glm-5": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:45:02.382Z",
+      "status": "no_server_credential",
+      "reason": "服务器尚未配置该提供商的专用 API Key"
     },
     "deepseek/deepseek-chat": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:15:03.258Z",
+      "status": "http_401",
+      "reason": "服务器凭据无效或没有访问权限"
     },
     "deepseek/deepseek-reasoner": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:45:02.382Z",
+      "status": "http_401",
+      "reason": "服务器凭据无效或没有访问权限"
+    },
+    "google-ai-studio/gemini-2.5-flash": {
+      "availability": "available",
+      "latency_ms": 1317,
+      "checked_at": "2026-12-26T07:30:01.814Z",
+      "status": "http_200",
+      "reason": "Cloudflare 服务器最小请求实测成功"
+    },
+    "google-ai-studio/gemini-2.5-pro": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:02.382Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "groq/llama-3.3-70b": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:30:01.814Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "groq/llama-3.1-8b": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:02.382Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "groq/compound": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:30:01.814Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "groq/compound-mini": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:02.382Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "groq/gpt-oss-20b": {
+      "availability": "available",
+      "latency_ms": 77,
+      "checked_at": "2026-12-26T07:30:01.814Z",
+      "status": "http_200",
+      "reason": "Cloudflare 服务器最小请求实测成功"
+    },
+    "groq/gpt-oss-120b": {
+      "availability": "available",
+      "latency_ms": 440,
+      "checked_at": "2026-12-26T07:45:02.743Z",
+      "status": "http_200",
+      "reason": "Cloudflare 服务器最小请求实测成功"
     },
     "nous/ling-3.0-flash:free": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:15:03.258Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
     },
     "nous/step-3.7-flash:free": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:45:02.743Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "nvidia-nim/minimax-m3": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:30:01.814Z",
+      "status": "http_410",
+      "reason": "服务器探测返回 HTTP 410"
+    },
+    "nvidia-nim/nemotron-3-ultra": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:02.743Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "nvidia-nim/step-3.7-flash": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:30:03.131Z",
+      "status": "http_410",
+      "reason": "服务器探测返回 HTTP 410"
+    },
+    "nvidia-nim/glm-5.2": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:02.743Z",
+      "status": "http_410",
+      "reason": "服务器探测返回 HTTP 410"
+    },
+    "nvidia-nim/deepseek-v4-flash": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:30:03.131Z",
+      "status": "http_410",
+      "reason": "服务器探测返回 HTTP 410"
     },
     "opencode-zen-free/big-pickle": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:45:02.743Z",
+      "status": "http_429",
+      "reason": "提供商对服务器探测请求限流"
     },
     "opencode-zen-free/mimo-v2.5-free": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:30:06.819Z",
+      "status": "http_400",
+      "reason": "服务器探测返回 HTTP 400"
     },
     "opencode-zen-free/north-mini-code-free": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:45:03.183Z",
+      "status": "http_400",
+      "reason": "服务器探测返回 HTTP 400"
     },
     "opencode-zen-free/nemotron-3-ultra-free": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:30:06.819Z",
+      "status": "http_400",
+      "reason": "服务器探测返回 HTTP 400"
     },
     "opencode-zen-free/deepseek-v4-flash-free": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:45:03.183Z",
+      "status": "http_400",
+      "reason": "服务器探测返回 HTTP 400"
     },
     "opencode-zen-free/ling-3.0-flash-free": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:30:06.819Z",
+      "status": "http_400",
+      "reason": "服务器探测返回 HTTP 400"
     },
     "opencode-zen-free/laguna-s-2.1-free": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:45:03.183Z",
+      "status": "http_400",
+      "reason": "服务器探测返回 HTTP 400"
+    },
+    "openrouter/nemotron-3-ultra:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:15:02.434Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "openrouter/ling-3.0-flash:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:03.183Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "openrouter/gemma-4-26b:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:15:02.434Z",
+      "status": "http_429",
+      "reason": "提供商对服务器探测请求限流"
+    },
+    "openrouter/gemma-4-31b:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:03.183Z",
+      "status": "http_429",
+      "reason": "提供商对服务器探测请求限流"
+    },
+    "openrouter/nemotron-3-super:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:15:02.434Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "openrouter/north-mini-code:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:03.593Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "openrouter/nemotron-3-nano-r:free": {
+      "availability": "available",
+      "latency_ms": 824,
+      "checked_at": "2026-12-26T07:15:02.434Z",
+      "status": "http_200",
+      "reason": "Cloudflare 服务器最小请求实测成功"
+    },
+    "openrouter/nemotron-3-nano:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:03.593Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "openrouter/gpt-oss-20b:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:15:03.258Z",
+      "status": "http_404",
+      "reason": "模型或接口在提供商侧不存在"
+    },
+    "poolside/laguna-s:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:03.593Z",
+      "status": "http_400",
+      "reason": "服务器探测返回 HTTP 400"
+    },
+    "poolside/laguna-xs:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:15:03.258Z",
+      "status": "http_400",
+      "reason": "服务器探测返回 HTTP 400"
+    },
+    "sensenova/v4-flash": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:03.593Z",
+      "status": "http_400",
+      "reason": "服务器探测返回 HTTP 400"
+    },
+    "sensenova/glm-5.2": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:15:03.258Z",
+      "status": "http_400",
+      "reason": "服务器探测返回 HTTP 400"
     },
     "stepfun/step-3.5-flash": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
+      "checked_at": "2026-12-26T07:45:03.593Z",
+      "status": "http_402",
+      "reason": "服务器探测账户在该提供商没有可用额度，未能取得该模型的证据"
     }
   }
 }
