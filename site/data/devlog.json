@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T08:46:52.187Z",
+  "updated_at": "2026-12-26T09:32:52.594Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-26-auto-free-新安装即可使用",
+      "date": "2026-12-26",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "auto/free 新安装即可使用",
+      "summary": "默认清单为 19 个模型补上官方免费证明，新安装只要填好对应提供商的 Key，就能用 auto/free 选到模型。",
+      "items": [
+        "没填 Key 的提供商不再占用候选名额，auto 等虚拟模型同样受益",
+        "刷新模型清单后，免费证明不再丢失",
+        "更正安装说明：源码仓库是公开的，不需要 GitHub 权限"
+      ]
+    },
     {
       "id": "2026-12-26-默认清单去掉两家付费接口",
       "date": "2026-12-26",

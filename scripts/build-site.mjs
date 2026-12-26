@@ -71,7 +71,7 @@ for (const marker of [
   "Codex CLI", "Codex 客户端", "一键安装", "/v1/responses", "discover --test --adopt",
   "Claude Code", "Kimi CLI", "OpenClaw", "WorkBuddy", "/v1/messages",
   "MCP", "sync --agent claude", "如何获取 API Key", "protocols [--json]",
-  "默认 8 个工具", "当前需要仓库读取权限",
+  "默认 8 个工具",
 ]) {
   if (!guideHtml.includes(marker)) {
     throw new Error(`Generated guide is missing required content: ${marker}`);

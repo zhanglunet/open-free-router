@@ -12,7 +12,7 @@ import logging
 import math
 from typing import Iterable
 
-from open_free_router.costing import CostConfig, cost_factor, excluded_by_cost
+from open_free_router.costing import CostConfig, cost_factor, credential_slots, excluded_by_cost
 from open_free_router.failover import bounded_bool as _policy_bool
 from open_free_router.failover import bounded_number as _policy_number
 from open_free_router.latency import (
@@ -434,6 +434,21 @@ class RoutePlanner:
                     rejected.append({"model": target.canonical_id, "reason": reason})
                 else:
                     kept.append(target)
+            # The list is cut to max_attempts below, so providers without a
+            # key must not take slots from ones that can be tried. With no
+            # configured provider at all, keep them: the executor turns that
+            # into the "run setup" error.
+            configured = [
+                target for target in kept
+                if target.provider.auth_mode == "none" or credential_slots(target.provider)
+            ]
+            if configured:
+                ready = {id(target) for target in configured}
+                rejected.extend(
+                    {"model": target.canonical_id, "reason": "credential_missing"}
+                    for target in kept if id(target) not in ready
+                )
+                kept = configured
             candidates = kept
 
         scores: tuple[CandidateScore, ...] = ()

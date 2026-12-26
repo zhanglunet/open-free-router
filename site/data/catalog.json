@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T08:52:10+00:00",
+  "generated_at": "2026-12-26T09:32:52+00:00",
   "status_as_of": "2026-12-26T07:45:02.382Z",
   "status_note": "Availability is the latest safe smoke-test snapshot, not an SLA. Capability score compares declared features only, not model intelligence. Free-tier claims require unexpired evidence; expired evidence is review_required.",
   "provider_count": 8,
@@ -62,10 +62,15 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://aistudio.google.com/docs/pricing",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "免费层的输入输出可能被 Google 用于改进产品；每日请求上限以 AI Studio 显示为准",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "gemini-3.5-flash-lite",
@@ -87,10 +92,15 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://aistudio.google.com/docs/pricing",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "免费层的输入输出可能被 Google 用于改进产品；每日请求上限以 AI Studio 显示为准",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "gemini-3.1-flash-lite",
@@ -112,10 +122,15 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://aistudio.google.com/docs/pricing",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "免费层的输入输出可能被 Google 用于改进产品；每日请求上限以 AI Studio 显示为准",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         }
       ],
       "profile": {
@@ -186,10 +201,15 @@
           "speed_tier_zh": "快",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://console.groq.com/docs/rate-limits",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "仅限 Free 方案；每个模型有每日请求和 Token 上限，升级为付费方案后按量计费",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "gpt-oss-120b",
@@ -211,10 +231,15 @@
           "speed_tier_zh": "快",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://console.groq.com/docs/rate-limits",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "仅限 Free 方案；每个模型有每日请求和 Token 上限，升级为付费方案后按量计费",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "qwen3.8-27b",
@@ -236,10 +261,15 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://console.groq.com/docs/rate-limits",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "仅限 Free 方案；每个模型有每日请求和 Token 上限，升级为付费方案后按量计费",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         }
       ],
       "profile": {
@@ -309,10 +339,15 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://openrouter.ai/docs/api/reference/limits",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "nemotron-3.5-lightning:free",
@@ -334,10 +369,15 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://openrouter.ai/docs/api/reference/limits",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "intellect-4:free",
@@ -359,10 +399,15 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://openrouter.ai/docs/api/reference/limits",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "nemotron-3-nano-r:free",
@@ -384,10 +429,15 @@
           "speed_tier_zh": "快",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://openrouter.ai/docs/api/reference/limits",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "flint-v1.1:free",
@@ -409,10 +459,15 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://openrouter.ai/docs/api/reference/limits",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "gemma-4-26b:free",
@@ -434,10 +489,15 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://openrouter.ai/docs/api/reference/limits",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "gemma-4-31b:free",
@@ -459,10 +519,15 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "recurring_quota",
+            "reset_period": "daily",
+            "evidence_url": "https://openrouter.ai/docs/api/reference/limits",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         }
       ],
       "profile": {
@@ -605,10 +670,14 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "nemotron-3.5-lightning",
@@ -630,10 +699,14 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "nemotron-3-nano-omni",
@@ -655,10 +728,14 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "qwen4-35b",
@@ -680,10 +757,14 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "glm-5.3-flash",
@@ -705,10 +786,14 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         },
         {
           "id": "laguna-xs-2.1",
@@ -730,10 +815,14 @@
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
           },
-          "free_availability": "unknown"
+          "free_availability": "verified_free"
         }
       ],
       "profile": {

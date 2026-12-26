@@ -41,7 +41,7 @@ this repo has arrived at through actual defects — see [`CLAUDE.md`](CLAUDE.md)
 
 ## Bootstrap
 
-- `src/open_free_router/registry.default.yaml` — template with 11 upstream sources and model lists, no API keys
+- `src/open_free_router/registry.default.yaml` — template with 8 upstream sources and model lists, no API keys
 - `scripts/install.sh` — one-liner installer (git clone + venv + setup). `--with-systemd` for systemd auto-start
 - `contrib/systemd/open-free-router.service` — systemd service unit
 - First `serve` auto-bootstraps config + registry; `open-free-router setup` walks through key entry interactively
@@ -54,7 +54,7 @@ src/open_free_router/
 ├── cli.py              # argparser → serve/ui/refresh/add/sync/setup/mcp/status/models/doctor
 ├── config.py           # Config class: loads config.yaml, resolves paths
 ├── registry.py         # Registry CRUD: ProviderConfig + ModelInfo dataclasses
-├── registry.default.yaml  # Template with 11 upstream sources, no API keys
+├── registry.default.yaml  # Template with 8 upstream sources, no API keys
 ├── proxy.py            # Single-port proxy (8337), auth + model-ID routing
 ├── responses.py        # Codex Responses API compatibility over Chat Completions
 ├── anthropic.py        # Anthropic Messages API compatibility (Claude Code): /v1/messages
@@ -127,17 +127,20 @@ src/open_free_router/
 - `tests/test_serve.py` — 2 tests: Pi models.json format, skip when no Pi dir
 - `tests/test_discovery.py` — candidate filtering, registry exclusion, and secure persistence
 - `tests/test_public_catalog.py` — redacted public catalog and credential-field rejection
-- `tests/test_protocol_matrix.py` — 11×3 matrix, text/reasoning/tools/usage/errors and field isolation
+- `tests/test_protocol_matrix.py` — shipped providers × 3 protocols matrix, text/reasoning/tools/usage/errors and field isolation
 - Run: `pip install -e ".[dev]" && python3 -m pytest tests/ -v`
-- No CI/CD configured yet
+- CI: GitHub Actions in `.github/workflows/` — `ci.yml` (Python 3.11/3.12, Worker, npm, site build), `site.yml` (site audit), `data-refresh.yml` and `deployed-freshness.yml` (scheduled), `requirements-map.yml`. The site is deployed by hand with `npm run deploy`
 
-## Supported providers (11)
+## Supported providers
 
-openrouter, nvidia-nim, opencode-zen-free, sensenova, stepfun, google-ai-studio, groq, deepseek, nous, poolside, bigmodel-glm-coding
+Shipped in `registry.default.yaml` (8): openrouter, nvidia-nim, sensenova, stepfun, google-ai-studio, groq, nous, poolside
+
+Refresh source kept for existing configs, not shipped by default (3): opencode-zen-free, deepseek, bigmodel-glm-coding
 
 ## Related
 
 - `registry.default.yaml` defines the canonical model list for each provider
+- `free_tier` evidence in `registry.default.yaml` is what `auto/free` selects on. It is per model, needs an official page as `evidence_url`, and expires: re-check the page before moving `verified_at` / `expires_at`, never just bump the dates
 - `refresh_sources/*.py` implement `fetch()` for auto-refresh capable providers
 - `sync.py`'s `write_pi_models()` is called by both `serve.py` (on startup + refresh) and `ui.py`
 - Sync removes stale local-proxy entries before re-adding from registry (prevents duplicate accumulation)

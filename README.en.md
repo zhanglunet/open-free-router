@@ -61,8 +61,6 @@ Every client receives only the **local proxy token** — upstream API keys never
 
 ## Install
 
-> **Repository access:** the maintained repository is currently private. The installer clones it, so configure GitHub read access first (for example with `gh auth login`). Publishing the installer and website does not make the source repository public.
-
 **Option 1: One-liner (recommended)**
 ```bash
 f=$(mktemp)
