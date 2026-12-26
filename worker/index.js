@@ -138,13 +138,13 @@ export function installManifest() {
     brand: "模力自由港",
     brand_en: "FreeModel Port",
     repository: "https://github.com/zhanglunet/open-free-router",
-    installer: "https://oaf.asia/install.sh",
-    one_liner: "curl -fsSL https://oaf.asia/install.sh | bash -s -- --codex --auto-discovery",
+    installer: "https://open-free-router.zhanglu-net.workers.dev/install.sh",
+    one_liner: "curl -fsSL https://open-free-router.zhanglu-net.workers.dev/install.sh | bash -s -- --codex --auto-discovery",
     safe_steps: [
       // mktemp, not a fixed /tmp name: on a shared host the predictable path
       // can be pre-created by someone else, which defeats the inspect step.
       "f=$(mktemp)",
-      "curl -fsSLo \"$f\" https://oaf.asia/install.sh",
+      "curl -fsSLo \"$f\" https://open-free-router.zhanglu-net.workers.dev/install.sh",
       "less \"$f\"",
       "bash \"$f\" --codex --auto-discovery",
     ],

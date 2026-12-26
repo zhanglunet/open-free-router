@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-import { MAX_SNAPSHOT_AGE_MS, projectProbeSnapshot } from "../scripts/refresh-provider-status.mjs";
+import {
+  MAX_COMMITTED_EVIDENCE_AGE_MS, MAX_SNAPSHOT_AGE_MS, projectProbeSnapshot, withdrawStaleEvidence,
+} from "../scripts/refresh-provider-status.mjs";
 
 const NOW = Date.parse("2026-08-03T06:00:00Z");
 const IDS = ["groq", "google-ai-studio"];
@@ -81,6 +83,54 @@ test("the refresh workflow opens a pull request and never pushes to the branch u
   // workflow_dispatch is the documented exception that does create runs when
   // triggered with GITHUB_TOKEN, so CI actually sees the bot's branch.
   assert.match(workflow, /gh workflow run/);
+});
+
+const withdraw = (ageMs) => withdrawStaleEvidence(
+  {
+    as_of: new Date(NOW - ageMs).toISOString(),
+    method: "m",
+    providers: { groq: { availability: "available", latency_ms: 43, reason: "ok" } },
+    models: { "groq/a": { availability: "available", latency_ms: 42 }, "groq/removed": { availability: "available" } },
+  },
+  { catalogProviderIds: IDS, catalogModelKeys: ["groq/a"], nowMs: NOW },
+);
+
+test("an unreachable probe does not blank recent evidence", () => {
+  const { withdrawn, status } = withdraw(MAX_COMMITTED_EVIDENCE_AGE_MS - 60_000);
+  assert.equal(withdrawn, false);
+  assert.equal(status.providers.groq.availability, "available");
+});
+
+test("evidence too old to repeat is withdrawn, never reported as an outage", () => {
+  const age = MAX_COMMITTED_EVIDENCE_AGE_MS + 60_000;
+  const { withdrawn, status } = withdraw(age);
+  assert.equal(withdrawn, true);
+  // A provider added since the last snapshot is covered too.
+  assert.deepEqual(Object.keys(status.providers), IDS);
+  assert.deepEqual(Object.keys(status.models), ["groq/a"]);
+  for (const entry of [...Object.values(status.providers), ...Object.values(status.models)]) {
+    assert.equal(entry.availability, "unverified");
+    assert.equal(entry.latency_ms, null);
+  }
+  // Withdrawing is not measuring.
+  assert.equal(status.as_of, new Date(NOW - age).toISOString());
+});
+
+test("a date that cannot demonstrate freshness counts as stale", () => {
+  assert.equal(withdraw(-24 * 3600_000).withdrawn, true);
+  assert.equal(withdrawStaleEvidence({ as_of: "" }, { catalogProviderIds: IDS, nowMs: NOW }).withdrawn, true);
+});
+
+test("an unreachable probe neither stops the catalog renewal nor goes unnoticed", async () => {
+  const workflow = await readFile(new URL("../.github/workflows/data-refresh.yml", import.meta.url), "utf8");
+  const steps = workflow.split(/\n      - /);
+  const position = (text) => steps.findIndex((step) => step.includes(text));
+  assert.match(steps[position("id: evidence")], /continue-on-error: true/);
+  const withdrawal = position("--withdraw-stale");
+  assert.ok(position("id: evidence") < withdrawal && withdrawal < position("export-public-catalog.py"));
+  const last = steps.at(-1);
+  assert.match(last, /if: steps\.evidence\.outcome == 'failure'/);
+  assert.match(last, /exit 1/);
 });
 
 /* Per-model evidence. public_catalog.py stamps the provider's verdict onto

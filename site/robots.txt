@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /internal/
 
-Sitemap: https://oaf.asia/sitemap.xml
+Sitemap: https://open-free-router.zhanglu-net.workers.dev/sitemap.xml

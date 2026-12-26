@@ -23,7 +23,7 @@ export const ROOT = resolve(import.meta.dirname, "..");
 export const SITE = join(ROOT, "site");
 export const WEB = join(ROOT, "web");
 
-const PUBLIC_ORIGIN = "https://oaf.asia";
+const PUBLIC_ORIGIN = "https://open-free-router.zhanglu-net.workers.dev";
 
 /** Pages that are intentionally unlisted (no sitemap entry, noindex). */
 const PRIVATE_PATHS = new Set(["/internal/benchmarks/"]);
@@ -236,7 +236,7 @@ export async function staticAudit() {
   } else {
     const robots = await readFile(robotsPath, "utf8");
     if (!/sitemap:/i.test(robots))
-      add("minor", "/robots.txt", "robots.txt 未声明 Sitemap", "应包含 Sitemap: https://oaf.asia/sitemap.xml。");
+      add("minor", "/robots.txt", "robots.txt 未声明 Sitemap", "应包含 Sitemap: https://open-free-router.zhanglu-net.workers.dev/sitemap.xml。");
     const disallowed = [...robots.matchAll(/^\s*Disallow:\s*(\S+)/gim)].map((m) => m[1]);
     for (const priv of PRIVATE_PATHS) {
       // A broader prefix (Disallow: /internal/) already covers the page.

@@ -11,7 +11,7 @@ ofr doctor
 
 要求：Node.js 18+、Python 3.11+。API Key 仍只由本机 `open-free-router setup` 或环境变量管理，npm 引导器不会读取或上传凭据。
 
-- 网站：https://oaf.asia/
-- 安装指南：https://oaf.asia/guide/
+- 网站：https://open-free-router.zhanglu-net.workers.dev/
+- 安装指南：https://open-free-router.zhanglu-net.workers.dev/guide/
 - 源代码：https://github.com/zhanglunet/open-free-router
 - 原始项目：https://github.com/NoelJudeNoel/open-free-router
