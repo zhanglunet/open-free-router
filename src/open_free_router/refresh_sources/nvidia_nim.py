@@ -11,11 +11,17 @@ from open_free_router.registry import ModelInfo
 
 SOURCE_NAME = "nvidia-nim"
 
+# NVIDIA's /v1/models does not declare capabilities, so they are kept here:
+# refresh replaces the shipped entries, and a flag missing here would be lost.
+# Measured with real requests on 2026-12-26. nemotron-3.5-lightning answered
+# without calling the tool, so its tool support stays undeclared.
 KNOWN_FREE = {
-    "stepfun-ai/step-3.7-flash",
-    "z-ai/glm-5.2",
-    "minimaxai/minimax-m3",
-    "nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {"reasoning": True, "tool_calling": True},
+    "nvidia/nemotron-3.5-lightning-30b-a3b": {"reasoning": True},
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {"reasoning": True, "tool_calling": True},
+    "qwen/qwen4-35b-a3b": {"reasoning": True, "tool_calling": True},
+    "z-ai/glm-5.3-flash": {"reasoning": True, "tool_calling": True},
+    "poolside/laguna-xs-2.1": {"tool_calling": True},
 }
 
 
@@ -44,7 +50,7 @@ def fetch(provider_base_url: str, api_key: str | None = None) -> List[ModelInfo]
                 name=mid.split("/")[-1],
                 context_window=m.get("context_length", 131072) or 131072,
                 max_tokens=16384,
-                reasoning="nemotron" in mid.lower(),
+                **KNOWN_FREE[mid],
             ))
 
     print(f"  Found {len(models)} free {SOURCE_NAME} models")

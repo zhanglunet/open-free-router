@@ -42,13 +42,16 @@ def fetch(provider_base_url: str, api_key: str | None = None) -> List[ModelInfo]
         arch = m.get("architecture", {})
         if "text" not in arch.get("input_modalities", ["text"]):
             continue
+        # Declared by OpenRouter per model; guessing from the id left every newly
+        # listed model marked as unable to call tools.
+        supported = m.get("supported_parameters") or []
         models.append(ModelInfo(
             id=mid,
             name=m.get("name", mid),
             context_window=m.get("context_length", 131072) or 131072,
             max_tokens=min(m.get("context_length", 131072) or 131072, 16384),
-            reasoning="nemotron-3-ultra" in mid or "nemotron-3-super" in mid,
-            tool_calling=mid.startswith("openai/gpt-oss-"),
+            reasoning="reasoning" in supported,
+            tool_calling="tools" in supported,
         ))
 
     models.sort(key=lambda x: x.context_window, reverse=True)

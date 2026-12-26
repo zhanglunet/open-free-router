@@ -13,8 +13,8 @@ SOURCE_NAME = "deepseek"
 
 # DeepSeek free-tier model ids. Keep conservative; add/remove as platform changes.
 KNOWN_FREE = [
-    "deepseek-chat",
-    "deepseek-reasoner",
+    "deepseek-flash",
+    "deepseek-v4-pro",
 ]
 
 

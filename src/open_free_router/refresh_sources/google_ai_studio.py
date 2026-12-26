@@ -18,7 +18,9 @@ SOURCE_NAME = "google-ai-studio"
 KNOWN_FREE = [
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
-    "gemini-2.5-pro",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
     "gemma-3-27b-it",
 ]
 
@@ -55,7 +57,8 @@ def fetch(provider_base_url: str, api_key: str | None = None) -> List[ModelInfo]
             name=m.get("displayName", mid),
             context_window=int(ctx),
             max_tokens=min(int(ctx), 8192),
-            reasoning="pro" in mid or "flash" in mid,
+            reasoning="flash" in mid,
+            tool_calling="flash" in mid,
         ))
 
     print(f"  Found {len(models)} free {SOURCE_NAME} models")

@@ -5,8 +5,10 @@ deepseek:
   api_key_env: DEEPSEEK_API_KEY
   api_key: ''
   models:
-  - id: deepseek-chat
-  - id: deepseek-reasoner
+  - id: deepseek-flash
+    context_window: 1048576
+  - id: deepseek-v4-pro
+    context_window: 1048576
   prefix: ds
 bigmodel-glm-coding:
   upstream_url: https://open.bigmodel.cn/api/coding/paas/v4
@@ -29,7 +31,21 @@ google-ai-studio:
   api_key: ''
   models:
   - id: gemini-2.5-flash
-  - id: gemini-2.5-pro
+    context_window: 1048576
+    reasoning: true
+    tool_calling: true
+  - id: gemini-3.6-flash
+    context_window: 1048576
+    reasoning: true
+    tool_calling: true
+  - id: gemini-3.5-flash-lite
+    context_window: 1048576
+    reasoning: true
+    tool_calling: true
+  - id: gemini-3.1-flash-lite
+    context_window: 1048576
+    reasoning: true
+    tool_calling: true
   prefix: gai
 groq:
   upstream_url: https://api.groq.com/openai/v1
@@ -37,20 +53,16 @@ groq:
   refresh_method: manual
   api_key: ''
   models:
-  - id: llama-3.3-70b
-    upstream_id: llama-3.3-70b-versatile
-  - id: llama-3.1-8b
-    upstream_id: llama-3.1-8b-instant
-  - id: compound
-    upstream_id: groq/compound
-  - id: compound-mini
-    upstream_id: groq/compound-mini
   - id: gpt-oss-20b
     upstream_id: openai/gpt-oss-20b
     reasoning: true
     tool_calling: true
   - id: gpt-oss-120b
     upstream_id: openai/gpt-oss-120b
+    reasoning: true
+    tool_calling: true
+  - id: qwen3.8-27b
+    upstream_id: qwen/qwen3.8-27b
     reasoning: true
     tool_calling: true
   prefix: gq
@@ -60,17 +72,29 @@ nvidia-nim:
   refresh_method: manual
   api_key: ''
   models:
-  - id: minimax-m3
-    upstream_id: minimaxai/minimax-m3
-  - id: nemotron-3-ultra
-    upstream_id: nvidia/nemotron-3-ultra-550b-a55b
-  - id: step-3.7-flash
+  - id: nemotron-3.5-super-vl
+    upstream_id: nvidia/nemotron-3.5-super-vl-120b-a12b
     reasoning: true
-    upstream_id: stepfun-ai/step-3.7-flash
-  - id: glm-5.2
-    upstream_id: z-ai/glm-5.2
-  - id: deepseek-v4-flash
-    upstream_id: deepseek-ai/deepseek-v4-flash
+    tool_calling: true
+  - id: nemotron-3.5-lightning
+    upstream_id: nvidia/nemotron-3.5-lightning-30b-a3b
+    reasoning: true
+  - id: nemotron-3-nano-omni
+    upstream_id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+    reasoning: true
+    tool_calling: true
+  - id: qwen4-35b
+    upstream_id: qwen/qwen4-35b-a3b
+    context_window: 1048576
+    reasoning: true
+    tool_calling: true
+  - id: glm-5.3-flash
+    upstream_id: z-ai/glm-5.3-flash
+    reasoning: true
+    tool_calling: true
+  - id: laguna-xs-2.1
+    upstream_id: poolside/laguna-xs-2.1
+    tool_calling: true
   prefix: nv
 nous:
   upstream_url: https://inference-api.nousresearch.com/v1
@@ -78,10 +102,11 @@ nous:
   refresh_method: nous_api
   api_key: ''
   models:
-  - id: ling-3.0-flash:free
-    upstream_id: inclusionai/ling-3.0-flash:free
-  - id: step-3.7-flash:free
-    upstream_id: stepfun/step-3.7-flash:free
+  - id: solar-mini-4-5:free
+    upstream_id: upstage/solar-mini-4-5:free
+    context_window: 524288
+    reasoning: true
+    tool_calling: true
   prefix: ns
 poolside:
   upstream_url: https://inference.poolside.ai/v1
@@ -96,46 +121,41 @@ poolside:
     upstream_id: poolside/laguna-xs-2.1
     reasoning: true
   prefix: ps
-opencode-zen-free:
-  upstream_url: https://opencode.ai/zen/v1
-  auth_mode: none
-  auto_refresh: true
-  refresh_method: zen_api
-  api_key: ''
-  models:
-  - id: big-pickle
-  - id: mimo-v2.5-free
-  - id: north-mini-code-free
-  - id: nemotron-3-ultra-free
-  - id: deepseek-v4-flash-free
-  - id: ling-3.0-flash-free
-  - id: laguna-s-2.1-free
-  prefix: zen
 openrouter:
   upstream_url: https://openrouter.ai/api/v1
   auto_refresh: true
   refresh_method: openrouter_api
   api_key: ''
   models:
-  - id: nemotron-3-ultra:free
-    upstream_id: nvidia/nemotron-3-ultra-550b-a55b:free
-  - id: ling-3.0-flash:free
-    upstream_id: inclusionai/ling-3.0-flash:free
+  - id: nemotron-3.5-super-vl:free
+    upstream_id: nvidia/nemotron-3.5-super-vl:free
+    context_window: 1000000
+    reasoning: true
+    tool_calling: true
+  - id: nemotron-3.5-lightning:free
+    upstream_id: nvidia/nemotron-3.5-lightning:free
+    context_window: 1000000
+    reasoning: true
+    tool_calling: true
+  - id: intellect-4:free
+    upstream_id: prime-intellect/intellect-4:free
+    context_window: 1048576
+    reasoning: true
+    tool_calling: true
+  - id: nemotron-3-nano-r:free
+    upstream_id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+    context_window: 256000
+    reasoning: true
+    tool_calling: true
+  - id: flint-v1.1:free
+    upstream_id: recursive/flint-v1.1:free
+    context_window: 262144
+    reasoning: true
+    tool_calling: true
   - id: gemma-4-26b:free
     upstream_id: google/gemma-4-26b-a4b-it:free
   - id: gemma-4-31b:free
     upstream_id: google/gemma-4-31b-it:free
-  - id: nemotron-3-super:free
-    upstream_id: nvidia/nemotron-3-super-120b-a12b:free
-  - id: north-mini-code:free
-    upstream_id: cohere/north-mini-code:free
-  - id: nemotron-3-nano-r:free
-    upstream_id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
-  - id: nemotron-3-nano:free
-    upstream_id: nvidia/nemotron-3-nano-30b-a3b:free
-  - id: gpt-oss-20b:free
-    upstream_id: openai/gpt-oss-20b:free
-    tool_calling: true
   prefix: or
 sensenova:
   upstream_url: https://token.sensenova.cn/v1

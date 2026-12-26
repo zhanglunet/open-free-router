@@ -34,6 +34,9 @@ def _family_zh(model_id: str) -> str:
         "kimi": "月之暗面 Kimi",
         "laguna": "Poolside Laguna",
         "ling": "Ling",
+        "solar": "Upstage Solar",
+        "intellect": "Prime Intellect",
+        "flint": "Recursive Flint",
     }
     return next((label for marker, label in families.items() if marker in value), "通用大语言模型")
 
