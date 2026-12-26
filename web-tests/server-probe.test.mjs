@@ -477,7 +477,7 @@ test("catalog API replaces the bundled local status with the Cloudflare snapshot
     },
   };
   const background = [];
-  const response = await worker.fetch(new Request("https://oaf.asia/api/catalog"), env, {
+  const response = await worker.fetch(new Request("https://open-free-router.zhanglu-net.workers.dev/api/catalog"), env, {
     waitUntil: (promise) => background.push(promise),
   });
   assert.equal(response.status, 200);

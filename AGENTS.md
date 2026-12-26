@@ -105,7 +105,7 @@ src/open_free_router/
 - `scripts/install.sh` — one-liner: clone → venv → pip install → optional systemd
 - `scripts/export-public-catalog.py` — redacted registry/status export for the public model radar
 - `scripts/discover-models.mjs` — build-time public candidate snapshot for Cloudflare
-- `scripts/install.sh --codex` — one-click isolated install plus Codex profile; deployed as `https://oaf.asia/install.sh`
+- `scripts/install.sh --codex` — one-click isolated install plus Codex profile; deployed as `https://open-free-router.zhanglu-net.workers.dev/install.sh`
 - `contrib/systemd/open-free-router.service` — systemd unit file for Linux auto-start + auto-restart
 
 ## Public development log

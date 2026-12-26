@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T05:18:08.989Z",
+  "updated_at": "2026-12-26T06:30:48.450Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-26-网站换到新地址",
+      "date": "2026-12-26",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "网站换到新地址",
+      "summary": "oaf.asia 不再续费，网站、安装脚本和接口统一使用 https://open-free-router.zhanglu-net.workers.dev/。旧地址里的安装命令请不要再用。",
+      "items": [
+        "站点链接、安装命令、站点地图和 README 换成新地址",
+        "每日刷新改从新地址读取探测结果",
+        "部署配置去掉旧域名"
+      ]
+    },
     {
       "id": "2026-12-26-线上探测读不到时-模型目录照常更新",
       "date": "2026-12-26",

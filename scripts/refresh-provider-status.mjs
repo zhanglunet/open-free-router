@@ -33,7 +33,7 @@ import { writeFile, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const DEFAULT_SOURCE = "https://oaf.asia/api/status";
+const DEFAULT_SOURCE = "https://open-free-router.zhanglu-net.workers.dev/api/status";
 const STATUS_PATH = resolve(ROOT, "docs", "provider-status.json");
 const CATALOG_PATH = resolve(ROOT, "site", "data", "catalog.json");
 

@@ -1,6 +1,6 @@
 # open-free-router
 
-🌐 **Project website:** [oaf.asia](https://oaf.asia) · [Install guide](https://oaf.asia/guide/) · [Free Model Radar](https://oaf.asia/models/) · [Model Benchmarks](https://oaf.asia/benchmarks/) · [Tool Comparison](https://oaf.asia/compare/) · [Live Status](https://oaf.asia/status/) · [Architecture](https://oaf.asia/architecture/) · [World Map](https://oaf.asia/map/)
+🌐 **Project website:** [open-free-router.zhanglu-net.workers.dev](https://open-free-router.zhanglu-net.workers.dev) · [Install guide](https://open-free-router.zhanglu-net.workers.dev/guide/) · [Free Model Radar](https://open-free-router.zhanglu-net.workers.dev/models/) · [Model Benchmarks](https://open-free-router.zhanglu-net.workers.dev/benchmarks/) · [Tool Comparison](https://open-free-router.zhanglu-net.workers.dev/compare/) · [Live Status](https://open-free-router.zhanglu-net.workers.dev/status/) · [Architecture](https://open-free-router.zhanglu-net.workers.dev/architecture/) · [World Map](https://open-free-router.zhanglu-net.workers.dev/map/)
 
 > **Attribution:** This repository is derived from
 > [`NoelJudeNoel/open-free-router`](https://github.com/NoelJudeNoel/open-free-router)
@@ -18,7 +18,7 @@
 
 ```bash
 f=$(mktemp)
-curl -fsSLo "$f" https://oaf.asia/install.sh
+curl -fsSLo "$f" https://open-free-router.zhanglu-net.workers.dev/install.sh
 less "$f"
 bash "$f" --codex --auto-discovery
 ```
@@ -66,7 +66,7 @@ Every client receives only the **local proxy token** — upstream API keys never
 **Option 1: One-liner (recommended)**
 ```bash
 f=$(mktemp)
-curl -fsSLo "$f" https://oaf.asia/install.sh
+curl -fsSLo "$f" https://open-free-router.zhanglu-net.workers.dev/install.sh
 less "$f"
 bash "$f" --codex --auto-discovery
 ```
@@ -272,9 +272,9 @@ Eight tools are exposed by default over stdio JSON-RPC: `list_models`, `list_pro
 
 ## Live availability
 
-The dashboard's **Live Status** tab fires one real 1-token request per model using your local keys and network. The public [status page](https://oaf.asia/status/) is fully separate: Cloudflare Cron probes a rotating server-side batch every 15 minutes using dedicated Secrets and stores the snapshot in KV. It never reads your machine. Per-provider **API-key acquisition steps** live on each provider card of the [model radar](https://oaf.asia/models/#providers).
+The dashboard's **Live Status** tab fires one real 1-token request per model using your local keys and network. The public [status page](https://open-free-router.zhanglu-net.workers.dev/status/) is fully separate: Cloudflare Cron probes a rotating server-side batch every 15 minutes using dedicated Secrets and stores the snapshot in KV. It never reads your machine. Per-provider **API-key acquisition steps** live on each provider card of the [model radar](https://open-free-router.zhanglu-net.workers.dev/models/#providers).
 
-The public [Model Benchmarks](https://oaf.asia/benchmarks/) page separates server-side availability and latency, registry-declared capability density, and optional Artificial Analysis quality indices. Its local readiness score is not an intelligence score. External data is imported only from the official API, with attribution and version metadata; missing values are never guessed from an image. See [`docs/PRD-comparison-benchmarks-npm.md`](docs/PRD-comparison-benchmarks-npm.md).
+The public [Model Benchmarks](https://open-free-router.zhanglu-net.workers.dev/benchmarks/) page separates server-side availability and latency, registry-declared capability density, and optional Artificial Analysis quality indices. Its local readiness score is not an intelligence score. External data is imported only from the official API, with attribution and version metadata; missing values are never guessed from an image. See [`docs/PRD-comparison-benchmarks-npm.md`](docs/PRD-comparison-benchmarks-npm.md).
 
 ## Codex integration
 

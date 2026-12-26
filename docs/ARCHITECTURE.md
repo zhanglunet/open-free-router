@@ -1,6 +1,6 @@
 # 模力自由港系统架构
 
-本文描述 `open-free-router` v0.3.0 的实际运行架构、请求生命周期、状态边界与扩展点。公开网站 [oaf.asia](https://oaf.asia) 只展示脱敏目录和服务器探测快照；本地代理、凭据、路由状态与使用统计均留在用户设备。
+本文描述 `open-free-router` v0.3.0 的实际运行架构、请求生命周期、状态边界与扩展点。公开网站 [open-free-router.zhanglu-net.workers.dev](https://open-free-router.zhanglu-net.workers.dev) 只展示脱敏目录和服务器探测快照；本地代理、凭据、路由状态与使用统计均留在用户设备。
 
 ## 1. 总体结构
 

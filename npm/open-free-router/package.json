@@ -4,7 +4,7 @@
   "description": "模力自由港：免费大模型发现、验证与多客户端路由",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://oaf.asia/",
+  "homepage": "https://open-free-router.zhanglu-net.workers.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zhanglunet/open-free-router.git"
