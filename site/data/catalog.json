@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T09:39:04+00:00",
+  "generated_at": "2026-12-26T11:12:52+00:00",
   "status_as_of": "2026-12-26T07:45:02.382Z",
   "status_note": "Availability is the latest safe smoke-test snapshot, not an SLA. Capability score compares declared features only, not model intelligence. Free-tier claims require unexpired evidence; expired evidence is review_required.",
-  "provider_count": 7,
-  "model_count": 25,
+  "provider_count": 6,
+  "model_count": 24,
   "providers": [
     {
       "id": "google-ai-studio",
@@ -558,78 +558,6 @@
           "over_limit_behavior": "429",
           "source": "docs/provider-profiles.json free_quota_zh",
           "source_note_zh": "免费后缀模型按账户限流，未充值账户每日请求数较低；超限行为按行业常见 429 估算。数值字段暂未收录公开可验证的确切数字，留空不编造；以各官方文档/控制台为准。",
-          "updated_at": "2026-10-18",
-          "confidence": "estimated"
-        }
-      },
-      "free_tier": {
-        "type": "unknown",
-        "status": "unknown"
-      }
-    },
-    {
-      "id": "nous",
-      "name": "Nous",
-      "prefix": "ns",
-      "api": "https://inference-api.nousresearch.com/v1",
-      "availability": "unverified",
-      "reason": "模型或接口在提供商侧不存在",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:02.382Z",
-      "model_count": 1,
-      "models": [
-        {
-          "id": "solar-mini-4-5:free",
-          "upstream_id": "upstage/solar-mini-4-5:free",
-          "codex_alias": "ofr-ns-solar-mini-4-5-free",
-          "name": "solar-mini-4-5:free",
-          "context_window": 524288,
-          "max_tokens": 8192,
-          "reasoning": true,
-          "tool_calling": true,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 100,
-          "family_zh": "Upstage Solar",
-          "description_zh": "Upstage Solar 系列文本模型；声明上下文 524,288 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        }
-      ],
-      "profile": {
-        "zh_name": "Nous Research Inference",
-        "organization": "Nous Research",
-        "region": "美国",
-        "background_zh": "Nous Research 的模型与推理服务入口，本项目当前使用其免费后缀模型进行文本推理。",
-        "strengths_zh": [
-          "开放模型社区",
-          "免费模型入口",
-          "OpenAI 兼容调用"
-        ],
-        "cautions_zh": "免费模型容量和服务稳定性需以实时验证为准。",
-        "official_url": "https://nousresearch.com/",
-        "key_url": "https://portal.nousresearch.com/api-keys",
-        "key_steps_zh": [
-          "注册/登录 Nous Research Portal",
-          "打开 API Keys 页面创建密钥"
-        ],
-        "free_quota_zh": "Portal 提供免费额度与免费后缀模型；容量与稳定性以实测为准。",
-        "free_tier": {
-          "has_free_tier": true,
-          "requests_per_day": null,
-          "tokens_per_minute": null,
-          "rate_limit_rpm": null,
-          "over_limit_behavior": "unknown",
-          "source": "docs/provider-profiles.json free_quota_zh",
-          "source_note_zh": "Portal 提供免费额度与免费后缀模型；容量与稳定性以实测为准。数值字段暂未收录公开可验证的确切数字，留空不编造；以各官方文档/控制台为准。",
           "updated_at": "2026-10-18",
           "confidence": "estimated"
         }

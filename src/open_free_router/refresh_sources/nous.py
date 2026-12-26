@@ -25,6 +25,12 @@ from open_free_router.registry import ModelInfo
 
 SOURCE_NAME = "nous"
 
+# Not shipped in registry.default.yaml (checked 2026-12-26, issue #277): the
+# only free model answers 400 "missing tags". `tags` is an attribution field
+# Hermes Agent sends (product=hermes-agent); the public API docs do not
+# describe it, so other clients have no documented value to send. Kept for
+# existing configs.
+
 
 def _is_free(pricing: dict) -> bool:
     try:

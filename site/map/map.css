@@ -43,7 +43,6 @@
 .mk-google{left:14.5%;top:30.9%}
 .mk-nvidia{left:16.2%;top:32.4%}
 .mk-poolside-us{left:28.9%;top:26.7%}
-.mk-nous{left:30.4%;top:28.4%}
 .mk-poolside-eu{left:50.65%;top:21.43%}
 /* Both are in Shanghai; at the map scale their true positions overlap
    into a single unusable 30px hit box, so the pair is fanned apart. */
