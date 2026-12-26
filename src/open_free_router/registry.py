@@ -254,9 +254,12 @@ class Registry:
         p = self.providers.get(name)
         if not p:
             return False
+        # Sources return the full upstream ID as `id`, while the shipped registry
+        # uses short IDs, so matching on `id` alone would drop the evidence.
         previous = {model.id: model for model in p.models}
+        by_upstream = {model.effective_upstream_id: model for model in p.models}
         for model in models:
-            old = previous.get(model.id)
+            old = previous.get(model.id) or by_upstream.get(model.effective_upstream_id)
             if old and not model.free_tier.configured:
                 model.free_tier = old.free_tier
         p.models = models

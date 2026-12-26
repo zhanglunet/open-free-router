@@ -28,6 +28,9 @@ from open_free_router.registry import ModelInfo
 
 SOURCE_NAME = "stepfun"
 
+# Not shipped in registry.default.yaml: the official price list bills
+# step-3.5-flash per token (checked 2026-12-26). Kept for existing configs.
+
 # Confirmed present via live /v1/models on 2026-07-31. Update this list
 # by hand if StepFun's free tier changes; there's no pricing field to
 # detect it automatically.

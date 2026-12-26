@@ -216,36 +216,5 @@
       "updated_at": "2026-10-18",
       "confidence": "estimated"
     }
-  },
-  "stepfun": {
-    "zh_name": "阶跃星辰 StepFun",
-    "organization": "阶跃星辰",
-    "region": "中国",
-    "background_zh": "中国大模型厂商阶跃星辰提供的模型开放平台，覆盖通用、推理与多模态模型。",
-    "strengths_zh": [
-      "中文能力",
-      "国内 API",
-      "推理模型生态"
-    ],
-    "cautions_zh": "免费额度和具体模型可用性与账户活动及平台策略相关。",
-    "official_url": "https://platform.stepfun.com/",
-    "key_url": "https://platform.stepfun.com/interface-key",
-    "key_steps_zh": [
-      "注册阶跃星辰开放平台账户",
-      "打开 接口密钥 页面",
-      "创建 API Key（新账户附赠免费额度）"
-    ],
-    "free_quota_zh": "注册即送体验额度，部分模型有限时免费活动；以平台计费页为准。",
-    "free_tier": {
-      "has_free_tier": true,
-      "requests_per_day": null,
-      "tokens_per_minute": null,
-      "rate_limit_rpm": null,
-      "over_limit_behavior": "unknown",
-      "source": "docs/provider-profiles.json free_quota_zh",
-      "source_note_zh": "注册即送体验额度，部分模型有限时免费活动；以平台计费页为准。数值字段暂未收录公开可验证的确切数字，留空不编造；以各官方文档/控制台为准。",
-      "updated_at": "2026-10-18",
-      "confidence": "estimated"
-    }
   }
 }

@@ -12,14 +12,35 @@ google-ai-studio:
     context_window: 1048576
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://aistudio.google.com/docs/pricing
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 免费层的输入输出可能被 Google 用于改进产品；每日请求上限以 AI Studio 显示为准
   - id: gemini-3.5-flash-lite
     context_window: 1048576
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://aistudio.google.com/docs/pricing
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 免费层的输入输出可能被 Google 用于改进产品；每日请求上限以 AI Studio 显示为准
   - id: gemini-3.1-flash-lite
     context_window: 1048576
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://aistudio.google.com/docs/pricing
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 免费层的输入输出可能被 Google 用于改进产品；每日请求上限以 AI Studio 显示为准
   prefix: gai
 groq:
   upstream_url: https://api.groq.com/openai/v1
@@ -31,14 +52,35 @@ groq:
     upstream_id: openai/gpt-oss-20b
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://console.groq.com/docs/rate-limits
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 仅限 Free 方案；每个模型有每日请求和 Token 上限，升级为付费方案后按量计费
   - id: gpt-oss-120b
     upstream_id: openai/gpt-oss-120b
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://console.groq.com/docs/rate-limits
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 仅限 Free 方案；每个模型有每日请求和 Token 上限，升级为付费方案后按量计费
   - id: qwen3.8-27b
     upstream_id: qwen/qwen3.8-27b
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://console.groq.com/docs/rate-limits
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 仅限 Free 方案；每个模型有每日请求和 Token 上限，升级为付费方案后按量计费
   prefix: gq
 nvidia-nim:
   upstream_url: https://integrate.api.nvidia.com/v1
@@ -50,25 +92,61 @@ nvidia-nim:
     upstream_id: nvidia/nemotron-3.5-super-vl-120b-a12b
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: trial
+      evidence_url: https://docs.api.nvidia.com/nim/docs/product
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产
   - id: nemotron-3.5-lightning
     upstream_id: nvidia/nemotron-3.5-lightning-30b-a3b
     reasoning: true
+    free_tier:
+      type: trial
+      evidence_url: https://docs.api.nvidia.com/nim/docs/product
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产
   - id: nemotron-3-nano-omni
     upstream_id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: trial
+      evidence_url: https://docs.api.nvidia.com/nim/docs/product
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产
   - id: qwen4-35b
     upstream_id: qwen/qwen4-35b-a3b
     context_window: 1048576
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: trial
+      evidence_url: https://docs.api.nvidia.com/nim/docs/product
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产
   - id: glm-5.3-flash
     upstream_id: z-ai/glm-5.3-flash
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: trial
+      evidence_url: https://docs.api.nvidia.com/nim/docs/product
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产
   - id: laguna-xs-2.1
     upstream_id: poolside/laguna-xs-2.1
     tool_calling: true
+    free_tier:
+      type: trial
+      evidence_url: https://docs.api.nvidia.com/nim/docs/product
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产
   prefix: nv
 nous:
   upstream_url: https://inference-api.nousresearch.com/v1
@@ -106,30 +184,79 @@ openrouter:
     context_window: 1000000
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://openrouter.ai/docs/api/reference/limits
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用
   - id: nemotron-3.5-lightning:free
     upstream_id: nvidia/nemotron-3.5-lightning:free
     context_window: 1000000
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://openrouter.ai/docs/api/reference/limits
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用
   - id: intellect-4:free
     upstream_id: prime-intellect/intellect-4:free
     context_window: 1048576
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://openrouter.ai/docs/api/reference/limits
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用
   - id: nemotron-3-nano-r:free
     upstream_id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     context_window: 256000
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://openrouter.ai/docs/api/reference/limits
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用
   - id: flint-v1.1:free
     upstream_id: recursive/flint-v1.1:free
     context_window: 262144
     reasoning: true
     tool_calling: true
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://openrouter.ai/docs/api/reference/limits
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用
   - id: gemma-4-26b:free
     upstream_id: google/gemma-4-26b-a4b-it:free
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://openrouter.ai/docs/api/reference/limits
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用
   - id: gemma-4-31b:free
     upstream_id: google/gemma-4-31b-it:free
+    free_tier:
+      type: recurring_quota
+      reset_period: daily
+      evidence_url: https://openrouter.ai/docs/api/reference/limits
+      verified_at: '2026-12-26T00:00:00Z'
+      expires_at: '2027-03-26T00:00:00Z'
+      terms_warning_zh: 每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用
   prefix: or
 sensenova:
   upstream_url: https://token.sensenova.cn/v1
@@ -141,11 +268,3 @@ sensenova:
     upstream_id: deepseek-v4-flash
   - id: glm-5.2
   prefix: nova
-stepfun:
-  upstream_url: https://api.stepfun.com/v1
-  auto_refresh: false
-  refresh_method: stepfun_api
-  api_key: ''
-  models:
-  - id: step-3.5-flash
-  prefix: sf
