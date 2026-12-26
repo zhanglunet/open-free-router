@@ -6,16 +6,6 @@
     "total": 40
   },
   "providers": {
-    "bigmodel-glm-coding": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "服务器尚未配置该提供商的专用 API Key"
-    },
-    "deepseek": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "服务器凭据无效或没有访问权限"
-    },
     "google-ai-studio": {
       "availability": "available",
       "latency_ms": 1317,
@@ -58,34 +48,6 @@
     }
   },
   "models": {
-    "bigmodel-glm-coding/glm-5.2": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "本次快照未覆盖该模型"
-    },
-    "bigmodel-glm-coding/glm-5": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:02.382Z",
-      "status": "no_server_credential",
-      "reason": "服务器尚未配置该提供商的专用 API Key"
-    },
-    "deepseek/deepseek-chat": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:15:03.258Z",
-      "status": "http_401",
-      "reason": "服务器凭据无效或没有访问权限"
-    },
-    "deepseek/deepseek-reasoner": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:02.382Z",
-      "status": "http_401",
-      "reason": "服务器凭据无效或没有访问权限"
-    },
     "google-ai-studio/gemini-2.5-flash": {
       "availability": "available",
       "latency_ms": 1317,

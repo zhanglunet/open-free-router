@@ -23,7 +23,7 @@ less "$f"
 bash "$f" --codex --auto-discovery
 ```
 
-Tracks 30 registered models across 10 LLM providers (OpenRouter, NVIDIA NIM, Nous Research, StepFun, SenseNova, Groq, Google AI Studio, DeepSeek, Poolside AI, BigModel GLM Coding), runs a local proxy that routes explicit or virtual model IDs to eligible upstreams, and auto-refreshes the model list. Configure once, share across **9 clients**: Codex, Claude Code, OpenCode, Hermes, Kimi CLI, OpenClaw, WorkBuddy, Pi, and OMP — plus a built-in MCP server for any MCP host.
+Tracks 26 registered models across 8 LLM providers (OpenRouter, NVIDIA NIM, Nous Research, StepFun, SenseNova, Groq, Google AI Studio, Poolside AI), runs a local proxy that routes explicit or virtual model IDs to eligible upstreams, and auto-refreshes the model list. Configure once, share across **9 clients**: Codex, Claude Code, OpenCode, Hermes, Kimi CLI, OpenClaw, WorkBuddy, Pi, and OMP — plus a built-in MCP server for any MCP host.
 
 ## Website preview
 
@@ -199,7 +199,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for component and sequence di
 | `anthropic.py` | Messages ↔ Chat conversion (Claude Code): content blocks, tool_use/tool_result, typed SSE events |
 | `probe.py` | Live availability probing: one real 1-token request per model |
 | `mcp_server.py` | MCP stdio server (8 tools by default; 10 when write tools are explicitly enabled) |
-| `protocol_matrix.py` | Declared capability diagnostics for 10 providers × 3 client protocols |
+| `protocol_matrix.py` | Declared capability diagnostics for 8 providers × 3 client protocols |
 | `serve.py` | Daemon: proxy + UI + scheduler + auto-write Pi models.json |
 | `ui.py` | Web dashboard(9057): status, provider CRUD, model refresh, live config editor |
 | `refresh.py` | Poll provider APIs for free model changes. Pluggable sources |
