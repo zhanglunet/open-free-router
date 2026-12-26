@@ -120,6 +120,7 @@ ofr serve
 | `open-free-router setup` | 交互式向导：填写各上游源 API key |
 | `open-free-router refresh [--source NAME] [--dry-run]` | 拉取免费模型列表 |
 | `open-free-router refresh --probe-new` | 同上，但新模型需通过 1-token 实测才接入；消耗免费额度，默认关闭，定时刷新不会执行 |
+| `open-free-router merge-defaults [--apply] [--evidence-only]` | 把新版自带的默认清单（免费证明、新模型）合并进本机注册表；默认只预览，不联网，不改 Key 和自定义设置，写入后需重启 `serve` |
 | `open-free-router discover [--dry-run]` | 从公开目录发现待人工验证的候选免费提供商 |
 | `open-free-router discover --test --adopt` | 用声明的环境变量实测候选，只接入真实成功模型 |
 | `open-free-router add NAME --base-url URL [--model ID] [--auto-refresh]` | 添加 provider |
@@ -312,6 +313,8 @@ Token 的 `/api/resilience` 与 `/api/resilience/reset` 提供，状态使用 Ke
 | `discovery.py` / `public_catalog.py` | 候选发现、可信接入与公开目录脱敏导出 |
 | `serve.py` | 守护进程：拉起 proxy + UI + scheduler，启动时自动写入 Pi models.json |
 | `ui.py` | Web 仪表盘（9057）：状态查看、Provider 增删改、模型刷新、实时配置编辑、Live Status 实测面板 |
+| `defaults_merge.py` | 把新版默认清单合并进已有注册表，不恢复已移除的条目 |
+| `experimental/` | 尚未接入主程序的实验代码，其他模块不得引用 |
 | `refresh.py` | 轮询提供商 API 获取免费模型变化，支持 pluggable sources |
 | `sync.py` | 9 客户端配置同步（去重、保留用户手工配置、只下发本地 token） |
 | `registry.py` | 注册中心（ProviderConfig / ModelInfo 数据模型 + YAML 持久化） |

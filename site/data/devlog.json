@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T11:12:52.707Z",
+  "updated_at": "2026-12-26T12:07:49.606Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-26-自带的默认清单可以合并进本机配置",
+      "date": "2026-12-26",
+      "type": "feature",
+      "version": "开发更新",
+      "title": "自带的默认清单可以合并进本机配置",
+      "summary": "新增 merge-defaults 命令，老用户也能拿到新的免费证明和模型；连续限流时等待会逐步加长。",
+      "items": [
+        "merge-defaults 默认只预览，加 --apply 才写入，不联网，不改 Key 和自定义设置，删掉的模型不会回来",
+        "同一模型连续返回 429 且上游没给等待时间时，等待逐次翻倍，最长 1 小时，成功后恢复",
+        "删除 60 个从未接入主程序的模块，另有 3 个移到实验目录"
+      ]
+    },
     {
       "id": "2026-12-26-默认清单去掉-nous",
       "date": "2026-12-26",

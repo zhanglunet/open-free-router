@@ -102,6 +102,7 @@ The [`open-free-router` npm package](https://www.npmjs.com/package/open-free-rou
 | `open-free-router setup` | Interactive wizard: fill in API keys for all providers |
 | `open-free-router refresh [--source NAME] [--dry-run]` | Refresh free models from APIs |
 | `open-free-router refresh --probe-new` | Same, but adopt a new model only if a real 1-token request succeeds. Spends free-tier quota, so it is off by default and the scheduler never runs it |
+| `open-free-router merge-defaults [--apply] [--evidence-only]` | Bring newer shipped defaults (free-tier evidence, new models) into your registry. Previews by default, works offline, keeps your keys and settings; restart `serve` after applying |
 | `open-free-router add NAME --base-url URL [--model ID] [--auto-refresh]` | Add a provider |
 | `open-free-router sync --agent codex,claude,kimi,…` | Sync 9 client configs; `--codex-model` / `--claude-model` pick defaults |
 | `open-free-router mcp [--print-config]` | Built-in MCP stdio server; print host registration snippets |
@@ -200,6 +201,8 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for component and sequence di
 | `protocol_matrix.py` | Declared capability diagnostics for 6 providers × 3 client protocols |
 | `serve.py` | Daemon: proxy + UI + scheduler + auto-write Pi models.json |
 | `ui.py` | Web dashboard(9057): status, provider CRUD, model refresh, live config editor |
+| `defaults_merge.py` | Merge newer shipped defaults into an existing registry; removed entries stay removed |
+| `experimental/` | Code not wired into the program yet; nothing else may import it |
 | `refresh.py` | Poll provider APIs for free model changes. Pluggable sources |
 | `registry.py` | Registry (ProviderConfig / ModelInfo data model + YAML persistence) |
 | `config.py` | Config loader (config.yaml + defaults + path resolution) |

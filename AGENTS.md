@@ -18,6 +18,7 @@ this repo has arrived at through actual defects — see [`CLAUDE.md`](CLAUDE.md)
 | `open-free-router ui` | Web dashboard standalone |
 | `open-free-router setup` | Interactive wizard: fill in API keys for all providers |
 | `open-free-router refresh [--source NAME] [--dry-run] [--probe-new]` | Poll provider APIs for free model changes; `--probe-new` adopts a new model only if a real 1-token request succeeds (off by default, never run by the scheduler) |
+| `open-free-router merge-defaults [--apply] [--evidence-only]` | Merge newer shipped defaults into the existing registry: preview by default, offline, never automatic; restart `serve` after `--apply` |
 | `open-free-router discover [--dry-run] [--output PATH]` | Find review-only free-provider candidates from the public directory |
 | `open-free-router discover --test --adopt` | Test candidates with declared credential env vars and adopt only successful models |
 | `open-free-router add NAME --base-url URL [--upstream-url URL] [--model ID] [--auto-refresh]` | Add a provider to registry |
@@ -33,7 +34,7 @@ this repo has arrived at through actual defects — see [`CLAUDE.md`](CLAUDE.md)
 
 - `~/.config/open-free-router/config.yaml` (or `./config.yaml` in CWD)
 - `registry.yaml` is the single source of truth for providers + models
-- `registry.yaml` on first `serve` is auto-created from `registry.default.yaml`
+- `registry.yaml` on first `serve` is auto-created from `registry.default.yaml`; later template changes reach it only through `merge-defaults`
 - Both files get `.bak-YYYYMMDD-HHMMSS` backups on write
 - API keys live in `registry.yaml` — never commit
 - Auto-discovered providers use `api_key_env`; registry stores the environment-variable name, never its value
@@ -51,7 +52,7 @@ this repo has arrived at through actual defects — see [`CLAUDE.md`](CLAUDE.md)
 
 ```
 src/open_free_router/
-├── cli.py              # argparser → serve/ui/refresh/add/sync/setup/mcp/status/models/doctor
+├── cli.py              # argparser → serve/ui/refresh/merge-defaults/add/sync/setup/mcp/status/models/doctor
 ├── config.py           # Config class: loads config.yaml, resolves paths
 ├── registry.py         # Registry CRUD: ProviderConfig + ModelInfo dataclasses
 ├── registry.default.yaml  # Template with 6 upstream sources, no API keys
@@ -63,6 +64,8 @@ src/open_free_router/
 ├── discovery.py        # Candidate-only free-provider discovery; never mutates registry
 ├── public_catalog.py   # Credential-free provider/model catalog export
 ├── protocol_matrix.py  # Declared provider × client-protocol matrix + config diagnostics
+├── defaults_merge.py   # Shipped defaults → existing registry (evidence, new entries); user edits win
+├── experimental/       # Not wired in; nothing outside may import it. Delete if unused by 2027-03-31
 ├── refresh.py          # Dispatches per-provider refresh from refresh_sources/
 ├── refresh_sources/    # Pluggable: openrouter.py, nvidia_nim.py, groq.py, etc.
 ├── serve.py            # Daemon: proxy + UI + scheduler + Pi models.json writer
@@ -127,6 +130,7 @@ src/open_free_router/
 - `tests/test_serve.py` — 2 tests: Pi models.json format, skip when no Pi dir
 - `tests/test_discovery.py` — candidate filtering, registry exclusion, and secure persistence
 - `tests/test_public_catalog.py` — redacted public catalog and credential-field rejection
+- `tests/test_defaults_merge.py` — merging shipped defaults: evidence renewal, removed entries, preview
 - `tests/test_protocol_matrix.py` — shipped providers × 3 protocols matrix, text/reasoning/tools/usage/errors and field isolation
 - Run: `pip install -e ".[dev]" && python3 -m pytest tests/ -v`
 - CI: GitHub Actions in `.github/workflows/` — `ci.yml` (Python 3.11/3.12, Worker, npm, site build), `site.yml` (site audit), `data-refresh.yml` and `deployed-freshness.yml` (scheduled), `requirements-map.yml`. The site is deployed by hand with `npm run deploy`

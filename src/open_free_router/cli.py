@@ -72,6 +72,54 @@ def cmd_refresh(args):
         print("\n✓ no changes")
 
 
+def cmd_merge_defaults(args):
+    """Bring newer shipped defaults into an existing registry; preview by default."""
+    from open_free_router.defaults_merge import (
+        OFFERED_FILE, load_offered, merge_defaults, save_offered, shipped_entries,
+    )
+    cfg = Config()
+    if not cfg.registry_path.exists():
+        print("No registry yet: the first `open-free-router serve` creates it from the current defaults.")
+        return
+    offered_path = cfg.data_dir / OFFERED_FILE
+    try:
+        offered = load_offered(offered_path)
+    except ValueError as exc:
+        print(f"✗ {exc}\n  Nothing was changed. Fix or remove that file, then run this again.")
+        sys.exit(1)
+    shipped = Registry.load(TEMPLATE)
+    merged, report = merge_defaults(
+        Registry.load(cfg.registry_path), shipped, offered, evidence_only=args.evidence_only
+    )
+    labels = (
+        ("evidence_updated", "newer free-tier evidence"),
+        ("models_added", "models to add"),
+        ("providers_added", "providers to add (need an API key)"),
+        ("removed_since", "skipped, offered before and since removed from yours"),
+        ("different_upstream", "skipped, your URL points to another service"),
+        ("no_longer_shipped", "no longer in the defaults, kept in yours"),
+    )
+    for name, label in labels:
+        if report[name]:
+            print(f"{label}: {len(report[name])}")
+            for item in report[name]:
+                print(f"  {item}")
+    changed = any(report[name] for name in ("evidence_updated", "models_added", "providers_added"))
+    if not changed:
+        print("✓ already up to date")
+    if not args.apply:
+        if changed:
+            print("\nPreview only. Run again with --apply to write it.")
+        return
+    if changed:
+        merged.save(cfg.registry_path)
+    if not args.evidence_only:
+        save_offered(offered_path, offered | shipped_entries(shipped))
+    if changed:
+        print("\n✔ registry updated (previous version kept as a .bak file)")
+        print("  Restart `open-free-router serve`: a running one keeps the old list and can write it back.")
+
+
 def cmd_ui(args):
     cfg = Config()
     _bootstrap_registry(cfg)
@@ -904,6 +952,15 @@ def main():
         help="per-model probe timeout in seconds (default 30, with --probe-new)",
     )
     p_refresh.set_defaults(func=cmd_refresh)
+
+    p_merge = sub.add_parser(
+        "merge-defaults",
+        help="bring newer shipped defaults (free-tier evidence, models) into your registry",
+    )
+    p_merge.add_argument("--apply", action="store_true", help="write the changes; default is a preview")
+    p_merge.add_argument("--evidence-only", action="store_true",
+                         help="only refresh free-tier evidence, add no models or providers")
+    p_merge.set_defaults(func=cmd_merge_defaults)
 
     p_ui = sub.add_parser("ui", help="start web dashboard")
     p_ui.set_defaults(func=cmd_ui)
