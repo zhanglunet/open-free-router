@@ -16,6 +16,7 @@ from open_free_router.refresh_sources import (
     deepseek,
     google_ai_studio,
     groq,
+    nous,
     nvidia_nim,
     openrouter,
     poolside,
@@ -43,7 +44,30 @@ def test_shipped_models_survive_a_refresh(provider):
     assert shipped <= set(ALLOWLISTED[provider].KNOWN_FREE)
 
 
-def _openrouter_model(model_id, supported):
+@pytest.mark.parametrize("provider", ["bigmodel-glm-coding", "google-ai-studio", "groq", "nvidia-nim"])
+def test_refresh_keeps_shipped_capabilities(provider):
+    """These sources' APIs declare no capabilities, so the source must know them.
+
+    refresh() replaces the model objects, and routing drops a model whose
+    tool_calling flag went back to False.
+    """
+    shipped = {
+        m.effective_upstream_id: (m.tool_calling, m.reasoning)
+        for m in Registry.load(DEFAULT_REGISTRY).get(provider).models
+    }
+    response = MagicMock()
+    # Google's source reads "models"/"name", the others "data"/"id".
+    response.json.return_value = {
+        "data": [{"id": mid} for mid in shipped],
+        "models": [{"name": f"models/{mid}"} for mid in shipped],
+    }
+    source = ALLOWLISTED[provider]
+    with patch.object(source.requests, "get", return_value=response):
+        refreshed = source.fetch("https://upstream.example/v1", api_key="test-placeholder")
+    assert {m.id: (m.tool_calling, m.reasoning) for m in refreshed} == shipped
+
+
+def _declared_model(model_id, supported):
     return {
         "id": model_id,
         "context_length": 262144,
@@ -53,15 +77,16 @@ def _openrouter_model(model_id, supported):
     }
 
 
-def test_openrouter_capabilities_come_from_declared_parameters():
+@pytest.mark.parametrize("source", [openrouter, nous])
+def test_capabilities_come_from_declared_parameters(source):
     response = MagicMock()
     response.json.return_value = {"data": [
-        _openrouter_model("vendor/agentic:free", ["tools", "reasoning", "max_tokens"]),
-        _openrouter_model("vendor/plain:free", ["max_tokens"]),
-        _openrouter_model("vendor/undeclared:free", None),
+        _declared_model("vendor/agentic:free", ["tools", "reasoning", "max_tokens"]),
+        _declared_model("vendor/plain:free", ["max_tokens"]),
+        _declared_model("vendor/undeclared:free", None),
     ]}
-    with patch.object(openrouter.requests, "get", return_value=response):
-        models = {m.id: m for m in openrouter.fetch("https://openrouter.ai/api/v1")}
+    with patch.object(source.requests, "get", return_value=response):
+        models = {m.id: m for m in source.fetch("https://upstream.example/v1", api_key="test-placeholder")}
     flags = {mid: (m.tool_calling, m.reasoning) for mid, m in models.items()}
     assert flags == {
         "vendor/agentic:free": (True, True),

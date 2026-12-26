@@ -57,7 +57,8 @@ def fetch(provider_base_url: str, api_key: str | None = None) -> List[ModelInfo]
             name=m.get("displayName", mid),
             context_window=int(ctx),
             max_tokens=min(int(ctx), 8192),
-            reasoning="pro" in mid or "flash" in mid,
+            reasoning="flash" in mid,
+            tool_calling="flash" in mid,
         ))
 
     print(f"  Found {len(models)} free {SOURCE_NAME} models")
