@@ -1,0 +1,701 @@
+{
+ "entries": {
+  "src/open_free_router/cli.py": "open-free-router 命令"
+ },
+ "capabilities": [
+  {
+   "id": "access",
+   "name": "让客户端用得上",
+   "about": "客户端、插件和 AI 助手怎么找到并连上本机网关"
+  },
+  {
+   "id": "models",
+   "name": "接上各家模型",
+   "about": "把协议不同、来源不同的模型接成同一个入口，并管好目录和密钥"
+  },
+  {
+   "id": "routing",
+   "name": "选哪个模型、走哪条路",
+   "about": "收到请求后挑哪个模型，失败了换到哪里，用户怎么指定"
+  },
+  {
+   "id": "quota",
+   "name": "盯住额度和健康",
+   "about": "还剩多少额度、后端活不活、多久能再试"
+  },
+  {
+   "id": "record",
+   "name": "记下来、看得见、能复现",
+   "about": "每次选路和换路为什么这样做，事后能查、能重算"
+  },
+  {
+   "id": "approve",
+   "name": "换路和改配置要人点头",
+   "about": "从真实流量得出建议，经验证、监督、审批后才改配置，改坏了能退回"
+  },
+  {
+   "id": "local",
+   "name": "本机模型",
+   "about": "在自己的机器上换模型、排显存"
+  },
+  {
+   "id": "skills",
+   "name": "管好路由技能",
+   "about": "给 AI 用的路由技能怎么定做法、怎么验收、怎么准入"
+  },
+  {
+   "id": "sandbox",
+   "name": "在沙盒里跑代码",
+   "about": "让用户选个模型，在隔离环境里跑代码"
+  }
+ ],
+ "requirements": {
+  "PRD-14": {
+   "capability": "access",
+   "goal": "让 AI 助手通过 MCP 只读地查：现在有哪些模型可用、实时状态怎样",
+   "source": "docs/plans/2026-10-17-mcp-tools-schema.md",
+   "relations": []
+  },
+  "PRD-15": {
+   "capability": "access",
+   "goal": "把本项目做成一个插件市场，9 种客户端能按统一方式安装",
+   "source": "docs/plans/2026-10-17-marketplace-v1.md",
+   "relations": []
+  },
+  "PRD-16": {
+   "capability": "access",
+   "goal": "给 AI 助手一份技能说明和一条查询命令：找一个现在能用的免费模型",
+   "source": "docs/plans/2026-10-17-skill-md.md",
+   "relations": [
+    {
+     "to": "PRD-14",
+     "why": "查可用模型时改用它的 MCP 工具",
+     "lines": [
+      75,
+      76
+     ]
+    }
+   ]
+  },
+  "PRD-116": {
+   "capability": "access",
+   "goal": "弄清 OpenCode 的配置格式，预设文件该怎么写才能被读到",
+   "source": "docs/plans/2026-10-21-opencode-config.md",
+   "relations": []
+  },
+  "PRD-473": {
+   "capability": "access",
+   "goal": "一条命令检查本机配置哪里有问题，并生成客户端配置，不覆盖用户已有的值",
+   "source": "docs/plans/2026-11-17-cli-doctor-design.md",
+   "relations": [
+    {
+     "to": "PRD-173",
+     "why": "分工：那条查用户自带后端，这条查客户端配置",
+     "lines": [
+      32,
+      34
+     ]
+    }
+   ]
+  },
+  "PRD-115": {
+   "capability": "access",
+   "goal": "定下和同类工具比较的 16 个维度和 4 家对象，供网站的对照页使用",
+   "source": "docs/plans/2026-10-21-comparison-dimensions.md",
+   "relations": []
+  },
+  "PRD-60": {
+   "capability": "models",
+   "goal": "把各家接口的请求、响应和错误统一成一种，客户端不用管上游差异",
+   "source": "docs/plans/protocol-unify.md",
+   "relations": [
+    {
+     "to": "PRD-59",
+     "why": "错误码按它定的触发条件映射",
+     "lines": [
+      199
+     ]
+    }
+   ]
+  },
+  "PRD-173": {
+   "capability": "models",
+   "goal": "让用户用自己已经付费的后端（BYOS），并能优先使用",
+   "source": "docs/plans/2026-10-25-byos-access.md",
+   "relations": []
+  },
+  "PRD-257": {
+   "capability": "models",
+   "goal": "给所有后端定一套统一的会话、流式、取消和失败约定，换后端不用改客户端",
+   "source": "docs/plans/2026-10-28-prd-257-backend-routing.md",
+   "relations": []
+  },
+  "PRD-258": {
+   "capability": "models",
+   "goal": "第三方后端插件接流量之前先做安全检查，高风险的不放行",
+   "source": "docs/plans/2026-10-28-prd-258-plugin-gate.md",
+   "relations": []
+  },
+  "PRD-466": {
+   "capability": "models",
+   "goal": "自动拉取带签名的模型目录，验过签名才更新，不覆盖用户自己的设置",
+   "source": "docs/plans/2026-11-17-signed-catalog-design.md",
+   "relations": [
+    {
+     "to": "PRD-467",
+     "why": "共用目录里的额度字段",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "to": "PRD-201",
+     "why": "把同步结果和漂移报告交给看板展示",
+     "lines": [
+      155
+     ]
+    }
+   ]
+  },
+  "PRD-322": {
+   "capability": "models",
+   "goal": "给后端清单分类，并能按名称、描述和标签搜索",
+   "source": "docs/plans/2026-11-08-prd-322-t1-design.md",
+   "relations": []
+  },
+  "PRD-474": {
+   "capability": "models",
+   "goal": "把上游密钥加密后存盘，支持更换主密钥和从旧配置迁移",
+   "source": "docs/plans/2026-11-17-encrypted-key-design.md",
+   "relations": [
+    {
+     "to": "PRD-473",
+     "why": "解密后交给它的启动器，只注入子进程",
+     "lines": [
+      23
+     ]
+    }
+   ]
+  },
+  "PRD-59": {
+   "capability": "routing",
+   "goal": "请求失败时何时换后端、怎么重试，以及怎样按质量、成本和延迟选路",
+   "source": "docs/plans/failover-routing-policy.md",
+   "relations": [
+    {
+     "to": "PRD-60",
+     "why": "把错误分类表交给它做统一错误码",
+     "lines": [
+      45
+     ]
+    }
+   ]
+  },
+  "PRD-202": {
+   "capability": "routing",
+   "goal": "用户说一句“换成便宜的”，系统先回显要换到哪里，确认后才换，还能一键换回",
+   "source": "docs/plans/2026-10-26-one-line-model-switch-design.md",
+   "relations": [
+    {
+     "to": "PRD-59",
+     "why": "沿用它的候选排序和成本口径",
+     "lines": [
+      32
+     ]
+    },
+    {
+     "to": "PRD-201",
+     "why": "把切换事件写进它的 trace",
+     "lines": [
+      33
+     ]
+    },
+    {
+     "to": "PRD-173",
+     "why": "只读它的订阅标注，不改接入层",
+     "lines": [
+      34
+     ]
+    }
+   ]
+  },
+  "PRD-294": {
+   "capability": "routing",
+   "goal": "在指令里写 @后端名 就能指定后端；后端不健康只报告，不擅自换路",
+   "source": "docs/plans/2026-11-04-prd-294-at-backend-ref-design.md",
+   "relations": [
+    {
+     "to": "PRD-257",
+     "why": "把解析出的后端 id 交给它",
+     "lines": [
+      27,
+      33
+     ]
+    },
+    {
+     "to": "PRD-280",
+     "why": "和它共用后端 id",
+     "lines": [
+      27,
+      33
+     ]
+    }
+   ]
+  },
+  "PRD-470": {
+   "capability": "routing",
+   "goal": "同一个模型有多家提供时合成一组，并能按名字选用一条回退链",
+   "source": "docs/plans/2026-11-17-model-groups-design.md",
+   "relations": [
+    {
+     "to": "PRD-202",
+     "why": "换模型时可以指定配置档",
+     "lines": [
+      39,
+      41
+     ]
+    }
+   ]
+  },
+  "PRD-471": {
+   "capability": "routing",
+   "goal": "同一段对话 30 分钟内固定用一个模型；必须换时生成一份交接说明",
+   "source": "docs/plans/2026-11-17-sticky-sessions-design.md",
+   "relations": [
+    {
+     "to": "PRD-230",
+     "why": "本地换模型时复用它的交接",
+     "lines": [
+      39,
+      41
+     ]
+    },
+    {
+     "to": "PRD-202",
+     "why": "分工：那条是用户主动换，这条是自动保持",
+     "lines": [
+      43
+     ]
+    }
+   ]
+  },
+  "PRD-476": {
+   "capability": "routing",
+   "goal": "让一个小模型先看请求，判断该用写代码、看图还是普通档",
+   "source": "docs/plans/2026-11-17-decision-routing-design.md",
+   "relations": [
+    {
+     "to": "PRD-202",
+     "why": "分工：那条按固定规则，这条由模型判断",
+     "lines": [
+      31,
+      33
+     ]
+    }
+   ]
+  },
+  "PRD-475": {
+   "capability": "routing",
+   "goal": "把同一个问题同时发给几个模型，再合成一份答案；默认关闭，有预算上限",
+   "source": "docs/plans/2026-11-17-fusion-design.md",
+   "relations": []
+  },
+  "PRD-477": {
+   "capability": "routing",
+   "goal": "发给模型前先压缩提示词；关键词对不上就用原文",
+   "source": "docs/plans/2026-11-17-prompt-compression-design.md",
+   "relations": []
+  },
+  "PRD-96": {
+   "capability": "quota",
+   "goal": "按剩余额度给后端打分；过期的额度数据不当真，并在面板上标明",
+   "source": "docs/plans/failover-routing-policy.md",
+   "relations": [
+    {
+     "to": "PRD-59",
+     "why": "把额度规则补进它的策略",
+     "lines": [
+      1,
+      250,
+      252
+     ]
+    }
+   ]
+  },
+  "PRD-131": {
+   "capability": "quota",
+   "goal": "按配置好的顺序逐个检查后端，第一个不可用就换到下一个并留记录",
+   "source": "docs/plans/2026-11-08-prd-131-t1-design.md",
+   "relations": [
+    {
+     "to": "PRD-294",
+     "why": "分工：那条是用户指定，这条是运行时自动换",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  "PRD-467": {
+   "capability": "quota",
+   "goal": "在本机按密钥统计已用请求数和 token，避免并行请求一起超限",
+   "source": "docs/plans/2026-11-17-per-key-quota-design.md",
+   "relations": [
+    {
+     "to": "PRD-96",
+     "why": "沿用它的额度过期时间",
+     "lines": [
+      72
+     ]
+    },
+    {
+     "to": "PRD-59",
+     "why": "照它的滑动窗口做法实现",
+     "lines": [
+      52
+     ]
+    },
+    {
+     "to": "PRD-466",
+     "why": "用目录里的额度值",
+     "lines": [
+      237,
+      239
+     ]
+    },
+    {
+     "to": "PRD-173",
+     "why": "订阅候选先排序，再一起过额度关",
+     "lines": [
+      195
+     ]
+    }
+   ]
+  },
+  "PRD-469": {
+   "capability": "quota",
+   "goal": "上游说“过一会儿再试”时，从响应头和正文里读出要等多少秒",
+   "source": "docs/plans/2026-11-17-retry-after-deep-parse-design.md",
+   "relations": [
+    {
+     "to": "PRD-60",
+     "why": "在它只读响应头的基础上补读正文",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  "PRD-472": {
+   "capability": "quota",
+   "goal": "控制健康检查的频率，刚查过的跳过，会耗额度的少查",
+   "source": "docs/plans/2026-11-17-health-check-throttling-design.md",
+   "relations": []
+  },
+  "PRD-149": {
+   "capability": "record",
+   "goal": "每次换后端都成对记下“为什么换”和“换了之后怎样”",
+   "source": "docs/plans/2026-10-23-failover-audit-ledger.md",
+   "relations": []
+  },
+  "PRD-174": {
+   "capability": "record",
+   "goal": "给每条检查结论标明是实测的、推断的还是存疑的",
+   "source": "docs/plans/2026-10-25-doctor-honest-labeling.md",
+   "relations": [
+    {
+     "to": "PRD-149",
+     "why": "在它的审计账本里加上可信度标注",
+     "lines": [
+      17
+     ]
+    }
+   ]
+  },
+  "PRD-201": {
+   "capability": "record",
+   "goal": "记录每次选路的模型、延迟和失败原因，用看板查看，并定期跑分看质量有没有漂移",
+   "source": "docs/plans/2026-10-26-routing-observability-design.md",
+   "relations": [
+    {
+     "to": "PRD-149",
+     "why": "分工：那条是事后审计，这条是实时观测",
+     "lines": [
+      34,
+      190
+     ]
+    }
+   ]
+  },
+  "PRD-308": {
+   "capability": "record",
+   "goal": "每次选路存一个重放包，原样重算，对不上就报错",
+   "source": "docs/plans/2026-11-07-prd-308-ofr-route-replay-pack-t1.md",
+   "relations": [
+    {
+     "to": "PRD-229",
+     "why": "沿用它“只出推荐、不自动执行”的规矩",
+     "lines": [
+      32,
+      47
+     ]
+    }
+   ]
+  },
+  "PRD-350": {
+   "capability": "record",
+   "goal": "把推荐换路时的健康和额度快照存下来，事后能重算“当时为什么选它”",
+   "source": "docs/plans/2026-11-11-prd-350-routing-replay-design.md",
+   "relations": [
+    {
+     "to": "PRD-280",
+     "why": "分工：那条管配置退回，这条管决策重算",
+     "lines": [
+      25,
+      27
+     ]
+    },
+    {
+     "to": "PRD-201",
+     "why": "分工：那条看实时情况",
+     "lines": [
+      25,
+      27
+     ]
+    },
+    {
+     "to": "PRD-257",
+     "why": "分工：那条管请求转发",
+     "lines": [
+      25,
+      27
+     ]
+    }
+   ]
+  },
+  "PRD-229": {
+   "capability": "approve",
+   "goal": "从真实流量里算出哪类请求走哪个后端更省，给出带证据的推荐",
+   "source": "docs/plans/2026-10-26-learning-gateway-design.md",
+   "relations": [
+    {
+     "to": "PRD-173",
+     "why": "分工：那条管接进来，这条管用得省",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "to": "PRD-201",
+     "why": "分工：那条管实时展示",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  "PRD-378": {
+   "capability": "approve",
+   "goal": "收到后端异常告警先重算一遍，能复现的才进入换路审批",
+   "source": "docs/plans/2026-11-12-prd-378-backend-verification-bench-design.md",
+   "relations": [
+    {
+     "to": "PRD-364",
+     "why": "把复现过的告警交给它审批",
+     "lines": [
+      12,
+      21
+     ]
+    },
+    {
+     "to": "PRD-350",
+     "why": "分工：那条重算决策，这条复现告警",
+     "lines": [
+      34,
+      14
+     ]
+    }
+   ]
+  },
+  "PRD-447": {
+   "capability": "approve",
+   "goal": "让人看到换路建议是怎么得出的，能批注、退回；没点头的不往下走",
+   "source": "docs/plans/2026-11-15-prd-447-backend-supervision-bench-design.md",
+   "relations": [
+    {
+     "to": "PRD-424",
+     "why": "分工：那条评审配置草稿",
+     "lines": [
+      74
+     ]
+    }
+   ]
+  },
+  "PRD-364": {
+   "capability": "approve",
+   "goal": "把各处来的换路建议收进一个待批清单，人批准或拒绝，本身不改配置",
+   "source": "docs/plans/2026-11-11-prd-364-reroute-inbox-design.md",
+   "relations": [
+    {
+     "to": "PRD-350",
+     "why": "和它用同源的快照",
+     "lines": [
+      14
+     ]
+    },
+    {
+     "to": "PRD-336",
+     "why": "打算接收它回退失败的条目",
+     "lines": [
+      67
+     ]
+    }
+   ]
+  },
+  "PRD-401": {
+   "capability": "approve",
+   "goal": "多人值班时一起看后端状况，每条改动都署名，没被接受的不生效",
+   "source": "docs/plans/2026-11-13-prd-401-backend-collab-session-design.md",
+   "relations": [
+    {
+     "to": "PRD-364",
+     "why": "分工：各管一段人工环节",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "to": "PRD-378",
+     "why": "分工：那条验证告警",
+     "lines": [
+      34,
+      36
+     ]
+    }
+   ]
+  },
+  "PRD-424": {
+   "capability": "approve",
+   "goal": "配置草稿成稿前，先按固定规则查数字、口径和引用，再交模型判断",
+   "source": "docs/plans/2026-11-14-prd-424-backend-review-pipeline-design.md",
+   "relations": [
+    {
+     "to": "PRD-378",
+     "why": "接在它之后，不重复验证",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "to": "PRD-401",
+     "why": "分工：那条管多人协作过程",
+     "lines": [
+      14
+     ]
+    }
+   ]
+  },
+  "PRD-280": {
+   "capability": "approve",
+   "goal": "每次改路由配置前先留快照，健康检查失败就自动退回上一版",
+   "source": "docs/plans/2026-10-29-prd-280-route-config-snapshot.md",
+   "relations": [
+    {
+     "to": "PRD-257",
+     "why": "把它的路由表一起存进快照",
+     "lines": [
+      26
+     ]
+    },
+    {
+     "to": "PRD-149",
+     "why": "分工：运行时换路由它记录",
+     "lines": [
+      19
+     ]
+    }
+   ]
+  },
+  "PRD-230": {
+   "capability": "local",
+   "goal": "对话中途更换本机模型，不断线、不丢上下文，失败就退回原模型",
+   "source": "docs/plans/2026-10-26-local-model-hot-swap-design.md",
+   "relations": [
+    {
+     "to": "PRD-60",
+     "why": "切换前后靠它保持输出格式一致",
+     "lines": [
+      20
+     ]
+    },
+    {
+     "to": "PRD-59",
+     "why": "自己退不回去时交给它换后端",
+     "lines": [
+      30
+     ]
+    },
+    {
+     "to": "PRD-173",
+     "why": "分工：那条管云端后端",
+     "lines": [
+      31
+     ]
+    }
+   ]
+  },
+  "PRD-336": {
+   "capability": "local",
+   "goal": "换本机模型前先算显存够不够、先卸哪个、失败怎么退",
+   "source": "docs/plans/2026-11-09-prd-336-gpu-orchestra-design.md",
+   "relations": [
+    {
+     "to": "PRD-230",
+     "why": "为它决定显存和卸载顺序",
+     "lines": [
+      1,
+      13
+     ]
+    }
+   ]
+  },
+  "PRD-530": {
+   "capability": "skills",
+   "goal": "给路由技能定一套标准做法：五个步骤、技能清单、命令入口和案例库",
+   "source": "docs/plans/2026-11-19-prd-530-ofr-methodology-design.md",
+   "relations": []
+  },
+  "PRD-483": {
+   "capability": "skills",
+   "goal": "定期检查路由技能还管不管用，过期或重叠的进整改清单",
+   "source": "docs/plans/2026-11-17-prd-483-ofr-skill-evaluation-design.md",
+   "relations": []
+  },
+  "PRD-506": {
+   "capability": "skills",
+   "goal": "调用配置变更技能前，先核对参数、前提条件和失败时怎么办",
+   "source": "docs/plans/2026-11-17-prd-506-config-change-skill-contract-design.md",
+   "relations": []
+  },
+  "PRD-553": {
+   "capability": "skills",
+   "goal": "新技能进门前过五层检查，结果交人决定",
+   "source": "docs/plans/2026-11-20-prd-553-ofr-admission-design.md",
+   "relations": []
+  },
+  "PRD-576": {
+   "capability": "skills",
+   "goal": "主动给路由产物挑毛病，能复现的问题才记下来交人处理",
+   "source": "docs/plans/2026-11-20-prd-576-ofr-hunting-design.md",
+   "relations": []
+  },
+  "PRD-79": {
+   "capability": "sandbox",
+   "goal": "在隔离环境里跑一段代码，模型失败时自动换一个重试",
+   "source": "docs/plans/2026-10-19-sandbox-design.md",
+   "relations": []
+  }
+ }
+}
