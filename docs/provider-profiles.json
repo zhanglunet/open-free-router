@@ -186,37 +186,6 @@
       "confidence": "estimated"
     }
   },
-  "opencode-zen-free": {
-    "zh_name": "OpenCode Zen 免费路由",
-    "organization": "OpenCode",
-    "region": "全球",
-    "background_zh": "OpenCode 生态提供的模型路由入口，聚合多个带 free 标识的模型，适合代码代理和终端工作流。",
-    "strengths_zh": [
-      "代码代理适配",
-      "无需单独切换多个端点",
-      "免费模型集合"
-    ],
-    "cautions_zh": "模型别名与上游映射可能变化，工具调用能力必须逐个实测。",
-    "official_url": "https://opencode.ai/docs/zen/",
-    "key_url": "https://opencode.ai/zen/",
-    "key_steps_zh": [
-      "注册 OpenCode 账户",
-      "打开 Zen 控制台创建 API Key",
-      "免费标识模型可直接调用"
-    ],
-    "free_quota_zh": "带 free 标识的模型免费；别名与上游映射可能变化，工具调用需逐个实测。",
-    "free_tier": {
-      "has_free_tier": true,
-      "requests_per_day": null,
-      "tokens_per_minute": null,
-      "rate_limit_rpm": null,
-      "over_limit_behavior": "unknown",
-      "source": "docs/provider-profiles.json free_quota_zh",
-      "source_note_zh": "带 free 标识的模型免费；别名与上游映射可能变化，工具调用需逐个实测。数值字段暂未收录公开可验证的确切数字，留空不编造；以各官方文档/控制台为准。",
-      "updated_at": "2026-10-18",
-      "confidence": "estimated"
-    }
-  },
   "sensenova": {
     "zh_name": "商汤日日新 SenseNova",
     "organization": "商汤科技",

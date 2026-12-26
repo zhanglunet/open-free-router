@@ -36,11 +36,6 @@
       "latency_ms": null,
       "reason": "服务器探测返回 HTTP 410"
     },
-    "opencode-zen-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "服务器探测返回 HTTP 400"
-    },
     "openrouter": {
       "availability": "available",
       "latency_ms": 824,
@@ -195,55 +190,6 @@
       "checked_at": "2026-12-26T07:30:03.131Z",
       "status": "http_410",
       "reason": "服务器探测返回 HTTP 410"
-    },
-    "opencode-zen-free/big-pickle": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:02.743Z",
-      "status": "http_429",
-      "reason": "提供商对服务器探测请求限流"
-    },
-    "opencode-zen-free/mimo-v2.5-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:30:06.819Z",
-      "status": "http_400",
-      "reason": "服务器探测返回 HTTP 400"
-    },
-    "opencode-zen-free/north-mini-code-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:03.183Z",
-      "status": "http_400",
-      "reason": "服务器探测返回 HTTP 400"
-    },
-    "opencode-zen-free/nemotron-3-ultra-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:30:06.819Z",
-      "status": "http_400",
-      "reason": "服务器探测返回 HTTP 400"
-    },
-    "opencode-zen-free/deepseek-v4-flash-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:03.183Z",
-      "status": "http_400",
-      "reason": "服务器探测返回 HTTP 400"
-    },
-    "opencode-zen-free/ling-3.0-flash-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:30:06.819Z",
-      "status": "http_400",
-      "reason": "服务器探测返回 HTTP 400"
-    },
-    "opencode-zen-free/laguna-s-2.1-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:03.183Z",
-      "status": "http_400",
-      "reason": "服务器探测返回 HTTP 400"
     },
     "openrouter/nemotron-3-ultra:free": {
       "availability": "unverified",

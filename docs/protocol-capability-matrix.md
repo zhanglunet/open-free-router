@@ -42,7 +42,6 @@ open-free-router doctor --json
 | NVIDIA NIM | 5 | 0 | 1 | ✓ | ✓ | ✓ |
 | Nous Research | 2 | 0 | 0 | ✓ | ✓ | ✓ |
 | Poolside AI | 2 | 0 | 2 | ✓ | ✓ | ✓ |
-| OpenCode Zen Free | 7 | 0 | 0 | ✓ | ✓ | ✓ |
 | OpenRouter | 9 | 1 | 0 | ✓ | ✓ | ✓ |
 | SenseNova | 2 | 0 | 0 | ✓ | ✓ | ✓ |
 | StepFun | 1 | 0 | 0 | ✓ | ✓ | ✓ |

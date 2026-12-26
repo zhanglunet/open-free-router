@@ -52,7 +52,6 @@
 .mk-deepseek{left:82.5%;top:36.3%}
 .mk-bigmodel{left:81.8%;top:29.2%}
 .mk-gitee{left:81.68%;top:40.78%}
-.mk-zen{left:38%;top:40%}
 
 /* Tooltip */
 .mk-tip{position:absolute;left:50%;bottom:calc(100% + 10px);z-index:8;transform:translate(-50%,6px);min-width:158px;padding:.6rem .75rem;border:1px solid var(--line-strong);background:rgba(6,17,32,.96);box-shadow:0 10px 30px rgba(2,8,16,.5);text-align:left;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
@@ -62,13 +61,6 @@
 .mk-tip em{display:block;margin-top:.3rem;color:var(--mk,var(--cyan));font:700 .56rem var(--mono);font-style:normal}
 .map-marker:hover .mk-tip,.map-marker:focus .mk-tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .map-marker:focus-visible .mk-tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
-
-/* GLOBAL 分布式标记（OpenCode Zen） */
-.mk-global{--mk:var(--blue);width:46px;height:46px;margin:-23px 0 0 -23px}
-.mk-global .mk-dot{width:11px;height:11px}
-.mk-ring{position:absolute;inset:5px;border:1px dashed rgba(73,109,255,.6);border-radius:50%;animation:mk-spin 14s linear infinite}
-.mk-flag{position:absolute;top:calc(100% - 2px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:.28rem .5rem;border:1px solid var(--line-strong);background:rgba(7,23,41,.92);color:#9dc0d1;font:700 .5rem var(--mono);letter-spacing:.08em}
-@keyframes mk-spin{to{transform:rotate(360deg)}}
 
 /* 图例 */
 .map-legend{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:1rem;padding:.95rem 1.2rem;border:1px solid var(--line);background:rgba(8,24,43,.62)}
@@ -160,6 +152,5 @@
 }
 @media(prefers-reduced-motion:reduce){
   .mk-dot::before{animation:none;opacity:.35}
-  .mk-ring{animation:none}
   .mk-tip{transition:none}
 }
