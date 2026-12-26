@@ -1,0 +1,31 @@
+name: 需求和代码图谱
+
+# Builds a page that links each PRD to the code written for it, and keeps it in
+# this run's artifacts (nothing is deployed). reqkb.json says what each PRD is
+# for; everything else comes from commit titles and imports.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "reqkb.json"
+      - ".github/workflows/requirements-map.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: requirements-map-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  page:
+    name: Requirements map
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # which PRD a line was written for comes from history
+      - uses: zhanglunet/req-code-kb@main

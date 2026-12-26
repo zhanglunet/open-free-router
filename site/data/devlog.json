@@ -1,9 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T06:30:48.450Z",
+  "updated_at": "2026-12-26T07:25:52.549Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-26-新增需求和代码图谱",
+      "date": "2026-12-26",
+      "type": "feature",
+      "version": "开发更新",
+      "title": "新增需求和代码图谱",
+      "summary": "每次合并到 main 后自动生成一个网页，能看到每条需求要解决什么、改了哪些代码、有没有接进程序。",
+      "items": [
+        "在 GitHub Actions 的“需求和代码图谱”运行摘要里打开，需要登录 GitHub",
+        "图谱内容写在 reqkb.json，可以直接修改"
+      ]
+    },
     {
       "id": "2026-12-26-网站换到新地址",
       "date": "2026-12-26",
