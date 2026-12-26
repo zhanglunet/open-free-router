@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T05:18:08+00:00",
+  "generated_at": "2026-12-26T07:40:54+00:00",
   "status_as_of": "2026-10-31T10:15:02.720Z",
   "status_note": "Availability is the latest safe smoke-test snapshot, not an SLA. Capability score compares declared features only, not model intelligence. Free-tier claims require unexpired evidence; expired evidence is review_required.",
   "provider_count": 11,

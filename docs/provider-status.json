@@ -6,6 +6,16 @@
     "total": 40
   },
   "providers": {
+    "bigmodel-glm-coding": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "deepseek": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
     "google-ai-studio": {
       "availability": "unverified",
       "latency_ms": null,
@@ -16,7 +26,17 @@
       "latency_ms": null,
       "reason": "线上探测暂时读不到，上一次证据已过期"
     },
+    "nous": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
     "nvidia-nim": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "opencode-zen-free": {
       "availability": "unverified",
       "latency_ms": null,
       "reason": "线上探测暂时读不到，上一次证据已过期"
@@ -36,26 +56,6 @@
       "latency_ms": null,
       "reason": "线上探测暂时读不到，上一次证据已过期"
     },
-    "bigmodel-glm-coding": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "deepseek": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "nous": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "opencode-zen-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
     "stepfun": {
       "availability": "unverified",
       "latency_ms": null,
@@ -63,6 +63,34 @@
     }
   },
   "models": {
+    "bigmodel-glm-coding/glm-5.2": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "bigmodel-glm-coding/glm-5": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "deepseek/deepseek-chat": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "deepseek/deepseek-reasoner": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
     "google-ai-studio/gemini-2.5-flash": {
       "availability": "unverified",
       "latency_ms": null,
@@ -119,6 +147,20 @@
       "status": "no_recent_evidence",
       "reason": "线上探测暂时读不到，上一次证据已过期"
     },
+    "nous/ling-3.0-flash:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "nous/step-3.7-flash:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
     "nvidia-nim/minimax-m3": {
       "availability": "unverified",
       "latency_ms": null,
@@ -148,6 +190,55 @@
       "reason": "线上探测暂时读不到，上一次证据已过期"
     },
     "nvidia-nim/deepseek-v4-flash": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "opencode-zen-free/big-pickle": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "opencode-zen-free/mimo-v2.5-free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "opencode-zen-free/north-mini-code-free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "opencode-zen-free/nemotron-3-ultra-free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "opencode-zen-free/deepseek-v4-flash-free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "opencode-zen-free/ling-3.0-flash-free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "线上探测暂时读不到，上一次证据已过期"
+    },
+    "opencode-zen-free/laguna-s-2.1-free": {
       "availability": "unverified",
       "latency_ms": null,
       "checked_at": "",
@@ -239,97 +330,6 @@
       "reason": "线上探测暂时读不到，上一次证据已过期"
     },
     "sensenova/glm-5.2": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "bigmodel-glm-coding/glm-5.2": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "bigmodel-glm-coding/glm-5": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "deepseek/deepseek-chat": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "deepseek/deepseek-reasoner": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "nous/ling-3.0-flash:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "nous/step-3.7-flash:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "opencode-zen-free/big-pickle": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "opencode-zen-free/mimo-v2.5-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "opencode-zen-free/north-mini-code-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "opencode-zen-free/nemotron-3-ultra-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "opencode-zen-free/deepseek-v4-flash-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "opencode-zen-free/ling-3.0-flash-free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "",
-      "status": "no_recent_evidence",
-      "reason": "线上探测暂时读不到，上一次证据已过期"
-    },
-    "opencode-zen-free/laguna-s-2.1-free": {
       "availability": "unverified",
       "latency_ms": null,
       "checked_at": "",
