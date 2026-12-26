@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from open_free_router.quota_ledger import (  # noqa: E402
+from open_free_router.experimental.quota_ledger import (  # noqa: E402
     COMPLETION_RESERVE_DEFAULT, ERROR_CODES, QUOTA_COUNTER_LOST, QuotaLedger,
     QuotaLedgerError, WINDOW_SECONDS, count_key, pool_key,
 )
@@ -147,7 +147,7 @@ class TestResetAtNotReset(unittest.TestCase):
     def test_window_does_not_reset_on_reset_at(self):
         """§2.6：reset_at 只是提示——不得实现到点清零。"""
         src = (Path(__file__).resolve().parents[1] / "src"
-               / "open_free_router" / "quota_ledger.py").read_text(encoding="utf-8")
+               / "open_free_router" / "experimental" / "quota_ledger.py").read_text(encoding="utf-8")
         for banned in ("reset_at 清零", "clear_counter", "reset_window"):
             self.assertNotIn(banned, src, banned)
         # 窗口滚出才算过期（61 秒后 rpm 清零是窗口滚动，不是 reset_at 复位）
@@ -170,13 +170,13 @@ class TestPoolGate(unittest.TestCase):
 class TestRedline(unittest.TestCase):
     def test_key_no_secret_material_ast(self):
         src = (Path(__file__).resolve().parents[1] / "src"
-               / "open_free_router" / "quota_ledger.py").read_text(encoding="utf-8")
+               / "open_free_router" / "experimental" / "quota_ledger.py").read_text(encoding="utf-8")
         self.assertNotIn("api_key", src)
         self.assertNotIn("decrypt", src)
 
     def test_no_reset_at_clear_logic(self):
         src = (Path(__file__).resolve().parents[1] / "src"
-               / "open_free_router" / "quota_ledger.py").read_text(encoding="utf-8")
+               / "open_free_router" / "experimental" / "quota_ledger.py").read_text(encoding="utf-8")
         self.assertNotIn("reset_at", src)        # §2.6：窗口不复位
 
     def test_error_codes_closed(self):
@@ -189,7 +189,7 @@ class TestRedline(unittest.TestCase):
     def test_ast_zero_network(self):
         import ast
         src = (Path(__file__).resolve().parents[1] / "src"
-               / "open_free_router" / "quota_ledger.py").read_text(encoding="utf-8")
+               / "open_free_router" / "experimental" / "quota_ledger.py").read_text(encoding="utf-8")
         imported = set()
         for node in ast.walk(ast.parse(src)):
             if isinstance(node, ast.Import):

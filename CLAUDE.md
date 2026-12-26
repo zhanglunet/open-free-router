@@ -102,7 +102,7 @@ registry, and it is the shape to reach for whenever you are tempted to hardcode
 
 ## Working notes
 
-- Full suite: `python3 -m pytest tests/ -q` (321 tests as of `b3ce8ea`).
+- Full suite: `python3 -m pytest tests/ -q`.
 - Tests must never depend on the developer's home directory; `tests/conftest.py`
   enforces this for `sync.py`'s paths.
 - `registry.yaml` is gitignored because it holds API keys. A change described

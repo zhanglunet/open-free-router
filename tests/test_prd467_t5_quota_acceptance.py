@@ -20,9 +20,9 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 TESTS = Path(__file__).resolve().parent
 
-from open_free_router.quota_ledger import (  # noqa: E402
+from open_free_router.experimental.quota_ledger import (  # noqa: E402
     QUOTA_COUNTER_LOST, QuotaLedger, QuotaLedgerError, count_key)
-from open_free_router.quota_ledger_store import QuotaLedgerStore  # noqa: E402
+from open_free_router.experimental.quota_ledger_store import QuotaLedgerStore  # noqa: E402
 
 NOW = 1000000.0
 
