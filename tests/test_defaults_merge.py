@@ -86,6 +86,20 @@ def test_newer_user_evidence_and_user_models_are_kept(install):
     assert "own-p" in after.providers
 
 
+@pytest.mark.parametrize("local, expected", [
+    # Checked after the shipped evidence, but already expired: still the newer check.
+    (dict(NEW, verified_at="2026-02-01T00:00:00Z", expires_at="2026-02-02T00:00:00Z"), "2026-02-01T00:00:00Z"),
+    # A future check date proves nothing and must not block renewal forever.
+    (dict(NEW, verified_at="2998-01-01T00:00:00Z"), NEW["verified_at"]),
+])
+def test_only_a_real_newer_check_outranks_shipped_evidence(install, local, expected):
+    install.write(
+        {"p": _provider([{"id": "a", "free_tier": local}])},
+        {"p": _provider([{"id": "a", "free_tier": NEW}])},
+    )
+    assert install.run().providers["p"].models[0].free_tier.verified_at == expected
+
+
 def test_removed_entries_do_not_come_back_but_new_ones_arrive(install):
     shipped = {"p": _provider([{"id": "a"}, {"id": "b"}]), "q": _provider([{"id": "c"}])}
     install.write({"p": _provider([{"id": "a"}])}, shipped)

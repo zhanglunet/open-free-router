@@ -14,6 +14,7 @@ import copy
 import json
 import os
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -37,9 +38,12 @@ def _host(provider: ProviderConfig) -> str:
 def _newer(shipped: FreeTierEvidence, local: FreeTierEvidence) -> bool:
     if shipped.status() != "verified":
         return False
-    if local.status() != "verified":
-        return True
-    return _parse_time(shipped.verified_at) > _parse_time(local.verified_at)
+    checked = _parse_time(local.verified_at)
+    if checked is None or checked > datetime.now(timezone.utc):
+        return True  # no usable check date, so nothing newer to protect
+    # Expired evidence still counts here: an older shipped check must not
+    # revive a model the user looked at more recently.
+    return _parse_time(shipped.verified_at) > checked
 
 
 def merge_defaults(
