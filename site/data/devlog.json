@@ -5,14 +5,14 @@
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
     {
-      "id": "2026-12-26-默认清单去掉-deepseek-官方接口",
+      "id": "2026-12-26-默认清单去掉两家付费接口",
       "date": "2026-12-26",
       "type": "improvement",
       "version": "开发更新",
-      "title": "默认清单去掉 DeepSeek 官方接口",
-      "summary": "DeepSeek 官方接口按用量收费，不是免费模型，所以移出默认清单，现在是 9 家、28 个。",
+      "title": "默认清单去掉两家付费接口",
+      "summary": "DeepSeek 官方接口按用量收费，智谱 GLM Coding 需要付费订阅，都不是免费模型，所以移出默认清单，现在是 8 家、26 个。",
       "items": [
-        "已经在本机配置了 DeepSeek 的用户不受影响，仍可用自己的密钥调用",
+        "已经在本机配置了这两家的用户不受影响，仍可用自己的密钥调用",
         "商汤提供的 DeepSeek V4 Flash 保留"
       ]
     },

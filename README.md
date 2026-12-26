@@ -24,7 +24,7 @@ less "$f"
 bash "$f" --codex --auto-discovery
 ```
 
-追踪 9 个 LLM 提供商的 28 个登记模型（OpenRouter、NVIDIA NIM、Nous Research、StepFun、SenseNova、Groq、Google AI Studio、Poolside AI、智谱 GLM Coding），运行本地代理按模型 ID 或虚拟模型智能路由到可尝试上游，并自动刷新模型列表。一次配置，**9 个客户端**共享模型：Codex、Claude Code、OpenCode、Hermes、Kimi CLI、OpenClaw、WorkBuddy、Pi、OMP；另有内置 MCP 服务器供任意 MCP 宿主调用。
+追踪 8 个 LLM 提供商的 26 个登记模型（OpenRouter、NVIDIA NIM、Nous Research、StepFun、SenseNova、Groq、Google AI Studio、Poolside AI），运行本地代理按模型 ID 或虚拟模型智能路由到可尝试上游，并自动刷新模型列表。一次配置，**9 个客户端**共享模型：Codex、Claude Code、OpenCode、Hermes、Kimi CLI、OpenClaw、WorkBuddy、Pi、OMP；另有内置 MCP 服务器供任意 MCP 宿主调用。
 
 ## 定位与愿景
 
@@ -308,7 +308,7 @@ Token 的 `/api/resilience` 与 `/api/resilience/reset` 提供，状态使用 Ke
 | `analytics.py` | 本机 SQLite 最小化统计、保留清理、聚合与安全 JSON/CSV 导出 |
 | `evidence.py` | 免费额度证据、继承、有效期和待复核状态 |
 | `mcp_server.py` | MCP stdio 服务器（按行 JSON-RPC 2.0，默认 8 个工具，写工具需显式启用） |
-| `protocol_matrix.py` | 生成 9 个提供商 × 3 个客户端协议的声明能力矩阵与配置诊断 |
+| `protocol_matrix.py` | 生成 8 个提供商 × 3 个客户端协议的声明能力矩阵与配置诊断 |
 | `discovery.py` / `public_catalog.py` | 候选发现、可信接入与公开目录脱敏导出 |
 | `serve.py` | 守护进程：拉起 proxy + UI + scheduler，启动时自动写入 Pi models.json |
 | `ui.py` | Web 仪表盘（9057）：状态查看、Provider 增删改、模型刷新、实时配置编辑、Live Status 实测面板 |

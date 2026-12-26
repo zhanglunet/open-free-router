@@ -37,7 +37,6 @@ open-free-router doctor --json
 | 提供商 | 模型 | 已声明工具模型 | 已声明推理模型 | Chat | Responses | Messages |
 |---|---:|---:|---:|---:|---:|---:|
 | Google AI Studio | 4 | 4 | 4 | ✓ | ✓ | ✓ |
-| 智谱 GLM Coding | 2 | 2 | 2 | ✓ | ✓ | ✓ |
 | GroqCloud | 3 | 3 | 3 | ✓ | ✓ | ✓ |
 | NVIDIA NIM | 6 | 5 | 5 | ✓ | ✓ | ✓ |
 | Nous Research | 1 | 1 | 1 | ✓ | ✓ | ✓ |

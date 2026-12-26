@@ -12,7 +12,6 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from open_free_router.refresh_sources import (
-    bigmodel_glm_coding,
     google_ai_studio,
     groq,
     nous,
@@ -26,7 +25,6 @@ from open_free_router.registry import Registry
 DEFAULT_REGISTRY = Path(__file__).parents[1] / "src/open_free_router/registry.default.yaml"
 
 ALLOWLISTED = {
-    "bigmodel-glm-coding": bigmodel_glm_coding,
     "google-ai-studio": google_ai_studio,
     "groq": groq,
     "nvidia-nim": nvidia_nim,
@@ -42,7 +40,7 @@ def test_shipped_models_survive_a_refresh(provider):
     assert shipped <= set(ALLOWLISTED[provider].KNOWN_FREE)
 
 
-@pytest.mark.parametrize("provider", ["bigmodel-glm-coding", "google-ai-studio", "groq", "nvidia-nim"])
+@pytest.mark.parametrize("provider", ["google-ai-studio", "groq", "nvidia-nim"])
 def test_refresh_keeps_shipped_capabilities(provider):
     """These sources' APIs declare no capabilities, so the source must know them.
 
