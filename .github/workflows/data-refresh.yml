@@ -55,7 +55,17 @@ jobs:
       - name: Refresh availability evidence from the deployed probe
         # Exits non-zero rather than writing when the snapshot is stale, partial
         # or the wrong shape — a degraded API must not be committed into the repo.
+        # The catalog itself comes from the in-repo registry, so an unreachable
+        # site must not stop it from being renewed: from 2026-11 to 2026-12 that
+        # let it age past the build gate and reddened every PR. The last step
+        # still fails the run, so the outage stays visible.
+        id: evidence
+        continue-on-error: true
         run: node scripts/refresh-provider-status.mjs
+
+      - name: Withdraw evidence that is too old to repeat
+        if: steps.evidence.outcome == 'failure'
+        run: node scripts/refresh-provider-status.mjs --withdraw-stale
 
       - name: Re-export the public catalog
         run: |
@@ -134,6 +144,7 @@ jobs:
             Worker's unauthenticated `/api/status` and projected monotone-safely:
             `available` passes through, everything else becomes `unverified` with the
             observed reason preserved, so a rate-limited probe never publishes an outage.
+            When the Worker cannot be read, evidence older than 3 days is withdrawn instead.
           - `site/data/catalog.json` — re-exported from `registry.default.yaml`.
 
           Review the diff as a data change: an `api` field or `schema_version` moving is
@@ -150,3 +161,9 @@ jobs:
       - name: Nothing to propose
         if: steps.decide.outputs.propose != '1'
         run: echo "catalog unchanged and still ${{ steps.decide.outputs.age_days }} days old — inside the refresh threshold"
+
+      - name: Report that the deployed probe could not be used
+        if: steps.evidence.outcome == 'failure'
+        run: |
+          echo "::error::the deployed probe gave no usable evidence, see the 'Refresh availability evidence' step; the catalog itself was still renewed from the registry"
+          exit 1

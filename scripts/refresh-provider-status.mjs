@@ -3,6 +3,10 @@
  * Refresh docs/provider-status.json from the deployed Worker's own probe.
  *
  *   node scripts/refresh-provider-status.mjs [--dry-run] [--source URL]
+ *   node scripts/refresh-provider-status.mjs --withdraw-stale
+ *
+ * The second form is for when the first one failed. It makes no request; it
+ * takes back committed evidence that has become too old to repeat.
  *
  * The availability evidence in the published catalog used to be refreshable
  * only by a maintainer holding real API keys. It is not: worker/index.js serves
@@ -147,6 +151,41 @@ export function projectProbeSnapshot(snapshot, { catalogProviderIds, catalogMode
   };
 }
 
+/**
+ * How long committed evidence may be republished while the deployed probe
+ * cannot be read. One missed run must not blank the board; an outage must not
+ * keep publishing "available" from weeks ago under a fresh generated_at.
+ */
+export const MAX_COMMITTED_EVIDENCE_AGE_MS = 3 * 24 * 60 * 60 * 1000;
+
+const WITHDRAWN_REASON = "线上探测暂时读不到，上一次证据已过期";
+
+/**
+ * @param {object} status parsed docs/provider-status.json
+ * @param {{catalogProviderIds: string[], catalogModelKeys?: string[], nowMs: number}} options
+ * @returns {{withdrawn: boolean, status: object}} as_of keeps saying when the
+ *   last real measurement was made.
+ */
+export function withdrawStaleEvidence(status, { catalogProviderIds, catalogModelKeys = [], nowMs }) {
+  const age = nowMs - Date.parse(status?.as_of ?? "");
+  // An unparseable or future as_of cannot demonstrate freshness either.
+  if (age >= -FUTURE_TOLERANCE_MS && age <= MAX_COMMITTED_EVIDENCE_AGE_MS) return { withdrawn: false, status };
+  const unverified = { availability: "unverified", latency_ms: null };
+  return {
+    withdrawn: true,
+    status: {
+      ...status,
+      model_evidence: { covered: 0, total: catalogModelKeys.length },
+      providers: Object.fromEntries(
+        catalogProviderIds.map((id) => [id, { ...unverified, reason: WITHDRAWN_REASON }])),
+      models: Object.fromEntries(
+        catalogModelKeys.map((key) => [key, {
+          ...unverified, checked_at: "", status: "no_recent_evidence", reason: WITHDRAWN_REASON,
+        }])),
+    },
+  };
+}
+
 async function main() {
   const args = new Set(process.argv.slice(2));
   const dryRun = args.has("--dry-run");
@@ -158,6 +197,18 @@ async function main() {
   if (!catalogProviderIds.length) throw new Error("本地目录里没有提供商，先修好 site/data/catalog.json");
   const catalogModelKeys = (catalog.providers || []).flatMap((provider) =>
     (provider.models || []).map((model) => `${provider.id}/${model.id}`));
+
+  if (args.has("--withdraw-stale")) {
+    const committed = JSON.parse(await readFile(STATUS_PATH, "utf8"));
+    const { withdrawn, status } = withdrawStaleEvidence(committed, {
+      catalogProviderIds, catalogModelKeys, nowMs: Date.now(),
+    });
+    if (withdrawn && !dryRun) await writeFile(STATUS_PATH, `${JSON.stringify(status, null, 2)}\n`, "utf8");
+    console.log(withdrawn
+      ? `已有证据太旧（as_of ${committed.as_of}），全部改为 unverified`
+      : `已有证据仍可沿用（as_of ${committed.as_of}）`);
+    return;
+  }
 
   const response = await fetch(source, { headers: { Accept: "application/json" } });
   if (!response.ok) throw new Error(`${source} 返回 HTTP ${response.status}`);
