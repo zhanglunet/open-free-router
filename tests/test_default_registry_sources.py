@@ -155,9 +155,11 @@ def test_auto_free_works_with_a_key_for_any_one_provider(provider, during_eviden
     """Keyless providers earlier in the list must not use up max_attempts."""
     registry = Registry.load(DEFAULT_REGISTRY)
     registry.get(provider).api_key = "test-placeholder"
-    plan = RoutePlanner(registry).plan("auto/free", resilience=ResilienceManager())
-    assert {t.provider_name for t in plan.candidates} == {provider}
-    assert "credential_missing" in {item["reason"] for item in plan.rejected}
+    # `route explain` and MCP plan without a resilience manager; the proxy uses one.
+    for resilience in (None, ResilienceManager()):
+        plan = RoutePlanner(registry).plan("auto/free", resilience=resilience)
+        assert {t.provider_name for t in plan.candidates} == {provider}
+        assert "credential_missing" in {item["reason"] for item in plan.rejected}
 
 
 def test_no_key_at_all_keeps_candidates_for_the_setup_error(during_evidence_window):
