@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T07:25:52.549Z",
+  "updated_at": "2026-12-26T08:19:00.666Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-26-清理默认模型清单",
+      "date": "2026-12-26",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "清理默认模型清单",
+      "summary": "40 个登记模型里有 26 个已经失效，这次清掉其中 24 个并补上新模型，现在是 10 家、30 个。",
+      "items": [
+        "移除已下线、不再免费或被停用的模型，新增 17 个模型",
+        "去掉 OpenCode Zen：官方规定免费模型只能在 OpenCode 里使用",
+        "OpenRouter 的工具调用和推理能力改为读取官方声明"
+      ]
+    },
     {
       "id": "2026-12-26-新增需求和代码图谱",
       "date": "2026-12-26",

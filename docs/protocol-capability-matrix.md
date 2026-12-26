@@ -37,12 +37,13 @@ open-free-router doctor --json
 | 提供商 | 模型 | 已声明工具模型 | 已声明推理模型 | Chat | Responses | Messages |
 |---|---:|---:|---:|---:|---:|---:|
 | DeepSeek 开放平台 | 2 | 0 | 0 | ✓ | ✓ | ✓ |
-| Google AI Studio | 3 | 0 | 0 | ✓ | ✓ | ✓ |
-| GroqCloud | 6 | 2 | 2 | ✓ | ✓ | ✓ |
-| NVIDIA NIM | 5 | 0 | 1 | ✓ | ✓ | ✓ |
-| Nous Research | 2 | 0 | 0 | ✓ | ✓ | ✓ |
+| Google AI Studio | 4 | 4 | 4 | ✓ | ✓ | ✓ |
+| 智谱 GLM Coding | 2 | 2 | 2 | ✓ | ✓ | ✓ |
+| GroqCloud | 3 | 3 | 3 | ✓ | ✓ | ✓ |
+| NVIDIA NIM | 6 | 5 | 5 | ✓ | ✓ | ✓ |
+| Nous Research | 1 | 1 | 1 | ✓ | ✓ | ✓ |
 | Poolside AI | 2 | 0 | 2 | ✓ | ✓ | ✓ |
-| OpenRouter | 9 | 1 | 0 | ✓ | ✓ | ✓ |
+| OpenRouter | 7 | 5 | 5 | ✓ | ✓ | ✓ |
 | SenseNova | 2 | 0 | 0 | ✓ | ✓ | ✓ |
 | StepFun | 1 | 0 | 0 | ✓ | ✓ | ✓ |
 

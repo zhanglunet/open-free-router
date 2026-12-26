@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T08:05:53+00:00",
+  "generated_at": "2026-12-26T08:19:00+00:00",
   "status_as_of": "2026-12-26T07:45:02.382Z",
   "status_note": "Availability is the latest safe smoke-test snapshot, not an SLA. Capability score compares declared features only, not model intelligence. Free-tier claims require unexpired evidence; expired evidence is review_required.",
   "provider_count": 10,
-  "model_count": 33,
+  "model_count": 30,
   "providers": [
     {
       "id": "google-ai-studio",
@@ -12,28 +12,28 @@
       "prefix": "gai",
       "api": "https://generativelanguage.googleapis.com/v1beta/openai",
       "availability": "available",
-      "reason": "Cloudflare 服务器已验证 1/2 个模型可用",
+      "reason": "Cloudflare 服务器已验证 1/4 个模型可用",
       "latency_ms": 1317,
       "checked_at": "2026-12-26T07:45:02.382Z",
-      "model_count": 2,
+      "model_count": 4,
       "models": [
         {
           "id": "gemini-2.5-flash",
           "upstream_id": "gemini-2.5-flash",
           "codex_alias": "ofr-gai-gemini-2-5-flash",
           "name": "gemini-2.5-flash",
-          "context_window": 131072,
+          "context_window": 1048576,
           "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
+          "reasoning": true,
+          "tool_calling": true,
           "input_modalities": [
             "text"
           ],
           "availability": "available",
-          "capability_score": 55,
+          "capability_score": 100,
           "family_zh": "Google Gemini",
-          "description_zh": "Google Gemini 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
+          "description_zh": "Google Gemini 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
           "speed_tier_zh": "快",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
@@ -43,22 +43,72 @@
           "free_availability": "unknown"
         },
         {
-          "id": "gemini-2.5-pro",
-          "upstream_id": "gemini-2.5-pro",
-          "codex_alias": "ofr-gai-gemini-2-5-pro",
-          "name": "gemini-2.5-pro",
-          "context_window": 131072,
+          "id": "gemini-3.6-flash",
+          "upstream_id": "gemini-3.6-flash",
+          "codex_alias": "ofr-gai-gemini-3-6-flash",
+          "name": "gemini-3.6-flash",
+          "context_window": 1048576,
           "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
+          "reasoning": true,
+          "tool_calling": true,
           "input_modalities": [
             "text"
           ],
           "availability": "unverified",
-          "capability_score": 55,
+          "capability_score": 100,
           "family_zh": "Google Gemini",
-          "description_zh": "Google Gemini 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
+          "description_zh": "Google Gemini 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "未测",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "unknown",
+            "status": "unknown"
+          },
+          "free_availability": "unknown"
+        },
+        {
+          "id": "gemini-3.5-flash-lite",
+          "upstream_id": "gemini-3.5-flash-lite",
+          "codex_alias": "ofr-gai-gemini-3-5-flash-lite",
+          "name": "gemini-3.5-flash-lite",
+          "context_window": 1048576,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "unverified",
+          "capability_score": 100,
+          "family_zh": "Google Gemini",
+          "description_zh": "Google Gemini 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "未测",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "unknown",
+            "status": "unknown"
+          },
+          "free_availability": "unknown"
+        },
+        {
+          "id": "gemini-3.1-flash-lite",
+          "upstream_id": "gemini-3.1-flash-lite",
+          "codex_alias": "ofr-gai-gemini-3-1-flash-lite",
+          "name": "gemini-3.1-flash-lite",
+          "context_window": 1048576,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "unverified",
+          "capability_score": 100,
+          "family_zh": "Google Gemini",
+          "description_zh": "Google Gemini 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
@@ -111,111 +161,11 @@
       "prefix": "gq",
       "api": "https://api.groq.com/openai/v1",
       "availability": "available",
-      "reason": "Cloudflare 服务器已验证 2/6 个模型可用",
+      "reason": "Cloudflare 服务器已验证 2/3 个模型可用",
       "latency_ms": 77,
       "checked_at": "2026-12-26T07:45:02.382Z",
-      "model_count": 6,
+      "model_count": 3,
       "models": [
-        {
-          "id": "llama-3.3-70b",
-          "upstream_id": "llama-3.3-70b-versatile",
-          "codex_alias": "ofr-gq-llama-3-3-70b",
-          "name": "llama-3.3-70b",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "Meta Llama",
-          "description_zh": "Meta Llama 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
-        {
-          "id": "llama-3.1-8b",
-          "upstream_id": "llama-3.1-8b-instant",
-          "codex_alias": "ofr-gq-llama-3-1-8b",
-          "name": "llama-3.1-8b",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "Meta Llama",
-          "description_zh": "Meta Llama 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
-        {
-          "id": "compound",
-          "upstream_id": "groq/compound",
-          "codex_alias": "ofr-gq-compound",
-          "name": "compound",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "通用大语言模型",
-          "description_zh": "通用大语言模型 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
-        {
-          "id": "compound-mini",
-          "upstream_id": "groq/compound-mini",
-          "codex_alias": "ofr-gq-compound-mini",
-          "name": "compound-mini",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "通用大语言模型",
-          "description_zh": "通用大语言模型 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
         {
           "id": "gpt-oss-20b",
           "upstream_id": "openai/gpt-oss-20b",
@@ -259,6 +209,31 @@
           "description_zh": "OpenAI GPT-OSS 开放权重 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
           "speed_tier_zh": "快",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "unknown",
+            "status": "unknown"
+          },
+          "free_availability": "unknown"
+        },
+        {
+          "id": "qwen3.8-27b",
+          "upstream_id": "qwen/qwen3.8-27b",
+          "codex_alias": "ofr-gq-qwen3-8-27b",
+          "name": "qwen3.8-27b",
+          "context_window": 131072,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "unverified",
+          "capability_score": 100,
+          "family_zh": "阿里 Qwen",
+          "description_zh": "阿里 Qwen 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
             "type": "unknown",
@@ -309,28 +284,28 @@
       "prefix": "or",
       "api": "https://openrouter.ai/api/v1",
       "availability": "available",
-      "reason": "Cloudflare 服务器已验证 1/9 个模型可用",
+      "reason": "Cloudflare 服务器已验证 1/7 个模型可用",
       "latency_ms": 824,
       "checked_at": "2026-12-26T07:45:02.382Z",
-      "model_count": 9,
+      "model_count": 7,
       "models": [
         {
-          "id": "nemotron-3-ultra:free",
-          "upstream_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "codex_alias": "ofr-or-nemotron-3-ultra-free",
-          "name": "nemotron-3-ultra:free",
-          "context_window": 131072,
+          "id": "nemotron-3.5-super-vl:free",
+          "upstream_id": "nvidia/nemotron-3.5-super-vl:free",
+          "codex_alias": "ofr-or-nemotron-3-5-super-vl-free",
+          "name": "nemotron-3.5-super-vl:free",
+          "context_window": 1000000,
           "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
+          "reasoning": true,
+          "tool_calling": true,
           "input_modalities": [
             "text"
           ],
           "availability": "unverified",
-          "capability_score": 55,
+          "capability_score": 100,
           "family_zh": "NVIDIA Nemotron",
-          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
+          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 1,000,000 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
@@ -340,22 +315,97 @@
           "free_availability": "unknown"
         },
         {
-          "id": "ling-3.0-flash:free",
-          "upstream_id": "inclusionai/ling-3.0-flash:free",
-          "codex_alias": "ofr-or-ling-3-0-flash-free",
-          "name": "ling-3.0-flash:free",
-          "context_window": 131072,
+          "id": "nemotron-3.5-lightning:free",
+          "upstream_id": "nvidia/nemotron-3.5-lightning:free",
+          "codex_alias": "ofr-or-nemotron-3-5-lightning-free",
+          "name": "nemotron-3.5-lightning:free",
+          "context_window": 1000000,
           "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
+          "reasoning": true,
+          "tool_calling": true,
           "input_modalities": [
             "text"
           ],
           "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "Ling",
-          "description_zh": "Ling 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
+          "capability_score": 100,
+          "family_zh": "NVIDIA Nemotron",
+          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 1,000,000 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "未测",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "unknown",
+            "status": "unknown"
+          },
+          "free_availability": "unknown"
+        },
+        {
+          "id": "intellect-4:free",
+          "upstream_id": "prime-intellect/intellect-4:free",
+          "codex_alias": "ofr-or-intellect-4-free",
+          "name": "intellect-4:free",
+          "context_window": 1048576,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "unverified",
+          "capability_score": 100,
+          "family_zh": "Prime Intellect",
+          "description_zh": "Prime Intellect 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "未测",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "unknown",
+            "status": "unknown"
+          },
+          "free_availability": "unknown"
+        },
+        {
+          "id": "nemotron-3-nano-r:free",
+          "upstream_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "codex_alias": "ofr-or-nemotron-3-nano-r-free",
+          "name": "nemotron-3-nano-r:free",
+          "context_window": 256000,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "available",
+          "capability_score": 100,
+          "family_zh": "NVIDIA Nemotron",
+          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 256,000 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "快",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "unknown",
+            "status": "unknown"
+          },
+          "free_availability": "unknown"
+        },
+        {
+          "id": "flint-v1.1:free",
+          "upstream_id": "recursive/flint-v1.1:free",
+          "codex_alias": "ofr-or-flint-v1-1-free",
+          "name": "flint-v1.1:free",
+          "context_window": 262144,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "unverified",
+          "capability_score": 100,
+          "family_zh": "Recursive Flint",
+          "description_zh": "Recursive Flint 系列文本模型；声明上下文 262,144 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
@@ -406,131 +456,6 @@
           "family_zh": "Google Gemma",
           "description_zh": "Google Gemma 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
-        {
-          "id": "nemotron-3-super:free",
-          "upstream_id": "nvidia/nemotron-3-super-120b-a12b:free",
-          "codex_alias": "ofr-or-nemotron-3-super-free",
-          "name": "nemotron-3-super:free",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "NVIDIA Nemotron",
-          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
-        {
-          "id": "north-mini-code:free",
-          "upstream_id": "cohere/north-mini-code:free",
-          "codex_alias": "ofr-or-north-mini-code-free",
-          "name": "north-mini-code:free",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "通用大语言模型",
-          "description_zh": "通用大语言模型 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
-        {
-          "id": "nemotron-3-nano-r:free",
-          "upstream_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "codex_alias": "ofr-or-nemotron-3-nano-r-free",
-          "name": "nemotron-3-nano-r:free",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "available",
-          "capability_score": 55,
-          "family_zh": "NVIDIA Nemotron",
-          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "快",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
-        {
-          "id": "nemotron-3-nano:free",
-          "upstream_id": "nvidia/nemotron-3-nano-30b-a3b:free",
-          "codex_alias": "ofr-or-nemotron-3-nano-free",
-          "name": "nemotron-3-nano:free",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "NVIDIA Nemotron",
-          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
-        {
-          "id": "gpt-oss-20b:free",
-          "upstream_id": "openai/gpt-oss-20b:free",
-          "codex_alias": "ofr-or-gpt-oss-20b-free",
-          "name": "gpt-oss-20b:free",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": true,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 80,
-          "family_zh": "OpenAI GPT-OSS 开放权重",
-          "description_zh": "OpenAI GPT-OSS 开放权重 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "函数调用、自动化流程和轻量代码任务",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
@@ -657,11 +582,11 @@
       "model_count": 2,
       "models": [
         {
-          "id": "deepseek-chat",
-          "upstream_id": "deepseek-chat",
-          "codex_alias": "ofr-ds-deepseek-chat",
-          "name": "deepseek-chat",
-          "context_window": 131072,
+          "id": "deepseek-flash",
+          "upstream_id": "deepseek-flash",
+          "codex_alias": "ofr-ds-deepseek-flash",
+          "name": "deepseek-flash",
+          "context_window": 1048576,
           "max_tokens": 8192,
           "reasoning": false,
           "tool_calling": false,
@@ -671,7 +596,7 @@
           "availability": "unverified",
           "capability_score": 55,
           "family_zh": "DeepSeek",
-          "description_zh": "DeepSeek 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "description_zh": "DeepSeek 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "长文档理解、摘要和通用问答",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
@@ -682,11 +607,11 @@
           "free_availability": "unknown"
         },
         {
-          "id": "deepseek-reasoner",
-          "upstream_id": "deepseek-reasoner",
-          "codex_alias": "ofr-ds-deepseek-reasoner",
-          "name": "deepseek-reasoner",
-          "context_window": 131072,
+          "id": "deepseek-v4-pro",
+          "upstream_id": "deepseek-v4-pro",
+          "codex_alias": "ofr-ds-deepseek-v4-pro",
+          "name": "deepseek-v4-pro",
+          "context_window": 1048576,
           "max_tokens": 8192,
           "reasoning": false,
           "tool_calling": false,
@@ -696,7 +621,7 @@
           "availability": "unverified",
           "capability_score": 55,
           "family_zh": "DeepSeek",
-          "description_zh": "DeepSeek 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "description_zh": "DeepSeek 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "长文档理解、摘要和通用问答",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
@@ -752,50 +677,25 @@
       "reason": "模型或接口在提供商侧不存在",
       "latency_ms": null,
       "checked_at": "2026-12-26T07:45:02.382Z",
-      "model_count": 2,
+      "model_count": 1,
       "models": [
         {
-          "id": "ling-3.0-flash:free",
-          "upstream_id": "inclusionai/ling-3.0-flash:free",
-          "codex_alias": "ofr-ns-ling-3-0-flash-free",
-          "name": "ling-3.0-flash:free",
-          "context_window": 131072,
+          "id": "solar-mini-4-5:free",
+          "upstream_id": "upstage/solar-mini-4-5:free",
+          "codex_alias": "ofr-ns-solar-mini-4-5-free",
+          "name": "solar-mini-4-5:free",
+          "context_window": 524288,
           "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
+          "reasoning": true,
+          "tool_calling": true,
           "input_modalities": [
             "text"
           ],
           "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "Ling",
-          "description_zh": "Ling 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
-        {
-          "id": "step-3.7-flash:free",
-          "upstream_id": "stepfun/step-3.7-flash:free",
-          "codex_alias": "ofr-ns-step-3-7-flash-free",
-          "name": "step-3.7-flash:free",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "阶跃 Step",
-          "description_zh": "阶跃 Step 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
+          "capability_score": 100,
+          "family_zh": "Upstage Solar",
+          "description_zh": "Upstage Solar 系列文本模型；声明上下文 524,288 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
@@ -849,50 +749,25 @@
       "reason": "服务器探测返回 HTTP 410",
       "latency_ms": null,
       "checked_at": "2026-12-26T07:45:02.382Z",
-      "model_count": 5,
+      "model_count": 6,
       "models": [
         {
-          "id": "minimax-m3",
-          "upstream_id": "minimaxai/minimax-m3",
-          "codex_alias": "ofr-nv-minimax-m3",
-          "name": "minimax-m3",
+          "id": "nemotron-3.5-super-vl",
+          "upstream_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "codex_alias": "ofr-nv-nemotron-3-5-super-vl",
+          "name": "nemotron-3.5-super-vl",
           "context_window": 131072,
           "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
+          "reasoning": true,
+          "tool_calling": true,
           "input_modalities": [
             "text"
           ],
           "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "MiniMax",
-          "description_zh": "MiniMax 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "unknown",
-            "status": "unknown"
-          },
-          "free_availability": "unknown"
-        },
-        {
-          "id": "nemotron-3-ultra",
-          "upstream_id": "nvidia/nemotron-3-ultra-550b-a55b",
-          "codex_alias": "ofr-nv-nemotron-3-ultra",
-          "name": "nemotron-3-ultra",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 55,
+          "capability_score": 100,
           "family_zh": "NVIDIA Nemotron",
           "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
@@ -902,10 +777,10 @@
           "free_availability": "unknown"
         },
         {
-          "id": "step-3.7-flash",
-          "upstream_id": "stepfun-ai/step-3.7-flash",
-          "codex_alias": "ofr-nv-step-3-7-flash",
-          "name": "step-3.7-flash",
+          "id": "nemotron-3.5-lightning",
+          "upstream_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "codex_alias": "ofr-nv-nemotron-3-5-lightning",
+          "name": "nemotron-3.5-lightning",
           "context_window": 131072,
           "max_tokens": 8192,
           "reasoning": true,
@@ -915,8 +790,8 @@
           ],
           "availability": "unverified",
           "capability_score": 75,
-          "family_zh": "阶跃 Step",
-          "description_zh": "阶跃 Step 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "family_zh": "NVIDIA Nemotron",
+          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "规划、推理、数学和复杂问题拆解",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
@@ -927,22 +802,22 @@
           "free_availability": "unknown"
         },
         {
-          "id": "glm-5.2",
-          "upstream_id": "z-ai/glm-5.2",
-          "codex_alias": "ofr-nv-glm-5-2",
-          "name": "glm-5.2",
+          "id": "nemotron-3-nano-omni",
+          "upstream_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "codex_alias": "ofr-nv-nemotron-3-nano-omni",
+          "name": "nemotron-3-nano-omni",
           "context_window": 131072,
           "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
+          "reasoning": true,
+          "tool_calling": true,
           "input_modalities": [
             "text"
           ],
           "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "智谱 GLM",
-          "description_zh": "智谱 GLM 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
+          "capability_score": 100,
+          "family_zh": "NVIDIA Nemotron",
+          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
@@ -952,22 +827,72 @@
           "free_availability": "unknown"
         },
         {
-          "id": "deepseek-v4-flash",
-          "upstream_id": "deepseek-ai/deepseek-v4-flash",
-          "codex_alias": "ofr-nv-deepseek-v4-flash",
-          "name": "deepseek-v4-flash",
-          "context_window": 131072,
+          "id": "qwen4-35b",
+          "upstream_id": "qwen/qwen4-35b-a3b",
+          "codex_alias": "ofr-nv-qwen4-35b",
+          "name": "qwen4-35b",
+          "context_window": 1048576,
           "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": false,
+          "reasoning": true,
+          "tool_calling": true,
           "input_modalities": [
             "text"
           ],
           "availability": "unverified",
-          "capability_score": 55,
-          "family_zh": "DeepSeek",
-          "description_zh": "DeepSeek 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "长文档理解、摘要和通用问答",
+          "capability_score": 100,
+          "family_zh": "阿里 Qwen",
+          "description_zh": "阿里 Qwen 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "未测",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "unknown",
+            "status": "unknown"
+          },
+          "free_availability": "unknown"
+        },
+        {
+          "id": "glm-5.3-flash",
+          "upstream_id": "z-ai/glm-5.3-flash",
+          "codex_alias": "ofr-nv-glm-5-3-flash",
+          "name": "glm-5.3-flash",
+          "context_window": 131072,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "unverified",
+          "capability_score": 100,
+          "family_zh": "智谱 GLM",
+          "description_zh": "智谱 GLM 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "未测",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "unknown",
+            "status": "unknown"
+          },
+          "free_availability": "unknown"
+        },
+        {
+          "id": "laguna-xs-2.1",
+          "upstream_id": "poolside/laguna-xs-2.1",
+          "codex_alias": "ofr-nv-laguna-xs-2-1",
+          "name": "laguna-xs-2.1",
+          "context_window": 131072,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "unverified",
+          "capability_score": 80,
+          "family_zh": "Poolside Laguna",
+          "description_zh": "Poolside Laguna 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "函数调用、自动化流程和轻量代码任务",
           "speed_tier_zh": "未测",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {

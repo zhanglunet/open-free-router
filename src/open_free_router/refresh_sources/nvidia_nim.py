@@ -12,10 +12,12 @@ from open_free_router.registry import ModelInfo
 SOURCE_NAME = "nvidia-nim"
 
 KNOWN_FREE = {
-    "stepfun-ai/step-3.7-flash",
-    "z-ai/glm-5.2",
-    "minimaxai/minimax-m3",
-    "nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "qwen/qwen4-35b-a3b",
+    "z-ai/glm-5.3-flash",
+    "poolside/laguna-xs-2.1",
 }
 
 

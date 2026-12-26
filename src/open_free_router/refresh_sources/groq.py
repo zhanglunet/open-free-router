@@ -13,12 +13,9 @@ SOURCE_NAME = "groq"
 
 # Known free Groq models. Groq free tier changes occasionally; keep list conservative.
 KNOWN_FREE = [
-    "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
-    "groq/compound",
-    "groq/compound-mini",
     "openai/gpt-oss-20b",
     "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
 ]
 
 
@@ -50,7 +47,7 @@ def fetch(provider_base_url: str, api_key: str | None = None) -> List[ModelInfo]
             context_window=int(ctx),
             max_tokens=min(int(ctx), 16384),
             reasoning="guard" not in mid.lower(),
-            tool_calling=mid.startswith("openai/gpt-oss-"),
+            tool_calling=mid.startswith(("openai/gpt-oss-", "qwen/")),
         ))
 
     print(f"  Found {len(models)} free {SOURCE_NAME} models")

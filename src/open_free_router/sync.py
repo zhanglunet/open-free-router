@@ -82,8 +82,8 @@ KIMI_UNSAFE_DEFAULT_PROVIDERS = {
 KIMI_DEFAULT_DISPLAY_IDS = (
     "nova/glm-5.2",
     "nova/deepseek-v4-flash",
-    "nv/nvidia/nemotron-3-ultra-550b-a55b",
-    "zen/deepseek-v4-flash-free",
+    "nv/nemotron-3.5-super-vl",
+    "nv/nvidia/nemotron-3.5-super-vl-120b-a12b",
 )
 
 CODEX_BASE_INSTRUCTIONS = (
