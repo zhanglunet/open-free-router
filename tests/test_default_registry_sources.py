@@ -118,7 +118,7 @@ def test_fresh_install_has_auto_free_candidates(during_evidence_window):
     config = RoutingConfig.from_dict({"fallback": {"max_attempts": 10}})
     plan = RoutePlanner(Registry.load(DEFAULT_REGISTRY), config).plan("auto/free")
     assert {t.provider_name for t in plan.candidates} == {
-        "google-ai-studio", "groq", "nvidia-nim",
+        "google-ai-studio", "groq", "nvidia-nim", "openrouter",
     }
     # No official page currently shows these as free, so they must stay out.
     assert {item["model"] for item in plan.rejected} >= {

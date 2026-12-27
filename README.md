@@ -224,6 +224,8 @@ routing:
 已完成确定性候选计划，以及 Chat、Responses、Messages 共用的首字节前
 安全 fallback：虚拟模型可在 Key 失效、429、模型下线或上游 5xx 时切换候选；
 显式模型默认不静默换模。流式响应一旦向客户端发送响应头/事件便不再重放。
+自动选候选时会先轮流取各家提供商的一个模型，再取第二个，这样一家超时或额度用完
+还能换到另一家；在 `routing.aliases` 里自己写的候选名单保持原顺序。
 可先运行 `open-free-router route explain auto/coding --json` 检查候选，不会
 消耗免费额度。
 
@@ -231,7 +233,7 @@ routing:
 p95 首字节/总延迟、额度余量、能力匹配和免费证据进行 `[0,1]` 归一化评分。
 权重自动归一化，NaN 和缺失指标使用 `missing_default`，同分时仍保持注册表顺序。
 `open-free-router route explain auto --json` 会给出每项取值、权重、贡献和来源；
-本地仪表盘的最近路由决策也可展开查看。关闭开关后立即恢复原有 priority 顺序。
+本地仪表盘的最近路由决策也可展开查看。关闭开关后立即恢复 priority 顺序（注册表顺序，各家轮流）。
 
 本地使用分析使用 Python 标准库 SQLite，默认保存到
 `~/.local/share/open-free-router/usage.db` 并保留 30 天。数据库只含内部事件摘要、
@@ -264,7 +266,8 @@ groq:
 `auto/free` 只选择状态为 `verified` 的未过期证据。证据过期、字段无效或缺少
 来源时仍会显示在目录中，但标记为“待复核/条件未知”，不会继续宣称已核验免费。
 默认清单里，官方页面能证明免费的模型已带证据，新安装填好 Key 就能用 `auto/free`；
-证据到期后要重新核对官方页面。已有的本机注册表不会自动补上证据，需要自己添加。
+证据到期后要重新核对官方页面。已有的本机注册表不会自动更新证据，运行
+`open-free-router merge-defaults` 预览，再加 `--apply` 写入。
 运行 `open-free-router doctor --json` 可查看证据问题的精确注册表路径。
 
 代理还会把上游返回的 `RateLimit-*`、`X-RateLimit-*` 和 `Retry-After`

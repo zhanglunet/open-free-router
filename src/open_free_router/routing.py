@@ -307,6 +307,22 @@ def _subscribed_first(candidates: list[RouteTarget]) -> list[RouteTarget]:
     return subscribed + others
 
 
+def _spread_providers(candidates: list[RouteTarget]) -> list[RouteTarget]:
+    """Take one model per provider in turn, keeping each provider's own order.
+
+    Models of one provider usually share a key, so its timeout or spent quota
+    takes them all out together. The plan is cut to ``max_attempts``; without
+    this, one provider listing enough models fills it and nothing is left to
+    fall back to. The first candidate never changes.
+    """
+    taken: dict[str, int] = {}
+    turns = []
+    for target in candidates:
+        turns.append(taken.get(target.provider_name, 0))
+        taken[target.provider_name] = turns[-1] + 1
+    return [target for _, target in sorted(zip(turns, candidates), key=lambda row: row[0])]
+
+
 class RoutePlanner:
     """Build deterministic plans from registry order and explicit rules."""
 
@@ -510,6 +526,10 @@ class RoutePlanner:
             scored.sort(key=lambda row: (-row[0], row[1]))
             candidates = [row[2] for row in scored]
             score_by_model = {row[3].model: row[3] for row in scored}
+
+        if not (rule and rule.candidates):
+            # A list the user wrote is an order the user chose.
+            candidates = _spread_providers(candidates)
 
         if self.prefer_subscribed:
             # PRD-173/T3 (T1 §4.2): stable bucketing applied after the
