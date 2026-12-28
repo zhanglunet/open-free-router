@@ -141,6 +141,9 @@ class TimeoutPolicy:
     ttfb: float = 30.0
     request: float = 120.0
     total: float = 300.0
+    # Wait for response headers on a streaming request while another candidate
+    # is still available. Covers connecting too.
+    switch: float = 10.0
 
 
 def compute_backoff(

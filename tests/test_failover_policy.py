@@ -138,6 +138,7 @@ def test_policy_defaults_match_t1():
     assert config.backoff_jitter == 0.25
     assert config.connect_timeout_seconds == 10.0
     assert config.ttfb_timeout_seconds == 30.0
+    assert config.switch_timeout_seconds == 10.0
     assert config.request_timeout_seconds == 120.0
     assert config.total_budget_seconds == 300.0
 
@@ -568,6 +569,99 @@ def test_ttfb_timeout_is_transport_error():
         assert decision["error_kind"] == "transport_error"
     finally:
         server.shutdown()
+
+
+def _slow_handler(headers_after=0.0, body_after=0.0):
+    class Slow(_Handler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            time.sleep(headers_after)
+            try:
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                time.sleep(body_after)
+                self.wfile.write(b"data: [DONE]\n\n")
+            except OSError:
+                pass  # the router already moved on
+    return Slow
+
+
+def _run_slow_pair(first, second, model="auto", stream=True, **policy):
+    servers = [_start(first), _start(second)]
+    try:
+        registry = Registry({
+            name: _provider(server.server_address[1], name)
+            for name, server in zip("ab", servers)
+        })
+        result = _executor(registry, sleeper=_Sleeper(), routing={"policy": {
+            "switch_timeout_seconds": 1, "ttfb_timeout_seconds": 5, **policy,
+        }}).execute(model, "chat/completions", {"messages": [], "stream": stream})
+        body = None
+        if hasattr(result, "response"):
+            body = result.response.read()
+            result.close()
+        return result, body
+    finally:
+        for server in servers:
+            server.shutdown()
+
+
+def test_silent_first_candidate_is_switched_early_when_streaming():
+    started = time.monotonic()
+    result, _ = _run_slow_pair(_slow_handler(4), _slow_handler())
+    assert result.target.canonical_id == "b/model"
+    assert result.attempts == 2
+    assert time.monotonic() - started < 3
+
+
+@pytest.mark.parametrize("case", ["non_streaming", "explicit_model"])
+def test_early_switch_leaves_other_requests_alone(case):
+    result, _ = _run_slow_pair(
+        _slow_handler(2), _slow_handler(),
+        model="a/model" if case == "explicit_model" else "auto",
+        stream=case != "non_streaming",
+    )
+    assert result.target.canonical_id == "a/model"
+    assert result.attempts == 1
+
+
+def test_last_candidate_keeps_the_full_first_byte_timeout():
+    result, _ = _run_slow_pair(_slow_handler(4), _slow_handler(2))
+    assert result.target.canonical_id == "b/model"
+
+
+def test_early_switch_limit_does_not_apply_inside_the_answer():
+    result, body = _run_slow_pair(_slow_handler(0, body_after=2), _slow_handler())
+    assert result.target.canonical_id == "a/model"
+    assert body == b"data: [DONE]\n\n"
+
+
+def test_recovered_provider_returns_to_automatic_routing():
+    """Planning must not take the recovery probe the executor needs."""
+    from open_free_router.resilience import FailureDecision
+    servers = [_start(_handler(200)), _start(_handler(200))]
+    try:
+        registry = Registry({
+            name: _provider(server.server_address[1], name)
+            for name, server in zip("ab", servers)
+        })
+        for decision in (
+            FailureDecision("transport_error", True, provider_failure=True),
+            FailureDecision("credential_invalid", False, credential_terminal=True),
+        ):
+            manager = ResilienceManager(
+                provider_threshold=1, provider_cooldown=0.1, credential_terminal_probe=0.1)
+            manager.record_failure("a", "model", decision)
+            time.sleep(0.2)
+            result = _executor(registry, resilience=manager, sleeper=_Sleeper()).execute(
+                "auto", "chat/completions", {"messages": []})
+            result.close()
+            assert result.target.canonical_id == "a/model", decision.kind
+            assert manager.can_attempt("a", "model") == (True, "ready")
+    finally:
+        for server in servers:
+            server.shutdown()
 
 
 def test_connect_timeout_is_transport_error():

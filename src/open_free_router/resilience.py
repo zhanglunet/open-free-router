@@ -374,8 +374,14 @@ class ResilienceManager:
         return self.credential_terminal_probe * multiplier
 
     def can_attempt(
-        self, provider: str, model: str, credential_slot: int = 0, now: float | None = None
+        self, provider: str, model: str, credential_slot: int = 0, now: float | None = None,
+        *, reserve: bool = True,
     ) -> tuple[bool, str]:
+        """Whether an attempt may go out now.
+
+        A recovery probe is reserved for the caller, who must then make the
+        attempt. Pass ``reserve=False`` to only ask, as planning does.
+        """
         now = time.time() if now is None else now
         with self._lock:
             credential = self._credentials.get((provider, credential_slot))
@@ -421,9 +427,10 @@ class ResilienceManager:
                 if provider_state.state == "open":
                     if now < provider_state.open_until:
                         return False, "provider_circuit_open"
-                    provider_state.state = "half_open"
-                    provider_state.probe_in_flight = True
-            if terminal_probe:
+                    if reserve:
+                        provider_state.state = "half_open"
+                        provider_state.probe_in_flight = True
+            if terminal_probe and reserve:
                 # Reserve by restarting the window, so a concurrent caller inside
                 # the same lock sees a closed window rather than racing this probe.
                 credential.terminal_since = now
