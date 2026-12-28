@@ -1,5 +1,70 @@
 # Changelog
 
+## 0.5.0 - 2026-12-28
+
+Upgrading does not touch an existing `registry.yaml` or `config.yaml`. To pick up
+the new default models and free-tier evidence, run `open-free-router
+merge-defaults` to preview, add `--apply` to write, then restart `serve`.
+
+### npm launcher
+
+- Upgrading the npm package now actually upgrades the router. The launcher keyed
+  its cached virtualenv on a version constant that was still `0.3.0` in the 0.4.0
+  package, so anyone who had run 0.3.0 kept running it after installing 0.4.0. The
+  version is now read from the package manifest.
+- With `OFR_NPM_HOME` set, a cache left by another version is rebuilt instead of
+  being mistaken for a finished install.
+
+### Default models
+
+- The shipped registry is now 5 providers and 21 models: OpenRouter, NVIDIA NIM,
+  SenseNova, Groq and Google AI Studio. Retired and paid models were removed, and
+  DeepSeek, OpenCode Zen, StepFun, Nous and Poolside are no longer defaults.
+  Providers already configured locally keep working.
+- `auto/free` works on a fresh install once a matching API key is set: default
+  models with official proof of a free tier now ship that evidence. Evidence
+  expires and must be re-verified; expired entries leave `auto/free`.
+- `merge-defaults` brings newer shipped defaults into an existing registry. It
+  previews by default, makes no network requests, leaves keys and custom settings
+  alone, and does not bring back models you deleted.
+
+### Routing and failover
+
+- A streaming request to a virtual model moves on after 10 seconds without a
+  response instead of 30 (`routing.policy.switch_timeout_seconds`). The last
+  candidate, explicit models and non-streaming requests still wait 30 seconds.
+- Automatic candidates rotate across providers, so one provider can no longer fill
+  every fallback slot. Hand-written candidate lists keep their order.
+- Providers without an API key no longer take up candidate slots.
+- A provider paused after repeated failures returns to automatic routing by itself
+  instead of staying out until a restart.
+- Repeated 429s on one model back off progressively, up to one hour, when the
+  upstream does not declare a wait.
+- Retry, backoff, timeout and circuit-breaker thresholds are configurable under
+  `routing.policy` and `failover`; invalid values fall back to the defaults.
+- `route query` reports which upstream a request would use and why, read-only.
+  `failover-log` and `failover-summary` show past switches from the local
+  database, and the dashboard shows quota observed in response headers.
+
+### New capabilities
+
+- `sandbox run` has a model write Python for a task and runs it locally with time
+  and memory limits, on Linux and macOS. It runs as your own user, cannot block
+  network access, and refuses to start until you acknowledge that with
+  `network = true` in `sandbox.toml` or `--network`. Do not use it for untrusted code.
+- Bring your own subscription: opt-in adapters for OpenAI-compatible gateways,
+  off unless listed in `byos.adapters`.
+- The MCP server adds the read-only tools `list_available_models` and
+  `get_live_status`.
+- `sync --agent pi` keeps providers you added to Pi yourself instead of
+  overwriting the whole file.
+
+### Website
+
+- The site moved to https://open-free-router.zhanglu-net.workers.dev/. The old
+  oaf.asia domain is not being renewed; do not use install commands that point to
+  it.
+
 ## 0.4.0 - 2026-08-06
 
 ### Resilience recovery

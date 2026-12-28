@@ -1,9 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T15:07:58.791Z",
+  "updated_at": "2026-12-28T15:31:21.235Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-28-v0-5-0-npm-升级真正生效-换模型更快",
+      "date": "2026-12-28",
+      "type": "milestone",
+      "version": "v0.5.0",
+      "title": "v0.5.0：npm 升级真正生效，换模型更快",
+      "summary": "把 8 月以来的改动整理成 0.5.0，并修复 npm 升级后仍运行旧版本的问题：0.4.0 的启动器仍沿用 0.3.0 的缓存目录。",
+      "items": [
+        "auto/free 填好对应提供商的 Key 就能用，默认清单为 5 家、21 个模型",
+        "流式请求 10 秒没响应就换下一个模型，候选轮流取自不同提供商",
+        "新增 merge-defaults、route query、failover-log 和 sandbox 命令",
+        "升级不会改动本机配置，需要新清单时运行 merge-defaults"
+      ]
+    },
     {
       "id": "2026-12-28-沙箱可以在-mac-上运行了",
       "date": "2026-12-28",

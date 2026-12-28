@@ -12,7 +12,7 @@
 > explainable scoring, local analytics, a protocol matrix, expanded tests, and the project
 > documentation site. See [`NOTICE.md`](NOTICE.md).
 
-**Current stable release: v0.4.0** · Python 3.11+ · MIT · 321 Python tests + 74 web tests + 4 npm tests
+**Current stable release: v0.5.0** · Python 3.11+ · MIT · 850 Python tests + 83 web tests + 7 npm tests
 
 **One command to run everything:** proxy(8337) + UI(9057) + scheduler(12h)
 
@@ -251,7 +251,7 @@ pip install -e ".[dev]"
 python3 -m pytest tests/ -v
 ```
 
-321 Python tests, 74 web tests, and 4 npm tests cover registry/config, refresh sources, nine-client sync, proxy authentication, all three client protocols, streaming/tool behavior, virtual routing, safe fallback, three-level resilience, quota, explainable scoring, analytics/export guards, MCP permissions, protocol diagnostics, live probing, benchmark importing, npm bootstrap packaging, and the Cloudflare catalog/status site.
+850 Python tests, 83 web tests, and 7 npm tests cover registry/config, refresh sources, nine-client sync, proxy authentication, all three client protocols, streaming/tool behavior, virtual routing, safe fallback, three-level resilience, quota, explainable scoring, analytics/export guards, MCP permissions, protocol diagnostics, live probing, benchmark importing, npm bootstrap packaging, and the Cloudflare catalog/status site.
 
 ## Claude Code integration
 
