@@ -14,6 +14,7 @@ runner only executes what it is given inside the workdir it is given.
 """
 from __future__ import annotations
 
+import contextlib
 import logging
 import os
 import signal
@@ -72,7 +73,8 @@ def execute_local(request: SandboxRequest, *, python: str = "python3",
     given, the child sets CPU/memory rlimits in a ``preexec_fn`` that also
     calls ``os.setsid()`` itself (CPython forbids combining
     ``start_new_session=True`` with a custom ``preexec_fn``; the semantics
-    are identical, so the timeout ``killpg`` path is unchanged).
+    are identical, so the timeout ``killpg`` path is unchanged). On macOS
+    the memory cap is enforced from here instead, by ``MemoryWatchdog``.
     """
     if not request.workdir or not os.path.isdir(request.workdir):
         raise ValueError("provider must create request.workdir before execute_local")
@@ -111,13 +113,19 @@ def execute_local(request: SandboxRequest, *, python: str = "python3",
         text=True,
         errors="replace",
     )
+    watchdog = None
+    if limits is not None and limits.needs_memory_watchdog:
+        from open_free_router.sandbox.hardening import MemoryWatchdog
+
+        watchdog = MemoryWatchdog(proc.pid, limits.memory_mb, _kill_tree)
     timed_out = False
-    try:
-        stdout, stderr = proc.communicate(timeout=request.timeout_s)
-    except subprocess.TimeoutExpired:
-        timed_out = True
-        _kill_tree(proc.pid)
-        stdout, stderr = proc.communicate()  # reap; also drains pipes
+    with watchdog or contextlib.nullcontext():
+        try:
+            stdout, stderr = proc.communicate(timeout=request.timeout_s)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            _kill_tree(proc.pid)
+            stdout, stderr = proc.communicate()  # reap; also drains pipes
     duration_ms = (time.monotonic() - started) * 1000
     resource_exhausted = None
     if limits is not None and limits.enabled and not timed_out:
@@ -125,6 +133,8 @@ def execute_local(request: SandboxRequest, *, python: str = "python3",
 
         resource_exhausted = classify_resource_kill(
             proc.returncode, stderr, timed_out)
+        if watchdog is not None and watchdog.tripped:
+            resource_exhausted = "memory"
     return SandboxResult(
         exit_code=None if timed_out else proc.returncode,
         stdout=_truncate(stdout),

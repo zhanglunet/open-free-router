@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T14:52:17.596Z",
+  "updated_at": "2026-12-28T15:07:58.791Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-28-沙箱可以在-mac-上运行了",
+      "date": "2026-12-28",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "沙箱可以在 Mac 上运行了",
+      "summary": "macOS 不接受沙箱原来设置内存上限的方式，所以在 Mac 上每次运行都会失败。现在 Mac 上改为定时检查程序实际用了多少内存，超过上限就结束它。",
+      "items": [
+        "默认内存上限仍是 1024 MB，子进程用的内存也算在内",
+        "Linux 上的做法不变",
+        "自动检查新增 macOS，每次提交都会在 Mac 上跑全部 Python 测试"
+      ]
+    },
     {
       "id": "2026-12-28-商汤-6-9-flash-加回默认清单",
       "date": "2026-12-28",
