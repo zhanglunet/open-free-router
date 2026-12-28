@@ -24,7 +24,7 @@ less "$f"
 bash "$f" --codex --auto-discovery
 ```
 
-追踪 4 个 LLM 提供商的 20 个登记模型（OpenRouter、NVIDIA NIM、Groq、Google AI Studio），运行本地代理按模型 ID 或虚拟模型智能路由到可尝试上游，并自动刷新模型列表。一次配置，**9 个客户端**共享模型：Codex、Claude Code、OpenCode、Hermes、Kimi CLI、OpenClaw、WorkBuddy、Pi、OMP；另有内置 MCP 服务器供任意 MCP 宿主调用。
+追踪 5 个 LLM 提供商的 21 个登记模型（OpenRouter、NVIDIA NIM、SenseNova、Groq、Google AI Studio），运行本地代理按模型 ID 或虚拟模型智能路由到可尝试上游，并自动刷新模型列表。一次配置，**9 个客户端**共享模型：Codex、Claude Code、OpenCode、Hermes、Kimi CLI、OpenClaw、WorkBuddy、Pi、OMP；另有内置 MCP 服务器供任意 MCP 宿主调用。
 
 ## 定位与愿景
 
@@ -315,7 +315,7 @@ Token 的 `/api/resilience` 与 `/api/resilience/reset` 提供，状态使用 Ke
 | `analytics.py` | 本机 SQLite 最小化统计、保留清理、聚合与安全 JSON/CSV 导出 |
 | `evidence.py` | 免费额度证据、继承、有效期和待复核状态 |
 | `mcp_server.py` | MCP stdio 服务器（按行 JSON-RPC 2.0，默认 8 个工具，写工具需显式启用） |
-| `protocol_matrix.py` | 生成 4 个提供商 × 3 个客户端协议的声明能力矩阵与配置诊断 |
+| `protocol_matrix.py` | 生成 5 个提供商 × 3 个客户端协议的声明能力矩阵与配置诊断 |
 | `discovery.py` / `public_catalog.py` | 候选发现、可信接入与公开目录脱敏导出 |
 | `serve.py` | 守护进程：拉起 proxy + UI + scheduler，启动时自动写入 Pi models.json |
 | `ui.py` | Web 仪表盘（9057）：状态查看、Provider 增删改、模型刷新、实时配置编辑、Live Status 实测面板 |
@@ -334,7 +334,7 @@ Token 的 `/api/resilience` 与 `/api/resilience/reset` 提供，状态使用 Ke
 - **真流式转发** —— `stream: true` 的请求逐行透传上游 SSE，不会缓冲整个响应后一次性返回
 - **User-Agent 标识** —— 转发时带 `open-free-router/0.1`，避免 Cloudflare 1010 拦截
 - **零依赖 Web 框架** —— 使用 Python stdlib `http.server`，无需 Flask/FastAPI
-- **刷新源可插拔** —— `refresh_sources/` 下每 provider 一个模块，导出 `fetch(base_url, api_key) → list[ModelInfo]`。OpenRouter/NVIDIA NIM/Nous/SenseNova/Poolside 按 pricing 字段自动识别免费模型；Groq/DeepSeek/BigModel GLM Coding/StepFun/OpenCode Zen 无 pricing 字段，用人工维护的白名单
+- **刷新源可插拔** —— `refresh_sources/` 下每 provider 一个模块，导出 `fetch(base_url, api_key) → list[ModelInfo]`。OpenRouter/NVIDIA NIM/Nous/Poolside 按 pricing 字段自动识别免费模型；Groq/DeepSeek/BigModel GLM Coding/StepFun/SenseNova/OpenCode Zen 无 pricing 字段，用人工维护的白名单
 - **同步保留手工配置** —— 写 Agent 配置文件时（如 OMP 的 `models.yml`）用 `ruamel.yaml` 结构化编辑而非文本替换，只增删指向本地代理的条目，其余手工配置的 provider、注释、格式原样保留
 - **自动 Pi 同步** —— 检测到 `~/.pi/agent/` 目录存在时自动写入 models.json
 

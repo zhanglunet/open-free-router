@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T14:18:39.226Z",
+  "updated_at": "2026-12-28T14:52:17.596Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-28-商汤-6-9-flash-加回默认清单",
+      "date": "2026-12-28",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "商汤 6.9 Flash 加回默认清单",
+      "summary": "商汤官网写明 Token Plan 公测期间免费，并点名 SenseNova 6.9 Flash。用真实请求测过能调用，也支持工具调用，所以加回默认清单。",
+      "items": [
+        "默认清单现在是 5 家、21 个模型",
+        "其他 6 个商汤模型没有查到官方免费说明或不是文本模型，没有加入",
+        "免费证明只记 1 个月，到期前要重新核对"
+      ]
+    },
     {
       "id": "2026-12-28-默认清单去掉-poolside-和商汤",
       "date": "2026-12-28",

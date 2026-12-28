@@ -23,7 +23,7 @@ less "$f"
 bash "$f" --codex --auto-discovery
 ```
 
-Tracks 20 registered models across 4 LLM providers (OpenRouter, NVIDIA NIM, Groq, Google AI Studio), runs a local proxy that routes explicit or virtual model IDs to eligible upstreams, and auto-refreshes the model list. Configure once, share across **9 clients**: Codex, Claude Code, OpenCode, Hermes, Kimi CLI, OpenClaw, WorkBuddy, Pi, and OMP — plus a built-in MCP server for any MCP host.
+Tracks 21 registered models across 5 LLM providers (OpenRouter, NVIDIA NIM, SenseNova, Groq, Google AI Studio), runs a local proxy that routes explicit or virtual model IDs to eligible upstreams, and auto-refreshes the model list. Configure once, share across **9 clients**: Codex, Claude Code, OpenCode, Hermes, Kimi CLI, OpenClaw, WorkBuddy, Pi, and OMP — plus a built-in MCP server for any MCP host.
 
 ## Website preview
 
@@ -198,7 +198,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for component and sequence di
 | `anthropic.py` | Messages ↔ Chat conversion (Claude Code): content blocks, tool_use/tool_result, typed SSE events |
 | `probe.py` | Live availability probing: one real 1-token request per model |
 | `mcp_server.py` | MCP stdio server (8 tools by default; 10 when write tools are explicitly enabled) |
-| `protocol_matrix.py` | Declared capability diagnostics for 4 providers × 3 client protocols |
+| `protocol_matrix.py` | Declared capability diagnostics for 5 providers × 3 client protocols |
 | `serve.py` | Daemon: proxy + UI + scheduler + auto-write Pi models.json |
 | `ui.py` | Web dashboard(9057): status, provider CRUD, model refresh, live config editor |
 | `defaults_merge.py` | Merge newer shipped defaults into an existing registry; removed entries stay removed |
@@ -215,7 +215,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for component and sequence di
 - **True streaming passthrough** — `stream: true` requests relay upstream SSE line by line, not buffered and returned all at once
 - **User-Agent** — upstream requests set `open-free-router/0.1` to avoid Cloudflare 1010 blocks
 - **Zero web framework** — uses stdlib `http.server`, no Flask/FastAPI
-- **Pluggable refresh sources** — one module per provider in `refresh_sources/`, exports `fetch(base_url, api_key) → list[ModelInfo]`. OpenRouter/NVIDIA NIM/Nous/SenseNova/Poolside auto-detect free models from pricing fields; Groq/DeepSeek/StepFun/OpenCode Zen have no pricing field and use a hand-maintained allowlist
+- **Pluggable refresh sources** — one module per provider in `refresh_sources/`, exports `fetch(base_url, api_key) → list[ModelInfo]`. OpenRouter/NVIDIA NIM/Nous/Poolside auto-detect free models from pricing fields; Groq/DeepSeek/StepFun/SenseNova/OpenCode Zen have no pricing field and use a hand-maintained allowlist
 - **Sync preserves hand-edited config** — agent config files (e.g. OMP's `models.yml`) are edited with `ruamel.yaml` (structured, comment-preserving) rather than text substitution, so only entries pointing at the local proxy are added/removed; any other providers, comments, or formatting the user configured by hand are left untouched
 - **Auto Pi sync** — writes `~/.pi/agent/models.json` when Pi config dir exists
 

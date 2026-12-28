@@ -132,6 +132,18 @@ class TestSensenova:
         models = sensenova.fetch("https://token.sensenova.cn/v1", api_key="sk-test")
         assert models[0].reasoning is True
 
+    @patch("requests.get")
+    def test_without_pricing_only_officially_free_models_pass(self, mock_get):
+        # Shape seen 2026-12-28: no pricing, no supported_features.
+        mock_get.return_value = _mock_response({"data": [
+            {"id": "sensenova-6.9-flash", "context_length": 1048576,
+             "output_modalities": ["text"], "businesses": ["tokenplan", "metered"]},
+            {"id": "deepseek-flash", "output_modalities": ["text"], "businesses": ["tokenplan"]},
+            {"id": "glm-5.3", "output_modalities": ["text"], "businesses": ["tokenplan", "metered"]},
+        ]})
+        models = sensenova.fetch("https://token.sensenova.cn/v1", api_key="sk-test")
+        assert [(m.id, m.reasoning, m.tool_calling) for m in models] == [("sensenova-6.9-flash", True, True)]
+
 
 class TestStepfun:
     # Adapted from a real (sanitized) response — no pricing field at all.

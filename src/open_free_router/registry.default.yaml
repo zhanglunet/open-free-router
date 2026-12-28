@@ -233,3 +233,21 @@ openrouter:
       expires_at: '2027-03-26T00:00:00Z'
       terms_warning_zh: 每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用
   prefix: or
+sensenova:
+  upstream_url: https://token.sensenova.cn/v1
+  auto_refresh: false
+  refresh_method: sensenova_api
+  api_key: ''
+  models:
+  - id: sensenova-6.9-flash
+    context_window: 1048576
+    max_tokens: 16384
+    reasoning: true
+    tool_calling: true
+    free_tier:
+      type: trial
+      evidence_url: https://www.sensenova.cn/token-plan
+      verified_at: '2026-12-28T00:00:00Z'
+      expires_at: '2027-01-28T00:00:00Z'
+      terms_warning_zh: Token Plan 公测期间免费，结束时间未公布；同一模型也有按量付费价格，请在控制台确认账户走的是免费的 Token Plan
+  prefix: nova
