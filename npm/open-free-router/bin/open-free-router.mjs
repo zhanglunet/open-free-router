@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 
 import { spawn, spawnSync } from "node:child_process";
-import { constants, existsSync, realpathSync } from "node:fs";
+import { constants, existsSync, readFileSync, realpathSync } from "node:fs";
 import { access, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PACKAGE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PACKAGE_VERSION = "0.3.0";
+// Read from the manifest, never hardcoded: this keys the cached virtualenv, so a
+// constant left behind at release time keeps upgraded users on the old code.
+const PACKAGE_VERSION = JSON.parse(readFileSync(resolve(PACKAGE_ROOT, "package.json"), "utf8")).version;
 
 function cacheRoot(env = process.env, platform = process.platform) {
   if (env.OFR_NPM_HOME) return resolve(env.OFR_NPM_HOME);
@@ -39,9 +41,15 @@ function findPython(spawnSyncImpl = spawnSync, platform = process.platform) {
 
 async function wait(milliseconds) { await new Promise((resolvePromise) => setTimeout(resolvePromise, milliseconds)); }
 
+// A marker left by another version is not "ready": with OFR_NPM_HOME set the
+// cache directory is shared across versions and must be rebuilt on upgrade.
+function isReady(markerPath, commandPath) {
+  try { return readFileSync(markerPath, "utf8").trim() === PACKAGE_VERSION && existsSync(commandPath); } catch { return false; }
+}
+
 async function acquireLock(path, readyPath, commandPath) {
   for (let attempt = 0; attempt < 120; attempt += 1) {
-    if (existsSync(readyPath) && existsSync(commandPath)) return false;
+    if (isReady(readyPath, commandPath)) return false;
     try { await mkdir(path); return true; } catch (error) {
       if (error.code !== "EEXIST") throw error;
       await wait(250);
@@ -103,4 +111,4 @@ let invokedDirectly = false;
 try { invokedDirectly = process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); } catch { /* imported in tests */ }
 if (invokedDirectly) main().catch((error) => { console.error(`open-free-router: ${error.message}`); process.exitCode = 1; });
 
-export { cacheRoot, executable, findPython, pythonCandidates };
+export { acquireLock, cacheRoot, executable, findPython, pythonCandidates };

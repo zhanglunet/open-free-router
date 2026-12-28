@@ -1,6 +1,6 @@
 {
   "name": "open-free-router",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "模力自由港：免费大模型发现、验证与多客户端路由",
   "type": "module",
   "license": "MIT",

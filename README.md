@@ -13,7 +13,7 @@
 > 可解释智能评分、本机使用分析、协议兼容矩阵、扩展测试与项目文档网站。
 > 详见 [`NOTICE.md`](NOTICE.md)。
 
-**当前稳定版：v0.4.0** · Python 3.11+ · MIT · 321 个 Python 测试 + 74 个网站测试 + 4 个 npm 测试
+**当前稳定版：v0.5.0** · Python 3.11+ · MIT · 850 个 Python 测试 + 83 个网站测试 + 7 个 npm 测试
 
 **一条命令跑起所有服务：** proxy(8337) + UI(9057) + 定时刷新(12h)
 
@@ -496,7 +496,7 @@ pip install -e ".[dev]"
 python3 -m pytest tests/ -v
 ```
 
-当前测试覆盖 **321 个 Python 用例 + 74 个网站用例 + 4 个 npm 用例**：registry/config、刷新源、九客户端同步（含
+当前测试覆盖 **850 个 Python 用例 + 83 个网站用例 + 7 个 npm 用例**：registry/config、刷新源、九客户端同步（含
 Claude/Kimi/OpenClaw/WorkBuddy 适配器）、代理鉴权（Bearer + x-api-key）、
 Responses 与 Messages 的文本/工具/流式转换、真实流式转发、实时探测、
 MCP 握手与工具调用、Codex profile，以及 P0 虚拟路由、首字节前安全 fallback、

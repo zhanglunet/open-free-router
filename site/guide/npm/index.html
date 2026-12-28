@@ -34,7 +34,7 @@
       <p class="eyebrow"><span></span> NPM INSTALL · COMPLETE GUIDE</p>
       <h1>一条命令，<br><em>驶入自由港。</em></h1>
       <p>npm 是公开分发入口，不需要克隆 GitHub 仓库。它不是另一套 JavaScript 路由器，而是把同版本 Python CLI 放进独立环境后原样启动。</p>
-      <div class="path-cards"><article><b>18+</b><span>Node.js</span><small>负责安装与引导</small></article><article><b>3.11+</b><span>Python</span><small>运行完整 CLI</small></article><article><b>0.3.0</b><span>当前 npm 版本</span><small>公开包 · MIT</small></article></div>
+      <div class="path-cards"><article><b>18+</b><span>Node.js</span><small>负责安装与引导</small></article><article><b>3.11+</b><span>Python</span><small>运行完整 CLI</small></article><article><b>0.5.0</b><span>当前 npm 版本</span><small>公开包 · MIT</small></article></div>
     </section>
     <section class="guide-section" id="quickstart">
       <header><p class="eyebrow"><span></span> QUICK START</p><h2>安装与首次启动</h2><p>先确认两个运行时，再安装公开 npm 包。首次运行会安装内置的同版本 Python 源码，通常比后续启动慢。</p></header>
@@ -51,7 +51,7 @@ open-free-router doctor</code></pre></div>
       <header><p class="eyebrow"><span></span> HOW IT WORKS</p><h2>npm 到底安装了什么？</h2></header>
       <div>
         <div class="npm-flow"><span>npm 公共包</span><i>→</i><span>检查 Python 3.11+</span><i>→</i><span>版本隔离虚拟环境</span><i>→</i><span>完整 Python CLI</span></div>
-        <ol class="timeline"><li><b>薄启动器</b><p>Node 只负责环境检查、首次引导和参数透传；路由、协议、注册表、探测与客户端适配仍只有一份 Python 实现。</p></li><li><b>按版本隔离</b><p>macOS/Linux 默认位于 <code>~/.cache/open-free-router/npm/0.3.0</code>；Windows 默认位于 <code>%LOCALAPPDATA%\open-free-router\npm\0.3.0</code>。可用 <code>OFR_NPM_HOME</code> 指定其他位置。</p></li><li><b>后续复用</b><p>版本标记和 CLI 可执行文件完整时直接复用，不会每次重新安装。升级 npm 包后，新版本使用新的隔离目录。</p></li></ol>
+        <ol class="timeline"><li><b>薄启动器</b><p>Node 只负责环境检查、首次引导和参数透传；路由、协议、注册表、探测与客户端适配仍只有一份 Python 实现。</p></li><li><b>按版本隔离</b><p>macOS/Linux 默认位于 <code>~/.cache/open-free-router/npm/0.5.0</code>；Windows 默认位于 <code>%LOCALAPPDATA%\open-free-router\npm\0.5.0</code>。可用 <code>OFR_NPM_HOME</code> 指定其他位置。</p></li><li><b>后续复用</b><p>版本标记和 CLI 可执行文件完整时直接复用，不会每次重新安装。升级 npm 包后，新版本使用新的隔离目录。</p></li></ol>
       </div>
       <aside class="facts"><h3>安全边界</h3><dl><dt>包来源</dt><dd>npm 公共注册表</dd><dt>Python 源码</dt><dd>随 npm tarball 同版本打包</dd><dt>API Key</dt><dd>只由本机 registry.yaml 管理</dd><dt>监听地址</dt><dd>默认仅 127.0.0.1</dd><dt>实现关系</dt><dd>npm 薄封装，不复制路由逻辑</dd></dl><a href="https://www.npmjs.com/package/open-free-router" rel="noreferrer">核对 npm 包与版本 ↗</a></aside>
     </section>

@@ -1,6 +1,6 @@
 # openfree-router 插件（PRD-015/T2）
 
-本地代理 + 9 客户端同步打包。marketplace 条目：`openfree-marketplace` → `openfree-router` v0.4.0。
+本地代理 + 9 客户端同步打包。marketplace 条目：`openfree-marketplace` → `openfree-router` v0.5.0。
 
 ## 目录
 
