@@ -45,7 +45,7 @@ class _FakeResilience:
     def __init__(self, blocked):
         self.blocked = blocked  # provider -> reason
 
-    def can_attempt(self, provider, model, slot=0, now=None):
+    def can_attempt(self, provider, model, slot=0, now=None, *, reserve=True):
         if provider in self.blocked:
             return False, self.blocked[provider]
         return True, "ready"

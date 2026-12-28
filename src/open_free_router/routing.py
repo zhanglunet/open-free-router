@@ -125,6 +125,7 @@ class RoutingConfig:
     backoff_jitter: float = 0.25
     connect_timeout_seconds: float = 10.0
     ttfb_timeout_seconds: float = 30.0
+    switch_timeout_seconds: float = 10.0
     request_timeout_seconds: float = 120.0
     total_budget_seconds: float = 300.0
 
@@ -196,6 +197,9 @@ class RoutingConfig:
         ttfb_timeout_seconds = _policy_number(
             policy.get("ttfb_timeout_seconds"), 30.0, 1, 600,
             "routing.policy.ttfb_timeout_seconds")
+        switch_timeout_seconds = _policy_number(
+            policy.get("switch_timeout_seconds"), 10.0, 1, 600,
+            "routing.policy.switch_timeout_seconds")
         request_timeout_seconds = _policy_number(
             policy.get("request_timeout_seconds"), 120.0, 5, 3600,
             "routing.policy.request_timeout_seconds")
@@ -225,6 +229,7 @@ class RoutingConfig:
             backoff_jitter=backoff_jitter,
             connect_timeout_seconds=connect_timeout_seconds,
             ttfb_timeout_seconds=ttfb_timeout_seconds,
+            switch_timeout_seconds=switch_timeout_seconds,
             request_timeout_seconds=request_timeout_seconds,
             total_budget_seconds=total_budget_seconds,
         )
@@ -727,6 +732,7 @@ def diagnose_routing_config(raw: object, registry: Registry) -> list[RoutingDiag
             ("backoff_jitter", 0, 0.5, 0.25),
             ("connect_timeout_seconds", 1, 120, 10),
             ("ttfb_timeout_seconds", 1, 600, 30),
+            ("switch_timeout_seconds", 1, 600, 10),
             ("request_timeout_seconds", 5, 3600, 120),
             ("total_budget_seconds", 10, 3600, 300),
         ):

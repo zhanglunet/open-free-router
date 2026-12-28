@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T10:04:42.632Z",
+  "updated_at": "2026-12-28T10:30:00.000Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-28-首选模型不响应时更快换下一个",
+      "date": "2026-12-28",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "首选模型不响应时更快换下一个",
+      "summary": "用 auto 等虚拟模型流式对话时，首选模型 10 秒没有响应就换下一个，原来要等 30 秒。",
+      "items": [
+        "最后一个候选、指定了具体模型的请求和非流式请求仍等 30 秒",
+        "等待时间可以用 routing.policy.switch_timeout_seconds 调整",
+        "修复提供商连续失败被暂停后，自动选路不再使用它的问题"
+      ]
+    },
     {
       "id": "2026-12-28-升级部署工具-清掉依赖漏洞提示",
       "date": "2026-12-28",

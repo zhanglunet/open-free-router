@@ -26,7 +26,7 @@
 | 2 | 429（普通限流文案） | `rate_limited` | 同候选等 `Retry-After` 重试 1 次（§2）；或换候选 | credential 冷却 60s（`credential_cooldown=True`）；同一模型连续 429 逐次加长，见 §3.2 | 限流是暂时的；等一会儿或换一家都能解 |
 | 3 | 429（含 quota/credit/balance 措辞） | `quota_exhausted` | **换候选**（不等） | credential 冷却 480s（60s × 8，`QUOTA_COOLDOWN_SCALE`） | 措辞暗示额度见底，等几分钟没用；但措辞不可靠，不做永久判死 |
 | 4 | 连接失败 / 连接超时 | `transport_error` | 换下一个候选 | provider 失败计数 +1 | 到上游的路不通，换一家 |
-| 5 | 首字节超时（§2 默认 30s） | `transport_error` | 换下一个候选 | provider 失败计数 +1 | 首字节还没来，仍在首字节边界内，换候选安全 |
+| 5 | 首字节超时（§2 默认 30s；流式请求还有候选可换时 10s） | `transport_error` | 换下一个候选 | provider 失败计数 +1 | 首字节还没来，仍在首字节边界内，换候选安全 |
 | 6 | 404 模型不存在 | `model_unavailable` | 换下一个**候选模型** | model 锁定 120s（`model_lockout=True`） | 模型下线/改名了，换个模型；不罚 provider（服务本身是好的） |
 | 7 | 400 且命中 context 标记 | `context_overflow` | **条件转移**：仅当候选中有上下文更大的模型时换，否则直接返回错误 | model 锁定 120s | 请求超长是请求本身的问题；换大上下文模型可能有用，盲目换是浪费 |
 
@@ -93,6 +93,7 @@ delay_n = min(backoff_cap_seconds, backoff_base_seconds * backoff_factor^(n-1))
 |---|---|---|
 | `connect_timeout_seconds` | 10 | TCP 建连超时；超时 → `transport_error`（§1 #4） |
 | `ttfb_timeout_seconds` | 30 | 首字节超时；超时 → `transport_error`（§1 #5），仍在首字节边界内可转移 |
+| `switch_timeout_seconds` | 10 | 流式请求且还有下一个候选时，从建连到收到响应头最多等这么久就换；最后一个候选、显式模型和非流式请求仍用上面两项。非流式的响应头要等整段答案生成完才来，短超时会误杀正常的长回答。响应头到达后恢复 `ttfb_timeout_seconds`。设为不小于 `connect` + `ttfb` 之和即关闭 |
 | `request_timeout_seconds` | 120 | 单次尝试总超时（沿用 `UpstreamExecutor` 现有 `timeout`） |
 | `total_budget_seconds` | 300 | 单请求 failover 总耗时上限；超限直接返回最后一次错误，不再转移（防请求 hang 住） |
 
@@ -108,7 +109,7 @@ delay_n = min(backoff_cap_seconds, backoff_base_seconds * backoff_factor^(n-1))
 |---|---|---|
 | `provider_threshold` | 3 | 连续失败 3 次 → `open`（沿用现有；失败计数只统计 `provider_failure=True` 的 kind，不把 401/403 算进来） |
 | `provider_cooldown_seconds` | 30 | `open` 持续 30s，期间 `can_attempt` 返回 `provider_circuit_open` |
-| 半开 | 冷却结束后自动 `half_open`，**只放 1 个探测请求**（`probe_in_flight` 占位，防并发打穿） | 成功 → `closed` 且计数清零；失败 → 重新 `open` 30s |
+| 半开 | 冷却结束后自动 `half_open`，**只放 1 个探测请求**（`probe_in_flight` 占位，防并发打穿）；选路阶段只查询，不占用这个探测名额 | 成功 → `closed` 且计数清零；失败 → 重新 `open` 30s |
 | half_open 探测成功但返回 401/403/404 | provider 直接 `closed`（路是通的），窄层状态（credential/model）按 §3.2/3.3 处理 | 路通≠钥匙对，分层归因（`resilience.py` 现有逻辑） |
 
 ### 3.2 Credential slot 层
@@ -217,6 +218,7 @@ routing:
     backoff_jitter: 0.25            # 0-0.5
     connect_timeout_seconds: 10
     ttfb_timeout_seconds: 30
+    switch_timeout_seconds: 10      # 1-600，仅流式且还有候选时
     request_timeout_seconds: 120
     total_budget_seconds: 300
     weights: { quality: 0.5, cost: 0.3, latency: 0.2 }  # 0-1，自动归一

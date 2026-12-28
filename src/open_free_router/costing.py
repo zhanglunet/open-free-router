@@ -95,6 +95,8 @@ def excluded_by_cost(target, resilience, now: float | None = None) -> tuple[bool
     T1 §4.4: ``credits_exhausted`` (terminal) and 429-cooldown candidates are
     excluded.  Both already surface through ``can_attempt`` as not-allowed, so
     this reuses that verdict instead of inventing new classification logic.
+    It only asks (``reserve=False``): a recovery probe reserved here would
+    make the executor see it as busy, and the provider would never come back.
     Providers with no configured credentials are left alone here — the
     executor already rejects those as ``credential_missing``.
     """
@@ -104,7 +106,7 @@ def excluded_by_cost(target, resilience, now: float | None = None) -> tuple[bool
     reasons: list[str] = []
     for slot in slots:
         allowed, reason = resilience.can_attempt(
-            target.provider_name, target.upstream_model_id, slot, now
+            target.provider_name, target.upstream_model_id, slot, now, reserve=False
         )
         if allowed:
             return False, ""

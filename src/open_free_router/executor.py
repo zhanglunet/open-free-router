@@ -289,6 +289,7 @@ class UpstreamExecutor:
             ttfb=policy.ttfb_timeout_seconds,
             request=request_timeout,
             total=policy.total_budget_seconds,
+            switch=policy.switch_timeout_seconds,
         )
         # PRD-059/T3: in-memory TTFB sliding windows for the latency
         # dimension.  None when sampling is disabled (routing falls back to
@@ -450,7 +451,15 @@ class UpstreamExecutor:
         payload: dict,
         timeouts: TimeoutPolicy,
         request_id: str = "",
+        can_switch: bool = False,
     ) -> tuple[http.client.HTTPConnection, http.client.HTTPResponse]:
+        # A streaming upstream sends its headers once it starts answering, so
+        # silence there is a reason to try the next candidate early. Without
+        # streaming the headers wait for the whole answer, and a short limit
+        # would cut off long but healthy replies.
+        quick = can_switch and bool(payload.get("stream"))
+        connect_timeout = min(timeouts.connect, timeouts.switch) if quick else timeouts.connect
+        open_started = time.monotonic()
         # All upstream request assembly goes through the translation layer
         # (PRD-060/T2): table-driven auth, model field, URL and field mapping.
         table = translate.get_table(target.provider_name)
@@ -464,7 +473,7 @@ class UpstreamExecutor:
         )
         parts = urlsplit(outbound.url)
         conn_cls = http.client.HTTPSConnection if parts.scheme == "https" else http.client.HTTPConnection
-        conn = conn_cls(parts.hostname, parts.port, timeout=timeouts.connect)
+        conn = conn_cls(parts.hostname, parts.port, timeout=connect_timeout)
         path = parts.path + (f"?{parts.query}" if parts.query else "")
         data = json.dumps(outbound.body).encode()
         try:
@@ -475,14 +484,24 @@ class UpstreamExecutor:
         except OSError:
             conn.close()
             raise
-        if conn.sock:
-            conn.sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        sock = conn.sock
+        if sock:
+            sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             # From here the socket budget is the first-byte timeout (T1 §2.3):
             # getresponse() returns once the response headers arrive.
-            conn.sock.settimeout(timeouts.ttfb)
+            wait = timeouts.ttfb
+            if quick:
+                left = timeouts.switch - (time.monotonic() - open_started)
+                wait = min(wait, max(1.0, left))
+            sock.settimeout(wait)
         try:
             conn.request("POST", path, body=data, headers=outbound.headers)
-            return conn, conn.getresponse()
+            response = conn.getresponse()
+            # The short wait is only for the headers; pauses inside the answer
+            # keep the normal limit. An empty response has closed the socket.
+            if quick and sock and sock.fileno() != -1:
+                sock.settimeout(timeouts.ttfb)
+            return conn, response
         except socket.timeout:
             conn.close()
             raise TimeoutPhase("ttfb")
@@ -606,6 +625,11 @@ class UpstreamExecutor:
                     conn, response = self._open(
                         target, credential, endpoint_suffix, payload,
                         timeouts, request_id=request_id,
+                        can_switch=(
+                            allow_model_fallback
+                            and attempts < policy.max_attempts
+                            and target_index + 1 < len(plan.candidates)
+                        ),
                     )
                 except TimeoutPhase as timeout_exc:
                     timeout_phase = timeout_exc.phase
