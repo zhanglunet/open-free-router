@@ -79,7 +79,7 @@ def test_byos_class_free_priority_class_stays_in_free_bucket():
     ids = _order(plan)
     # subscribed first; the byos-marked-free provider stays with the fleet.
     assert ids[0].startswith("oc/")
-    assert ids.index("bf/m9") > ids.index("fa/m2")
+    assert ids.index("bf/m9") > ids.index("fa/m1")
 
 
 def test_explain_gains_byos_class_and_keeps_existing_shape():
@@ -89,7 +89,7 @@ def test_explain_gains_byos_class_and_keeps_existing_shape():
     assert explanation["byos_class"]["oc/sub-1"] == "subscribed"
     assert explanation["byos_class"]["fa/m1"] == "free"
     # All pre-existing keys keep their exact shapes.
-    assert explanation["candidates"] == ["fa/m1", "fa/m2", "fb/m3", "oc/sub-1", "oc/sub-2"]
+    assert explanation["candidates"] == ["fa/m1", "fb/m3", "oc/sub-1", "fa/m2", "oc/sub-2"]
     assert explanation["selected"] == "fa/m1"
     assert isinstance(explanation["rejected"], list)
     assert set(explanation) == {
@@ -104,7 +104,7 @@ def test_default_off_is_byte_identical_to_legacy_behaviour():
     legacy = RoutePlanner(registry, config).plan("auto")
     flag_off = RoutePlanner(registry, config, prefer_subscribed=False).plan("auto")
     assert _order(flag_off) == _order(legacy) == [
-        "fa/m1", "fa/m2", "fb/m3", "oc/sub-1", "oc/sub-2",
+        "fa/m1", "fb/m3", "oc/sub-1", "fa/m2", "oc/sub-2",
     ]
     assert flag_off.strategy == legacy.strategy == "priority"
     assert flag_off.explain() == legacy.explain()
@@ -114,7 +114,7 @@ def test_prefer_subscribed_moves_bucket_front_and_keeps_inner_order():
     config = {"fallback": {"max_attempts": 5}}
     plan = RoutePlanner(_registry(), config, prefer_subscribed=True).plan("auto")
     ids = _order(plan)
-    assert ids == ["oc/sub-1", "oc/sub-2", "fa/m1", "fa/m2", "fb/m3"]
+    assert ids == ["oc/sub-1", "oc/sub-2", "fa/m1", "fb/m3", "fa/m2"]
     assert plan.selected.canonical_id == "oc/sub-1"
     # 回退衔接（T1 §4.3）：策略名保持原值，不新造 strategy 字符串。
     assert plan.strategy == "priority"

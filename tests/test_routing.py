@@ -24,10 +24,31 @@ def test_explicit_model_keeps_single_target():
     assert [target.canonical_id for target in plan.candidates] == ["a/plain"]
 
 
-def test_auto_uses_registry_order_and_bounds_attempts():
-    planner = RoutePlanner(_registry(), {"fallback": {"max_attempts": 2}})
-    plan = planner.plan("auto")
-    assert [target.canonical_id for target in plan.candidates] == ["a/plain", "a/coder"]
+def test_auto_tries_each_provider_before_a_second_model_of_one():
+    # One timeout or spent quota takes out a whole provider, so a plan holding
+    # only its models has nothing to fall back to.
+    for scoring in (False, True):
+        config = {"fallback": {"max_attempts": 2}, "scoring": {"enabled": scoring}}
+        plan = RoutePlanner(_registry(), config).plan("auto")
+        assert {target.provider_name for target in plan.candidates} == {"first", "second"}
+        if scoring:
+            assert [score.model for score in plan.scores] == [
+                target.canonical_id for target in plan.candidates]
+        else:
+            assert [t.canonical_id for t in plan.candidates] == ["a/plain", "b/fast"]
+
+
+def test_spreading_keeps_each_providers_own_order():
+    plan = RoutePlanner(_registry()).plan("auto")
+    assert [t.canonical_id for t in plan.candidates] == ["a/plain", "b/fast", "a/coder"]
+
+
+def test_candidate_list_written_by_the_user_keeps_its_order():
+    planner = RoutePlanner(_registry(), {
+        "aliases": {"auto": {"candidates": ["a/plain", "a/coder", "b/fast"]}}
+    })
+    assert [t.canonical_id for t in planner.plan("auto").candidates] == [
+        "a/plain", "a/coder", "b/fast"]
 
 
 def test_auto_coding_filters_models_without_tools():

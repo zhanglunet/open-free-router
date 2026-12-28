@@ -158,6 +158,10 @@ final_score = w_quality * quality + w_cost * cost + w_latency * latency
 - 任一维度无数据 → 取 `missing_default = 0.5`，并在可解释输出中标注 `source: missing_default`（沿用 `scoring.py`）。
 - 必须区分"从未测过"和"测过但过期了"（`CLAUDE.md`）：前者标 `never_measured`，后者标 `stale`，两者都按 0.5 计分但解释不同。
 
+### 4.3.1 候选分散到不同提供商
+
+候选按 `max_attempts` 截断前，先按已排好的顺序轮流取每家提供商的一个模型，再取第二个。同一家的模型通常共用 Key，一次超时或额度用完会让它们一起不可用；不分散时，模型多的一家会占满名单，没有别家可换。首选候选不变，每家内部顺序不变。用户在 `routing.aliases` 里写了 `candidates` 时保持原顺序，不做分散。`subscribed` 分桶在分散之后执行。
+
 ### 4.4 免费额度耗尽降级规则
 
 | 条件 | 动作 | 说明 |

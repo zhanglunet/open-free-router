@@ -1,9 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T12:07:49.606Z",
+  "updated_at": "2026-12-27T16:26:15.331Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-28-自动选模型时先换不同提供商",
+      "date": "2026-12-28",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "自动选模型时先换不同提供商",
+      "summary": "auto/free 等虚拟模型的候选不再被同一家占满，一家超时或额度用完时能换到另一家。",
+      "items": [
+        "先轮流取各家的一个模型，再取第二个",
+        "自己写的候选名单保持原顺序"
+      ]
+    },
     {
       "id": "2026-12-26-自带的默认清单可以合并进本机配置",
       "date": "2026-12-26",
