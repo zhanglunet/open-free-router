@@ -1,9 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T16:26:15.331Z",
+  "updated_at": "2026-12-28T10:04:42.632Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-28-升级部署工具-清掉依赖漏洞提示",
+      "date": "2026-12-28",
+      "type": "security",
+      "version": "开发更新",
+      "title": "升级部署工具，清掉依赖漏洞提示",
+      "summary": "wrangler 升到 4.177.0，安装依赖时提示的 6 个漏洞降为 0。这些组件只用于开发和部署，线上网站不受影响。",
+      "items": [
+        "只更新依赖锁定文件，线上程序内容不变",
+        "本地开发和部署需要 Node.js 22.19.0 或更高"
+      ]
+    },
     {
       "id": "2026-12-28-自动选模型时先换不同提供商",
       "date": "2026-12-28",
