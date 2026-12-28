@@ -233,13 +233,3 @@ openrouter:
       expires_at: '2027-03-26T00:00:00Z'
       terms_warning_zh: 每分钟 20 次；累计充值不足 10 credits 的账户每天共 50 次，所有免费模型共用
   prefix: or
-sensenova:
-  upstream_url: https://token.sensenova.cn/v1
-  auto_refresh: false
-  refresh_method: sensenova_api
-  api_key: ''
-  models:
-  - id: v4-flash
-    upstream_id: deepseek-v4-flash
-  - id: glm-5.2
-  prefix: nova

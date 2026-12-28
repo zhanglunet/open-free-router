@@ -43,7 +43,6 @@
 .mk-nvidia{left:16.2%;top:32.4%}
 /* Both are in Shanghai; at the map scale their true positions overlap
    into a single unusable 30px hit box, so the pair is fanned apart. */
-.mk-sensenova{left:83.6%;top:32.6%}
 .mk-gitee{left:81.68%;top:40.78%}
 
 /* Tooltip */
@@ -69,7 +68,7 @@
 .map-regions h2{margin:.6rem 0 1rem;font-size:clamp(2.6rem,5vw,4.8rem);line-height:1.02;letter-spacing:-.06em}
 .map-regions h2 em{color:var(--cyan);font-style:normal}
 .map-regions>header>p{max-width:640px;margin:0;color:var(--muted);font-size:.9rem}
-.region-cards{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line)}
+.region-cards{display:grid;grid-template-columns:1fr;border:1px solid var(--line)}
 .region-card{position:relative;padding:1.8rem;border-right:1px solid var(--line);background:linear-gradient(150deg,rgba(14,37,64,.72),rgba(7,22,39,.62))}
 .region-card:last-child{border-right:0}
 .region-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--rg,var(--cyan));opacity:.75}
