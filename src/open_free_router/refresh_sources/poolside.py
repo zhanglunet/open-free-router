@@ -15,6 +15,10 @@ from open_free_router.registry import ModelInfo
 
 SOURCE_NAME = "poolside"
 
+# Not shipped in registry.default.yaml (checked 2026-12-28, issue #278): the
+# platform announced that hosted inference would shut down on 2026-10-31, and
+# the site's probes got HTTP 400 for both models on 2026-12-26, -27 and -28.
+# Kept so registries that already list this provider still resolve it.
 # Poolside free model ids
 KNOWN_FREE = [
     "poolside/laguna-s-2.1",

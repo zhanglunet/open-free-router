@@ -125,37 +125,6 @@
       "confidence": "estimated"
     }
   },
-  "poolside": {
-    "zh_name": "Poolside Inference",
-    "organization": "Poolside",
-    "region": "美国/法国",
-    "background_zh": "专注软件工程与代码智能的模型公司，本项目接入其 Laguna 系列免费推理入口。",
-    "strengths_zh": [
-      "代码任务导向",
-      "长上下文",
-      "推理模型"
-    ],
-    "cautions_zh": "免费 Laguna 入口的容量、条款和模型版本可能调整。",
-    "official_url": "https://poolside.ai/",
-    "key_url": "https://poolside.ai/",
-    "key_steps_zh": [
-      "访问 Poolside 官网并注册",
-      "按官方指引申请 Laguna 系列 API 访问",
-      "在账户页面生成 API Key"
-    ],
-    "free_quota_zh": "Laguna 免费入口的容量、条款和开放范围可能调整，以官方公告为准。",
-    "free_tier": {
-      "has_free_tier": true,
-      "requests_per_day": null,
-      "tokens_per_minute": null,
-      "rate_limit_rpm": null,
-      "over_limit_behavior": "unknown",
-      "source": "docs/provider-profiles.json free_quota_zh",
-      "source_note_zh": "Laguna 免费入口的容量、条款和开放范围可能调整，以官方公告为准。数值字段暂未收录公开可验证的确切数字，留空不编造；以各官方文档/控制台为准。",
-      "updated_at": "2026-10-18",
-      "confidence": "estimated"
-    }
-  },
   "sensenova": {
     "zh_name": "商汤日日新 SenseNova",
     "organization": "商汤科技",

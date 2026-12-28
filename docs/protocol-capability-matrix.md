@@ -39,7 +39,6 @@ open-free-router doctor --json
 | Google AI Studio | 4 | 4 | 4 | ✓ | ✓ | ✓ |
 | GroqCloud | 3 | 3 | 3 | ✓ | ✓ | ✓ |
 | NVIDIA NIM | 6 | 5 | 5 | ✓ | ✓ | ✓ |
-| Poolside AI | 2 | 0 | 2 | ✓ | ✓ | ✓ |
 | OpenRouter | 7 | 5 | 5 | ✓ | ✓ | ✓ |
 | SenseNova | 2 | 0 | 0 | ✓ | ✓ | ✓ |
 

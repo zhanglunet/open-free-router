@@ -148,19 +148,6 @@ nvidia-nim:
       expires_at: '2027-03-26T00:00:00Z'
       terms_warning_zh: NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产
   prefix: nv
-poolside:
-  upstream_url: https://inference.poolside.ai/v1
-  auto_refresh: true
-  refresh_method: poolside_api
-  api_key: ''
-  models:
-  - id: laguna-s:free
-    upstream_id: poolside/laguna-s-2.1
-    reasoning: true
-  - id: laguna-xs:free
-    upstream_id: poolside/laguna-xs-2.1
-    reasoning: true
-  prefix: ps
 openrouter:
   upstream_url: https://openrouter.ai/api/v1
   auto_refresh: true

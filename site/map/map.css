@@ -30,7 +30,6 @@
 .map-marker:focus-visible{z-index:6}
 .map-marker:hover{z-index:6}
 .mk-us{--mk:var(--cyan)}
-.mk-eu{--mk:var(--blue)}
 .mk-cn{--mk:var(--green)}
 .mk-dot{position:relative;width:10px;height:10px;border-radius:50%;background:var(--mk,var(--cyan));box-shadow:0 0 14px var(--mk,var(--cyan))}
 .mk-dot::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--mk,var(--cyan));animation:mk-pulse 2.6s ease-out infinite}
@@ -42,8 +41,6 @@
 .mk-groq{left:17.7%;top:30.4%}
 .mk-google{left:14.5%;top:30.9%}
 .mk-nvidia{left:16.2%;top:32.4%}
-.mk-poolside-us{left:28.9%;top:26.7%}
-.mk-poolside-eu{left:50.65%;top:21.43%}
 /* Both are in Shanghai; at the map scale their true positions overlap
    into a single unusable 30px hit box, so the pair is fanned apart. */
 .mk-sensenova{left:83.6%;top:32.6%}
@@ -63,7 +60,6 @@
 .map-legend span{display:inline-flex;align-items:center;gap:.5rem;color:#a9bfd1;font:650 .62rem var(--mono)}
 .map-legend i{width:9px;height:9px;border-radius:50%}
 .legend-us{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-.legend-eu{background:var(--blue);box-shadow:0 0 10px var(--blue)}
 .legend-cn{background:var(--green);box-shadow:0 0 10px var(--green)}
 .map-legend p{margin:0 0 0 auto;color:var(--dim);font-size:.62rem}
 
@@ -73,13 +69,12 @@
 .map-regions h2{margin:.6rem 0 1rem;font-size:clamp(2.6rem,5vw,4.8rem);line-height:1.02;letter-spacing:-.06em}
 .map-regions h2 em{color:var(--cyan);font-style:normal}
 .map-regions>header>p{max-width:640px;margin:0;color:var(--muted);font-size:.9rem}
-.region-cards{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.region-cards{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line)}
 .region-card{position:relative;padding:1.8rem;border-right:1px solid var(--line);background:linear-gradient(150deg,rgba(14,37,64,.72),rgba(7,22,39,.62))}
 .region-card:last-child{border-right:0}
 .region-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--rg,var(--cyan));opacity:.75}
 .region-us{--rg:var(--cyan)}
 .region-cn{--rg:var(--green)}
-.region-eu{--rg:var(--blue)}
 .region-card>header{display:flex;align-items:baseline;gap:.7rem}
 .region-card h3{margin:0;font-size:1.3rem}
 .region-card>header small{color:var(--dim);font:650 .55rem var(--mono);letter-spacing:.1em}

@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T10:30:00.000Z",
+  "updated_at": "2026-12-28T14:18:39.226Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-28-默认清单去掉-poolside",
+      "date": "2026-12-28",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "默认清单去掉 Poolside",
+      "summary": "Poolside 官方平台公告托管推理于 2026 年 10 月 31 日停止，两个 Laguna 模型连续三天探测都返回 400，所以从默认清单去掉。",
+      "items": [
+        "默认清单现在是 5 家、22 个模型",
+        "本机已有的 Poolside 配置不会被改动，刷新功能保留",
+        "NVIDIA NIM 上的 laguna-xs-2.1 不受影响，仍在清单里"
+      ]
+    },
     {
       "id": "2026-12-28-首选模型不响应时更快换下一个",
       "date": "2026-12-28",

@@ -42,7 +42,7 @@ this repo has arrived at through actual defects — see [`CLAUDE.md`](CLAUDE.md)
 
 ## Bootstrap
 
-- `src/open_free_router/registry.default.yaml` — template with 6 upstream sources and model lists, no API keys
+- `src/open_free_router/registry.default.yaml` — template with 5 upstream sources and model lists, no API keys
 - `scripts/install.sh` — one-liner installer (git clone + venv + setup). `--with-systemd` for systemd auto-start
 - `contrib/systemd/open-free-router.service` — systemd service unit
 - First `serve` auto-bootstraps config + registry; `open-free-router setup` walks through key entry interactively
@@ -55,7 +55,7 @@ src/open_free_router/
 ├── cli.py              # argparser → serve/ui/refresh/merge-defaults/add/sync/setup/mcp/status/models/doctor
 ├── config.py           # Config class: loads config.yaml, resolves paths
 ├── registry.py         # Registry CRUD: ProviderConfig + ModelInfo dataclasses
-├── registry.default.yaml  # Template with 6 upstream sources, no API keys
+├── registry.default.yaml  # Template with 5 upstream sources, no API keys
 ├── proxy.py            # Single-port proxy (8337), auth + model-ID routing
 ├── responses.py        # Codex Responses API compatibility over Chat Completions
 ├── anthropic.py        # Anthropic Messages API compatibility (Claude Code): /v1/messages
@@ -137,9 +137,9 @@ src/open_free_router/
 
 ## Supported providers
 
-Shipped in `registry.default.yaml` (6): openrouter, nvidia-nim, sensenova, google-ai-studio, groq, poolside
+Shipped in `registry.default.yaml` (5): openrouter, nvidia-nim, sensenova, google-ai-studio, groq
 
-Refresh source kept for existing configs, not shipped by default (5): opencode-zen-free, deepseek, bigmodel-glm-coding, stepfun, nous
+Refresh source kept for existing configs, not shipped by default (6): opencode-zen-free, deepseek, bigmodel-glm-coding, stepfun, nous, poolside
 
 ## Related
 

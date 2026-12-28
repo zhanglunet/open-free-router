@@ -26,11 +26,6 @@
       "latency_ms": 824,
       "reason": "Cloudflare 服务器已验证 1/9 个模型可用"
     },
-    "poolside": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "reason": "服务器探测返回 HTTP 400"
-    },
     "sensenova": {
       "availability": "unverified",
       "latency_ms": null,
@@ -191,20 +186,6 @@
       "checked_at": "2026-12-26T07:15:03.258Z",
       "status": "http_404",
       "reason": "模型或接口在提供商侧不存在"
-    },
-    "poolside/laguna-s:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:03.593Z",
-      "status": "http_400",
-      "reason": "服务器探测返回 HTTP 400"
-    },
-    "poolside/laguna-xs:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:15:03.258Z",
-      "status": "http_400",
-      "reason": "服务器探测返回 HTTP 400"
     },
     "sensenova/v4-flash": {
       "availability": "unverified",
