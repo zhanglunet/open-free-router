@@ -18,7 +18,6 @@ from open_free_router.refresh_sources import (
     nous,
     nvidia_nim,
     openrouter,
-    poolside,
 )
 from open_free_router.evidence import FreeTierEvidence
 from open_free_router.refresh import refresh
@@ -32,7 +31,6 @@ ALLOWLISTED = {
     "google-ai-studio": google_ai_studio,
     "groq": groq,
     "nvidia-nim": nvidia_nim,
-    "poolside": poolside,
 }
 
 
@@ -122,7 +120,7 @@ def test_fresh_install_has_auto_free_candidates(during_evidence_window):
     }
     # No official page currently shows these as free, so they must stay out.
     assert {item["model"] for item in plan.rejected} >= {
-        "nova/v4-flash", "gai/gemini-2.5-flash",
+        "gai/gemini-2.5-flash",
     }
 
 

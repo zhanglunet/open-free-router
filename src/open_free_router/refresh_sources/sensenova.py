@@ -25,6 +25,11 @@ from open_free_router.registry import ModelInfo
 
 SOURCE_NAME = "sensenova"
 
+# Not shipped in registry.default.yaml (checked 2026-12-28, issue #276):
+# deepseek-v4-flash and glm-5.2 answer 400 ResourcePoolNoMatchingBinding and
+# are gone from /v1/models. That response also no longer carries `pricing`, so
+# fetch() finds no free model until a new way to tell them apart is verified.
+
 
 def _is_free(pricing: dict) -> bool:
     try:

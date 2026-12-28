@@ -39,9 +39,7 @@ open-free-router doctor --json
 | Google AI Studio | 4 | 4 | 4 | ✓ | ✓ | ✓ |
 | GroqCloud | 3 | 3 | 3 | ✓ | ✓ | ✓ |
 | NVIDIA NIM | 6 | 5 | 5 | ✓ | ✓ | ✓ |
-| Poolside AI | 2 | 0 | 2 | ✓ | ✓ | ✓ |
 | OpenRouter | 7 | 5 | 5 | ✓ | ✓ | ✓ |
-| SenseNova | 2 | 0 | 0 | ✓ | ✓ | ✓ |
 
 Google AI Studio 必须使用
 `https://generativelanguage.googleapis.com/v1beta/openai`。旧注册表若仍是

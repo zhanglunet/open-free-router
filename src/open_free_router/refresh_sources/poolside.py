@@ -15,6 +15,12 @@ from open_free_router.registry import ModelInfo
 
 SOURCE_NAME = "poolside"
 
+# Not shipped in registry.default.yaml (checked 2026-12-28, issue #278): the
+# platform announced that hosted inference would shut down on 2026-10-31, and
+# both models answer 400 "Model version ... is deactivated" (site probes on
+# 2026-12-26, -27 and -28, direct requests on -28) while /models still lists
+# them as free.
+# Kept so registries that already list this provider still resolve it.
 # Poolside free model ids
 KNOWN_FREE = [
     "poolside/laguna-s-2.1",
