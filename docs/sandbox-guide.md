@@ -78,7 +78,12 @@ echo "把 1 到 100 的质数列出来" | open-free-router sandbox run --model <
 ```toml
 [sandbox]
 cpu_limit_s = 600      # CPU 秒数预算，超了进程被杀（0=禁用）
-memory_limit_mb = 1024 # 虚拟内存上限 MB（0=禁用）
+memory_limit_mb = 1024 # 内存上限 MB（0=禁用）
 ```
 
-超限被杀会在结果里标记 `resource_exhausted: "cpu" | "memory"`，审计日志里也有。说明：内存限的是虚拟地址空间不是真实内存占用；fork 炸弹靠 `timeout_s` 兜底。
+超限被杀会在结果里标记 `resource_exhausted: "cpu" | "memory"`，审计日志里也有。fork 炸弹靠 `timeout_s` 兜底。
+
+内存上限在两个系统上的做法不同：
+
+- **Linux**：限的是每个进程的虚拟地址空间，不是真实内存占用。超限时程序自己报 `MemoryError`，退出码通常是 1。
+- **macOS**：系统不接受这种限制，改为每 0.02 秒查一次程序和它的子进程一共用了多少内存，超限就全部结束，退出码是 -9。因为是定时查，短时间内可能略微超出，两次检查之间就结束的程序查不到。

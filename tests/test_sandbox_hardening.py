@@ -9,10 +9,12 @@ import json
 import os
 import signal
 import stat
+import sys
 from pathlib import Path
 
 import pytest
 
+from open_free_router.sandbox import hardening
 from open_free_router.sandbox.audit import AuditLog
 from open_free_router.sandbox.config import SandboxConfig, load_sandbox_config
 from open_free_router.sandbox.hardening import (
@@ -71,13 +73,85 @@ def test_cpu_limit_kills_with_sigxcpu(tmp_path):
     assert not result.timed_out
 
 
-def test_memory_limit_surfaces_memoryerror(tmp_path):
+def test_memory_limit_stops_the_program(tmp_path):
     provider = LocalProvider(make_config(tmp_path, memory_limit_mb=128.0))
-    result = provider.run(
-        make_request("x = bytearray(512 * 1024 * 1024)", timeout_s=30.0))
+    result = provider.run(make_request(
+        "x = bytearray(512 * 1024 * 1024)\n"
+        "import time; time.sleep(5); print('survived')", timeout_s=30.0))
     assert result.resource_exhausted == "memory"
-    assert result.exit_code == 1
-    assert "MemoryError" in result.stderr
+    assert "survived" not in result.stdout
+    assert not result.timed_out
+    if sys.platform == "darwin":  # killed from outside by MemoryWatchdog
+        assert result.exit_code == -signal.SIGKILL
+    else:  # RLIMIT_AS makes the allocation itself fail
+        assert result.exit_code == 1
+        assert "MemoryError" in result.stderr
+
+
+def test_default_limits_run_a_plain_program(tmp_path):
+    # The shipped defaults, not the test-only "limits off" config: with them
+    # every sandbox run failed on macOS before the program even started.
+    defaults = SandboxConfig()
+    provider = LocalProvider(make_config(
+        tmp_path, cpu_limit_s=defaults.cpu_limit_s,
+        memory_limit_mb=defaults.memory_limit_mb))
+    result = provider.run(make_request('print("hi")'))
+    assert (result.exit_code, result.stdout.strip()) == (0, "hi")
+    assert result.resource_exhausted is None
+
+
+@pytest.mark.skipif(sys.platform != "darwin",
+                    reason="RLIMIT_AS is per process; only the macOS "
+                           "watchdog sums the group")
+def test_macos_memory_limit_counts_child_processes(tmp_path):
+    provider = LocalProvider(make_config(tmp_path, memory_limit_mb=128.0))
+    result = provider.run(make_request(
+        "import subprocess, sys\n"
+        "subprocess.run([sys.executable, '-c', "
+        "'x = bytearray(512 * 1024 * 1024); import time; time.sleep(5)'])\n"
+        "print('survived')", timeout_s=30.0))
+    assert result.resource_exhausted == "memory"
+    assert "survived" not in result.stdout
+
+
+# The next three drive the macOS path on any platform, so a Linux-only run
+# still notices when it breaks.
+
+def test_watchdog_path_kills_only_when_over_budget(tmp_path, monkeypatch):
+    monkeypatch.setattr(hardening.sys, "platform", "darwin")
+    used = {"bytes": 1}
+    monkeypatch.setattr(hardening, "darwin_group_memory_bytes",
+                        lambda pgid: used["bytes"])
+    provider = LocalProvider(make_config(tmp_path, memory_limit_mb=128.0))
+
+    result = provider.run(make_request('print("hi")'))
+    assert (result.exit_code, result.resource_exhausted) == (0, None)
+
+    used["bytes"] = 129 * 1024 * 1024
+    result = provider.run(make_request("import time; time.sleep(20)",
+                                       timeout_s=15.0))
+    assert result.exit_code == -signal.SIGKILL
+    assert result.resource_exhausted == "memory"
+    assert not result.timed_out
+
+
+def test_macos_never_sets_rlimit_as(monkeypatch):
+    monkeypatch.setattr(hardening.sys, "platform", "darwin")
+    monkeypatch.setattr(hardening, "darwin_group_memory_bytes", lambda pgid: 1)
+    monkeypatch.setattr(hardening.os, "setsid", lambda: None)
+    calls = []
+    monkeypatch.setattr(hardening._resource, "setrlimit",
+                        lambda which, value: calls.append(which))
+    make_preexec(ResourceLimits(cpu_s=5, memory_mb=128))()
+    assert calls == [hardening._resource.RLIMIT_CPU]
+
+
+def test_macos_refuses_to_run_uncapped_when_memory_is_unmeasurable(monkeypatch):
+    monkeypatch.setattr(hardening.sys, "platform", "darwin")
+    monkeypatch.setattr(hardening, "darwin_group_memory_bytes", lambda pgid: 0)
+    with pytest.raises(ResourceLimitUnsupportedError):
+        ResourceLimits(memory_mb=128).validate()
+    ResourceLimits(cpu_s=5).validate()  # no memory cap, nothing to measure
 
 
 def test_no_limits_normal_run_unaffected(tmp_path):
