@@ -124,5 +124,36 @@
       "updated_at": "2026-10-18",
       "confidence": "estimated"
     }
+  },
+  "sensenova": {
+    "zh_name": "商汤日日新 SenseNova",
+    "organization": "商汤科技",
+    "region": "中国",
+    "background_zh": "商汤科技的大模型服务体系，提供模型 API 与开发平台，本项目当前接入 Token Plan 公测免费的 SenseNova 6.9 Flash。",
+    "strengths_zh": [
+      "中国网络环境",
+      "中文任务",
+      "国内开发者平台"
+    ],
+    "cautions_zh": "公测随时可能结束；如果账户开通了按量付费，请先在控制台确认调用走的是 Token Plan。",
+    "official_url": "https://platform.sensenova.cn/",
+    "key_url": "https://platform.sensenova.cn/token-plan",
+    "key_steps_zh": [
+      "注册并登录日日新开放平台",
+      "开通免费的 Token Plan 公测",
+      "在控制台创建 API Key"
+    ],
+    "free_quota_zh": "Token Plan 公测期间免费（官网标价 ¥0/月），官方点名包含 SenseNova 6.9 Flash；结束时间和具体额度没有公布，同一模型另有按量付费价格。",
+    "free_tier": {
+      "has_free_tier": true,
+      "requests_per_day": null,
+      "tokens_per_minute": null,
+      "rate_limit_rpm": null,
+      "over_limit_behavior": "unknown",
+      "source": "https://www.sensenova.cn/token-plan",
+      "source_note_zh": "Token Plan 公测期间免费（官网标价 ¥0/月），官方点名包含 SenseNova 6.9 Flash；结束时间和具体额度没有公布，同一模型另有按量付费价格。",
+      "updated_at": "2026-12-28",
+      "confidence": "estimated"
+    }
   }
 }

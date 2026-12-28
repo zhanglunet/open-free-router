@@ -18,6 +18,7 @@ from open_free_router.refresh_sources import (
     nous,
     nvidia_nim,
     openrouter,
+    sensenova,
 )
 from open_free_router.evidence import FreeTierEvidence
 from open_free_router.refresh import refresh
@@ -31,6 +32,7 @@ ALLOWLISTED = {
     "google-ai-studio": google_ai_studio,
     "groq": groq,
     "nvidia-nim": nvidia_nim,
+    "sensenova": sensenova,
 }
 
 
@@ -41,7 +43,7 @@ def test_shipped_models_survive_a_refresh(provider):
     assert shipped <= set(ALLOWLISTED[provider].KNOWN_FREE)
 
 
-@pytest.mark.parametrize("provider", ["google-ai-studio", "groq", "nvidia-nim"])
+@pytest.mark.parametrize("provider", ["google-ai-studio", "groq", "nvidia-nim", "sensenova"])
 def test_refresh_keeps_shipped_capabilities(provider):
     """These sources' APIs declare no capabilities, so the source must know them.
 
@@ -116,7 +118,7 @@ def test_fresh_install_has_auto_free_candidates(during_evidence_window):
     config = RoutingConfig.from_dict({"fallback": {"max_attempts": 10}})
     plan = RoutePlanner(Registry.load(DEFAULT_REGISTRY), config).plan("auto/free")
     assert {t.provider_name for t in plan.candidates} == {
-        "google-ai-studio", "groq", "nvidia-nim", "openrouter",
+        "google-ai-studio", "groq", "nvidia-nim", "openrouter", "sensenova",
     }
     # No official page currently shows these as free, so they must stay out.
     assert {item["model"] for item in plan.rejected} >= {
@@ -148,7 +150,7 @@ def test_refresh_keeps_evidence_when_the_source_returns_full_ids(during_evidence
     assert [m.free_tier.status() for m in models] == ["verified"] * len(models)
 
 
-@pytest.mark.parametrize("provider", ["google-ai-studio", "groq", "nvidia-nim", "openrouter"])
+@pytest.mark.parametrize("provider", ["google-ai-studio", "groq", "nvidia-nim", "openrouter", "sensenova"])
 def test_auto_free_works_with_a_key_for_any_one_provider(provider, during_evidence_window):
     """Keyless providers earlier in the list must not use up max_attempts."""
     registry = Registry.load(DEFAULT_REGISTRY)

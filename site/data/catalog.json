@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T14:32:32+00:00",
+  "generated_at": "2026-12-28T14:52:17+00:00",
   "status_as_of": "2026-12-26T07:45:02.382Z",
   "status_note": "Availability is the latest safe smoke-test snapshot, not an SLA. Capability score compares declared features only, not model intelligence. Free-tier claims require unexpired evidence; expired evidence is review_required.",
-  "provider_count": 4,
-  "model_count": 20,
+  "provider_count": 5,
+  "model_count": 21,
   "providers": [
     {
       "id": "google-ai-studio",
@@ -781,6 +781,83 @@
           "source": "docs/provider-profiles.json free_quota_zh",
           "source_note_zh": "开发者账户提供按请求数计的免费调用额度；超限行为未在文档中明确。数值字段暂未收录公开可验证的确切数字，留空不编造；以各官方文档/控制台为准。",
           "updated_at": "2026-10-18",
+          "confidence": "estimated"
+        }
+      },
+      "free_tier": {
+        "type": "unknown",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "sensenova",
+      "name": "Sensenova",
+      "prefix": "nova",
+      "api": "https://token.sensenova.cn/v1",
+      "availability": "unverified",
+      "reason": "No recent smoke-test evidence",
+      "latency_ms": null,
+      "checked_at": "2026-12-26T07:45:02.382Z",
+      "model_count": 1,
+      "models": [
+        {
+          "id": "sensenova-6.9-flash",
+          "upstream_id": "sensenova-6.9-flash",
+          "codex_alias": "ofr-nova-sensenova-6-9-flash",
+          "name": "sensenova-6.9-flash",
+          "context_window": 1048576,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "unverified",
+          "capability_score": 100,
+          "family_zh": "通用大语言模型",
+          "description_zh": "通用大语言模型 系列文本模型；声明上下文 1,048,576 tokens，最大输出 16,384 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "未测",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "trial",
+            "evidence_url": "https://www.sensenova.cn/token-plan",
+            "verified_at": "2026-12-28T00:00:00Z",
+            "expires_at": "2027-01-28T00:00:00Z",
+            "terms_warning_zh": "Token Plan 公测期间免费，结束时间未公布；同一模型也有按量付费价格，请在控制台确认账户走的是免费的 Token Plan",
+            "status": "verified"
+          },
+          "free_availability": "verified_free"
+        }
+      ],
+      "profile": {
+        "zh_name": "商汤日日新 SenseNova",
+        "organization": "商汤科技",
+        "region": "中国",
+        "background_zh": "商汤科技的大模型服务体系，提供模型 API 与开发平台，本项目当前接入 Token Plan 公测免费的 SenseNova 6.9 Flash。",
+        "strengths_zh": [
+          "中国网络环境",
+          "中文任务",
+          "国内开发者平台"
+        ],
+        "cautions_zh": "公测随时可能结束；如果账户开通了按量付费，请先在控制台确认调用走的是 Token Plan。",
+        "official_url": "https://platform.sensenova.cn/",
+        "key_url": "https://platform.sensenova.cn/token-plan",
+        "key_steps_zh": [
+          "注册并登录日日新开放平台",
+          "开通免费的 Token Plan 公测",
+          "在控制台创建 API Key"
+        ],
+        "free_quota_zh": "Token Plan 公测期间免费（官网标价 ¥0/月），官方点名包含 SenseNova 6.9 Flash；结束时间和具体额度没有公布，同一模型另有按量付费价格。",
+        "free_tier": {
+          "has_free_tier": true,
+          "requests_per_day": null,
+          "tokens_per_minute": null,
+          "rate_limit_rpm": null,
+          "over_limit_behavior": "unknown",
+          "source": "https://www.sensenova.cn/token-plan",
+          "source_note_zh": "Token Plan 公测期间免费（官网标价 ¥0/月），官方点名包含 SenseNova 6.9 Flash；结束时间和具体额度没有公布，同一模型另有按量付费价格。",
+          "updated_at": "2026-12-28",
           "confidence": "estimated"
         }
       },

@@ -25,10 +25,16 @@ from open_free_router.registry import ModelInfo
 
 SOURCE_NAME = "sensenova"
 
-# Not shipped in registry.default.yaml (checked 2026-12-28, issue #276):
-# deepseek-v4-flash and glm-5.2 answer 400 ResourcePoolNoMatchingBinding and
-# are gone from /v1/models. That response also no longer carries `pricing`, so
-# fetch() finds no free model until a new way to tell them apart is verified.
+# /v1/models stopped returning `pricing` (seen 2026-12-28), so free models are
+# listed by hand. Only text models that https://www.sensenova.cn/token-plan
+# names in its free public beta belong here; `businesses: ["tokenplan"]` in the
+# response only says a model is in the plan, not that it costs nothing.
+KNOWN_FREE = [
+    "sensenova-6.9-flash",
+]
+
+# The response dropped `supported_features` too. Checked with real requests.
+_CAPABILITIES = {"sensenova-6.9-flash": {"reasoning": True, "tool_calling": True}}
 
 
 def _is_free(pricing: dict) -> bool:
@@ -61,19 +67,22 @@ def fetch(provider_base_url: str, api_key: str | None = None) -> List[ModelInfo]
         mid = m.get("id", "")
         if not mid:
             continue
-        if not _is_free(m.get("pricing", {})):
+        pricing = m.get("pricing")
+        if not (_is_free(pricing) if pricing else mid in KNOWN_FREE):
             continue
         if "text" not in m.get("output_modalities", ["text"]):
             continue
         ctx = m.get("context_length", 131072) or 131072
         max_out = m.get("max_output_length", 8192) or 8192
-        features = m.get("supported_features", [])
+        features = m.get("supported_features") or []
+        known = _CAPABILITIES.get(mid, {})
         models.append(ModelInfo(
             id=mid,
             name=m.get("name", mid),
             context_window=int(ctx),
             max_tokens=min(int(max_out), 16384),
-            reasoning="reasoning" in features,
+            reasoning="reasoning" in features or known.get("reasoning", False),
+            tool_calling="tools" in features or known.get("tool_calling", False),
         ))
 
     print(f"  Found {len(models)} free {SOURCE_NAME} models")
