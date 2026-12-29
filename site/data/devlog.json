@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T05:36:06.492Z",
+  "updated_at": "2026-12-29T07:29:58.349Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-29-gemini-3-6-flash-临时报错后-2-小时重测",
+      "date": "2026-12-29",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "Gemini 3.6 Flash 临时报错后 2 小时重测",
+      "summary": "Google 临时繁忙一次，状态页就会约 4 小时都显示它不可用。现在遇到这类报错，约 2 小时后就重测。",
+      "items": [
+        "平时仍约每 4 小时探测一次",
+        "就算全天都报错，每天也只有 12 次请求，低于它的 20 次额度",
+        "被限流时不提前重试，以免继续占用额度"
+      ]
+    },
     {
       "id": "2026-12-29-gemini-3-6-flash-探测改为约每-4-小时一次",
       "date": "2026-12-29",

@@ -94,13 +94,13 @@ test("the slow model's evidence still expires, and other models keep the 45 minu
   assert.ok(others.every((m) => m.availability === "unverified"));
 });
 
-test("a missing key, or an unusable attempt time, never delays the slow probe", async (t) => {
+test("a missing key, or an unusable planned time, never delays the slow probe", async (t) => {
   const { snapshot } = await run(t, { minutes: 30, env: {} });
-  assert.deepEqual(snapshot.slow_probe_attempts, {});
+  assert.deepEqual(snapshot.slow_probe_next, {});
   for (const attempt of ["not a date", "2030-01-01T00:00:00Z"]) {
     let hits = 0;
     for (const batch of [0, 1]) {
-      await buildServerSnapshot(google, ENV, { models: {}, slow_probe_attempts: { [SLOW]: attempt } }, {
+      await buildServerSnapshot(google, ENV, { models: {}, slow_probe_next: { [SLOW]: attempt } }, {
         nowMs: START,
         batch,
         fetcher: async (_url, options) => {
@@ -111,4 +111,38 @@ test("a missing key, or an unusable attempt time, never delays the slow probe", 
     }
     assert.equal(hits, 1, attempt);
   }
+});
+
+const slowMinutes = (sent) => sent.filter((s) => s.model === "gemini-3.6-flash").map((s) => s.minute);
+
+for (const failure of [503, 500, "timeout", "network"]) {
+  test(`a transient failure (${failure}) is retried after 2 hours, then the normal interval returns`, async (t) => {
+    const { sent, snapshot } = await run(t, {
+      minutes: 10 * 60,
+      status: (model, minute) => {
+        if (model !== "gemini-3.6-flash" || minute > 15) return 200;
+        if (failure === "timeout") throw Object.assign(new Error("timed out"), { name: "TimeoutError" });
+        if (failure === "network") throw new TypeError("fetch failed");
+        return failure;
+      },
+    });
+    assert.deepEqual(slowMinutes(sent), [15, 135, 375]);
+    assert.equal(snapshot.models[SLOW].availability, "available");
+  });
+}
+
+test("a throttled slow probe waits the full interval, not the short retry", async (t) => {
+  const { sent } = await run(t, {
+    minutes: 10 * 60,
+    status: (model) => (model === "gemini-3.6-flash" ? 429 : 200),
+  });
+  assert.deepEqual(slowMinutes(sent), [15, 255, 495]);
+});
+
+test("a whole day of transient failures stays at 12 requests, under the quota of 20", async (t) => {
+  const { count } = await run(t, {
+    minutes: 24 * 60,
+    status: (model) => (model === "gemini-3.6-flash" ? 503 : 200),
+  });
+  assert.equal(count("gemini-3.6-flash"), 12);
 });

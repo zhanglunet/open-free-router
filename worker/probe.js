@@ -19,6 +19,12 @@ export const SLOW_PROBE_MINUTES = {
 };
 
 /**
+ * The wait after a transient upstream failure on one of those models. Even if
+ * every probe of the day fails, that is 12 requests, still under its 20.
+ */
+export const SLOW_PROBE_RETRY_MINUTES = 2 * 60;
+
+/**
  * How long one model's evidence counts. A slowly probed model's result has to
  * outlive its own interval, or it would read 未验证 for most of every cycle.
  */
@@ -287,18 +293,32 @@ function recent(result, nowMs, key) {
 }
 
 /**
- * Whether this round may spend a request on the model. Keyed on the last
- * attempt, not the last evidence: a throttled probe leaves the older verdict
- * in place, and going by that verdict's age would retry every round and burn
- * the very quota this protects. Half a rotation of slack absorbs cron jitter,
- * which would otherwise push a probe to the next round. A missing, unparseable
- * or future-dated attempt counts as due, so none of them can block probing.
+ * Whether this round may spend a request on the model. Keyed on a planned time
+ * set by the last attempt, not on the last evidence: a throttled probe leaves
+ * the older verdict in place, and going by that verdict's age would retry every
+ * round and burn the very quota this protects. Half a rotation of slack absorbs
+ * cron jitter, which would otherwise push a probe to the next round. A plan
+ * that is missing, unparseable or further away than one interval counts as
+ * due, so none of them can block probing.
  */
-function probeDue(key, attempts, nowMs) {
+function probeDue(key, nextProbes, nowMs) {
   const interval = SLOW_PROBE_MINUTES[key];
   if (!interval) return true;
-  const elapsed = nowMs - Date.parse(attempts[key] ?? "");
-  return !(elapsed >= 0 && elapsed < (interval - PROBE_INTERVAL_MINUTES) * 60 * 1000);
+  const wait = Date.parse(nextProbes[key] ?? "") - nowMs;
+  return !(wait > PROBE_INTERVAL_MINUTES * 60 * 1000 && wait <= interval * 60 * 1000);
+}
+
+/**
+ * A 5xx or no answer is usually over long before the next slow probe, so one
+ * bad moment must not stay on the board for a whole interval. A 429 is not in
+ * this group: retrying sooner spends the quota that ran out.
+ */
+const TRANSIENT_STATUS_RE = /^(?:http_5\d\d|timeout|network_error)$/;
+
+function nextProbeAt(result, nowMs) {
+  const interval = SLOW_PROBE_MINUTES[result.key];
+  const minutes = TRANSIENT_STATUS_RE.test(result.status) ? Math.min(SLOW_PROBE_RETRY_MINUTES, interval) : interval;
+  return new Date(nowMs + minutes * 60 * 1000).toISOString();
 }
 
 /**
@@ -368,10 +388,10 @@ export async function buildServerSnapshot(catalog, env, existing = null, options
   const targets = (catalog.providers || []).flatMap((provider) =>
     (provider.models || []).map((model) => ({ provider, model }))
   );
-  const attempts = Object.fromEntries(
-    Object.entries(existing?.slow_probe_attempts || {}).filter(([key]) => key in SLOW_PROBE_MINUTES));
+  const nextProbes = Object.fromEntries(
+    Object.entries(existing?.slow_probe_next || {}).filter(([key]) => key in SLOW_PROBE_MINUTES));
   const selected = targets.filter(({ provider, model }, index) =>
-    index % PROBE_BATCHES === batch && probeDue(modelKey(provider.id, model.id), attempts, nowMs));
+    index % PROBE_BATCHES === batch && probeDue(modelKey(provider.id, model.id), nextProbes, nowMs));
   const prior = existing?.models && typeof existing.models === "object" ? existing.models : {};
   const results = Object.fromEntries(Object.entries(prior).filter(([key, value]) => recent(value, nowMs, key)));
   const probed = await inChunks(selected, 5, async ({ provider, model }) => ({
@@ -383,7 +403,7 @@ export async function buildServerSnapshot(catalog, env, existing = null, options
   for (const result of probed) {
     // Without a credential no request was sent, so nothing was spent.
     if (result.key in SLOW_PROBE_MINUTES && result.status !== "no_server_credential") {
-      attempts[result.key] = new Date(nowMs).toISOString();
+      nextProbes[result.key] = nextProbeAt(result, nowMs);
     }
     const prior = results[result.key];
     // An unverified probe learned nothing. Letting it overwrite a verdict that
@@ -404,7 +424,7 @@ export async function buildServerSnapshot(catalog, env, existing = null, options
     as_of: new Date(nowMs).toISOString(),
     providers: summarizeProviders(catalog, results, nowMs),
     models: results,
-    slow_probe_attempts: attempts,
+    slow_probe_next: nextProbes,
   };
 }
 
