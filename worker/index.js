@@ -36,10 +36,14 @@ async function loadProviderStatus(env) {
   return env.DISCOVERY.get(STATUS_KEY, { type: "json" });
 }
 
-async function refreshProviderStatus(env) {
+/**
+ * Only the scheduled run retries timeouts: it may take 15 minutes, while a
+ * refresh started by a page view is cut off 30 s after the response.
+ */
+async function refreshProviderStatus(env, options = {}) {
   const catalog = await loadRegistry(env);
   const existing = await loadProviderStatus(env);
-  const snapshot = await buildServerSnapshot(catalog, env, existing);
+  const snapshot = await buildServerSnapshot(catalog, env, existing, options);
   await env.DISCOVERY.put(STATUS_KEY, JSON.stringify(snapshot));
   await env.DISCOVERY.delete(STATUS_REFRESH_LOCK_KEY);
   console.log(JSON.stringify({
@@ -221,7 +225,7 @@ export default {
   },
 
   async scheduled(controller, env, ctx) {
-    const tasks = [refreshProviderStatus(env)];
+    const tasks = [refreshProviderStatus(env, { retryTimeouts: true })];
     if (isSixHourlySlot(controller.scheduledTime)) {
       tasks.push(refreshDiscovery(env));
       if (env.ARTIFICIAL_ANALYSIS_API_KEY) {

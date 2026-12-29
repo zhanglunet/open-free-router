@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T07:29:58.349Z",
+  "updated_at": "2026-12-29T11:50:43.244Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-29-定时探测超时后再测一次",
+      "date": "2026-12-29",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "定时探测超时后再测一次",
+      "summary": "GLM 5.3 Flash 能用，状态页却一直显示未验证：定时探测在 12 秒内收不到响应。现在超时后同一轮再测一次，最多等 45 秒。超时原因仍在查。",
+      "items": [
+        "第二次成功就显示可用，仍没有响应就保持未验证",
+        "重测结果会记下发出探测的 Cloudflare 节点，用来查原因",
+        "Gemini 3.6 Flash 不重测，以免多用它每天 20 次的额度"
+      ]
+    },
     {
       "id": "2026-12-29-gemini-3-6-flash-临时报错后-2-小时重测",
       "date": "2026-12-29",
