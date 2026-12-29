@@ -133,7 +133,7 @@ src/open_free_router/
 - `tests/test_defaults_merge.py` — merging shipped defaults: evidence renewal, removed entries, preview
 - `tests/test_protocol_matrix.py` — shipped providers × 3 protocols matrix, text/reasoning/tools/usage/errors and field isolation
 - Run: `pip install -e ".[dev]" && python3 -m pytest tests/ -v`
-- CI: GitHub Actions in `.github/workflows/` — `ci.yml` (Python 3.11/3.12, Worker, npm, site build), `site.yml` (site audit), `data-refresh.yml` and `deployed-freshness.yml` (scheduled), `requirements-map.yml`. The site is deployed by hand with `npm run deploy`
+- CI: GitHub Actions in `.github/workflows/` — `ci.yml` (Python 3.11/3.12, Worker, npm, site build), `site.yml` (site audit), `data-refresh.yml` (scheduled; keeps one refresh PR open on `data-refresh/latest`, force-pushed each run) and `deployed-freshness.yml` (scheduled), `requirements-map.yml`. The site is deployed by hand with `npm run deploy`
 
 ## Supported providers
 

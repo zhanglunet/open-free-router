@@ -77,7 +77,10 @@ test("an empty or wrong-schema snapshot is rejected", () => {
 test("the refresh workflow opens a pull request and never pushes to the branch under test", async () => {
   // A direct push with the default GITHUB_TOKEN does not trigger ci.yml or
   // site.yml, so a bot commit would be the one change nothing validates.
-  const workflow = await readFile(new URL("../.github/workflows/data-refresh.yml", import.meta.url), "utf8");
+  const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+  const yaml = await read(".github/workflows/data-refresh.yml");
+  assert.match(yaml, /run: bash scripts\/propose-data-refresh\.sh/);
+  const workflow = yaml + (await read("scripts/propose-data-refresh.sh"));
   assert.ok(!/git push origin (main|HEAD)/.test(workflow), "must not push to main");
   assert.match(workflow, /gh pr create/);
   // workflow_dispatch is the documented exception that does create runs when
