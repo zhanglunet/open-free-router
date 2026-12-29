@@ -32,6 +32,8 @@
 import { writeFile, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
+import { evidenceMaxAgeMs } from "../worker/probe.js";
+
 const ROOT = resolve(import.meta.dirname, "..");
 const DEFAULT_SOURCE = "https://open-free-router.zhanglu-net.workers.dev/api/status";
 const STATUS_PATH = resolve(ROOT, "docs", "provider-status.json");
@@ -44,13 +46,6 @@ const FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
 const METHOD =
   "Cloudflare 服务器端最小请求探测快照，经公开只读接口 /api/status 取回；不保留任何凭据。" +
   "仅 available 原样通过，其余一律降级为 unverified，避免把一次采样的限流或未覆盖当成提供商故障发布。";
-
-/**
- * Matches worker/probe.js STATUS_STALE_MS. Evidence older than this no longer
- * speaks for a model there, so carrying it into the published file would give
- * the static fallback a longer memory than the live path.
- */
-export const MODEL_EVIDENCE_STALE_MS = 45 * 60 * 1000;
 
 /**
  * @param {unknown} snapshot parsed /api/status payload
@@ -111,12 +106,14 @@ export function projectProbeSnapshot(snapshot, { catalogProviderIds, catalogMode
      would fail the build, and it is a diagnostic for maintainers, not a public
      claim. */
   const snapshotModels = snapshot.models && typeof snapshot.models === "object" ? snapshot.models : {};
+  /* The age limit is the Worker's own, per model: anything looser would give
+     the static fallback a longer memory than the live path. */
   const models = {};
   let covered = 0;
   for (const key of catalogModelKeys) {
     const evidence = snapshotModels[key];
     const checkedAt = Date.parse(evidence?.checked_at ?? "");
-    const fresh = Number.isFinite(checkedAt) && nowMs - checkedAt <= MODEL_EVIDENCE_STALE_MS;
+    const fresh = Number.isFinite(checkedAt) && nowMs - checkedAt <= evidenceMaxAgeMs(key);
     if (!evidence || !fresh) {
       models[key] = {
         availability: "unverified",

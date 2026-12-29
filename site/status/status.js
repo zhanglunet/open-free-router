@@ -84,6 +84,10 @@
       `最大输出 ${formatTokens(model.max_tokens)}`,
       model.reasoning ? "支持推理" : null,
       model.tool_calling ? "支持工具" : null,
+      /* Probed less often than the page header says, so its age is stated here. */
+      model.probe_interval_minutes
+        ? `约每 ${model.probe_interval_minutes / 60} 小时探测一次${model.checked_at ? `，上次 ${relativeTime(model.checked_at)}` : ""}`
+        : null,
     ].filter(Boolean).join(" · ");
     return `<span class="st-badge ${cls}" title="${esc(title)}"><i aria-hidden="true">${STATE_GLYPH[cls]}</i><span class="st-sr">${statusLabel(model.availability)}：</span>${esc(model.id)}</span>`;
   }

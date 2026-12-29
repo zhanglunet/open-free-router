@@ -413,6 +413,7 @@ token、原始请求 ID、Prompt、响应正文或工具参数。
 仪表盘（9057）**Live Status** 标签页仍可用本机密钥和网络对每个模型发起一次
 最小请求。公开状态页 [open-free-router.zhanglu-net.workers.dev/status](https://open-free-router.zhanglu-net.workers.dev/status/) 与本机完全分离：
 Cloudflare Cron 每 15 分钟轮换探测一批模型，两轮覆盖完整目录，结果写入 KV；
+每日免费额度很小的模型（目前只有 Gemini 3.6 Flash）约每 4 小时探测一次；
 网页每 60 秒读取服务端快照。服务端 API Key 只保存在 Cloudflare Secrets。
 各提供商的 **API Key 获取步骤与控制台链接**见
 [模型雷达](https://open-free-router.zhanglu-net.workers.dev/models/#providers) 每张提供商卡片的

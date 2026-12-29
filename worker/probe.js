@@ -6,13 +6,35 @@ export const PROBE_TIMEOUT_MS = 12_000;
 export const STATUS_STALE_MS = 45 * 60 * 1000;
 
 /**
- * Seven staleness clocks now coexist in this project. Nothing enforces
+ * Models whose free tier allows fewer requests per day than the normal
+ * rotation spends (every 30 min, 48 a day), as "provider/model" -> minutes
+ * between probes.
+ *
+ * gemini-3.6-flash: 20 requests a day. Every 4 hours is 6 a day, which leaves
+ * most of the allowance to real use should the probe key share a Google
+ * project with a local install.
+ */
+export const SLOW_PROBE_MINUTES = {
+  "google-ai-studio/gemini-3.6-flash": 4 * 60,
+};
+
+/**
+ * How long one model's evidence counts. A slowly probed model's result has to
+ * outlive its own interval, or it would read 未验证 for most of every cycle.
+ */
+export function evidenceMaxAgeMs(key) {
+  return (SLOW_PROBE_MINUTES[key] ?? 0) * 60 * 1000 + STATUS_STALE_MS;
+}
+
+/**
+ * Eight staleness clocks now coexist in this project. Nothing enforces
  * coherence between them, and that is where the next drift bug will be written
  * — so they are at least named in one place:
  *
  *   PROBE_INTERVAL_MINUTES  15 min   how often the Worker probes
  *   statusIsStale()         20 min   when /api/catalog kicks a background probe
  *   STATUS_STALE_MS         45 min   when a model's evidence stops counting
+ *   evidenceMaxAgeMs()      4h45m    the same, for SLOW_PROBE_MINUTES models
  *   /api/catalog            300 s    edge cache TTL (JSON_HEADERS in index.js)
  *   getDiscovery()          7 h      models.dev candidate refresh
  *   REFRESH_MAX_AGE_DAYS    3 d      scheduled republish of the static snapshot
@@ -259,9 +281,24 @@ function modelKey(providerId, modelId) {
   return `${providerId}/${modelId}`;
 }
 
-function recent(result, nowMs) {
+function recent(result, nowMs, key) {
   const checked = Date.parse(result?.checked_at || 0);
-  return Number.isFinite(checked) && nowMs - checked <= STATUS_STALE_MS;
+  return Number.isFinite(checked) && nowMs - checked <= evidenceMaxAgeMs(key);
+}
+
+/**
+ * Whether this round may spend a request on the model. Keyed on the last
+ * attempt, not the last evidence: a throttled probe leaves the older verdict
+ * in place, and going by that verdict's age would retry every round and burn
+ * the very quota this protects. Half a rotation of slack absorbs cron jitter,
+ * which would otherwise push a probe to the next round. A missing, unparseable
+ * or future-dated attempt counts as due, so none of them can block probing.
+ */
+function probeDue(key, attempts, nowMs) {
+  const interval = SLOW_PROBE_MINUTES[key];
+  if (!interval) return true;
+  const elapsed = nowMs - Date.parse(attempts[key] ?? "");
+  return !(elapsed >= 0 && elapsed < (interval - PROBE_INTERVAL_MINUTES) * 60 * 1000);
 }
 
 /**
@@ -309,8 +346,9 @@ function deriveProviderSummary(evidence, totalModels) {
 function summarizeProviders(catalog, results, nowMs) {
   return Object.fromEntries((catalog.providers || []).map((provider) => {
     const evidence = (provider.models || [])
-      .map((model) => results[modelKey(provider.id, model.id)])
-      .filter((result) => recent(result, nowMs));
+      .map((model) => modelKey(provider.id, model.id))
+      .filter((key) => recent(results[key], nowMs, key))
+      .map((key) => results[key]);
     return [provider.id, deriveProviderSummary(evidence, (provider.models || []).length)];
   }));
 }
@@ -330,9 +368,12 @@ export async function buildServerSnapshot(catalog, env, existing = null, options
   const targets = (catalog.providers || []).flatMap((provider) =>
     (provider.models || []).map((model) => ({ provider, model }))
   );
-  const selected = targets.filter((_, index) => index % PROBE_BATCHES === batch);
+  const attempts = Object.fromEntries(
+    Object.entries(existing?.slow_probe_attempts || {}).filter(([key]) => key in SLOW_PROBE_MINUTES));
+  const selected = targets.filter(({ provider, model }, index) =>
+    index % PROBE_BATCHES === batch && probeDue(modelKey(provider.id, model.id), attempts, nowMs));
   const prior = existing?.models && typeof existing.models === "object" ? existing.models : {};
-  const results = Object.fromEntries(Object.entries(prior).filter(([, value]) => recent(value, nowMs)));
+  const results = Object.fromEntries(Object.entries(prior).filter(([key, value]) => recent(value, nowMs, key)));
   const probed = await inChunks(selected, 5, async ({ provider, model }) => ({
     key: modelKey(provider.id, model.id),
     provider_id: provider.id,
@@ -340,6 +381,10 @@ export async function buildServerSnapshot(catalog, env, existing = null, options
     ...await probeModel(provider, model, env, fetcher, () => Date.now()),
   }));
   for (const result of probed) {
+    // Without a credential no request was sent, so nothing was spent.
+    if (result.key in SLOW_PROBE_MINUTES && result.status !== "no_server_credential") {
+      attempts[result.key] = new Date(nowMs).toISOString();
+    }
     const prior = results[result.key];
     // An unverified probe learned nothing. Letting it overwrite a verdict that
     // is still inside the recency window turned a single throttled cycle into a
@@ -359,6 +404,7 @@ export async function buildServerSnapshot(catalog, env, existing = null, options
     as_of: new Date(nowMs).toISOString(),
     providers: summarizeProviders(catalog, results, nowMs),
     models: results,
+    slow_probe_attempts: attempts,
   };
 }
 
@@ -374,13 +420,16 @@ export function mergeServerStatus(catalog, snapshot, nowMs = Date.now()) {
     // recent() may speak for the provider — see deriveProviderSummary.
     const surviving = [];
     const models = (provider.models || []).map((model) => {
-      const evidence = live?.models?.[modelKey(provider.id, model.id)];
-      if (!recent(evidence, nowMs)) {
+      const key = modelKey(provider.id, model.id);
+      const evidence = live?.models?.[key];
+      const slow = SLOW_PROBE_MINUTES[key] ? { probe_interval_minutes: SLOW_PROBE_MINUTES[key] } : {};
+      if (!recent(evidence, nowMs, key)) {
         // speed_tier_zh comes from the static export, where it was derived from
         // the provider's numbers. With no surviving evidence it is not a speed
         // claim we can stand behind.
         return {
           ...model,
+          ...slow,
           availability: "unverified",
           latency_ms: null,
           checked_at: "",
@@ -391,6 +440,7 @@ export function mergeServerStatus(catalog, snapshot, nowMs = Date.now()) {
       surviving.push(evidence);
       return {
         ...model,
+        ...slow,
         ...evidence,
         speed_tier_zh: speedTier(evidence.availability, evidence.latency_ms),
         key: undefined,
