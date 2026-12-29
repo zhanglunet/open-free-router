@@ -178,8 +178,10 @@ def test_execute_local_accepts_limits_directly(tmp_path):
     workdir.mkdir()
     req = make_request("while True: pass", timeout_s=30.0)
     req.workdir = str(workdir)
-    result = execute_local(req, limits=ResourceLimits(cpu_s=1.0))
+    result = execute_local(req, python=sys.executable,
+                           limits=ResourceLimits(cpu_s=1.0))
     assert result.resource_exhausted == "cpu"
+    assert result.exit_code == -signal.SIGXCPU
 
 
 def test_resource_limits_validate():

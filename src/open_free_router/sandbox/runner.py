@@ -61,13 +61,18 @@ class SandboxResult:
     resource_exhausted: str | None = None
 
 
-def execute_local(request: SandboxRequest, *, python: str = "python3",
+def execute_local(request: SandboxRequest, *, python: str,
                   limits: "ResourceLimits | None" = None) -> SandboxResult:
     """Run ``request.code`` as ``main.py`` in ``request.workdir``.
 
     The child gets exactly ``request.env`` (already filtered by the
     provider), a fresh process group (so the timeout kill takes the whole
     tree), and no stdin.
+
+    ``python`` is required, and should be an absolute path. A bare "python3"
+    would be searched for in the *child's* PATH; with none set, that finds
+    ``/usr/bin/python3``, which on macOS is Apple's launcher and may first run
+    xcodebuild inside the sandbox's CPU budget.
 
     ``limits`` (PRD-079/T4): optional ``hardening.ResourceLimits``. When
     given, the child sets CPU/memory rlimits in a ``preexec_fn`` that also
