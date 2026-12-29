@@ -3,6 +3,15 @@ export const STATUS_REFRESH_LOCK_KEY = "provider-status-refresh-lock";
 export const PROBE_INTERVAL_MINUTES = 15;
 export const PROBE_BATCHES = 2;
 export const PROBE_TIMEOUT_MS = 12_000;
+/**
+ * The second and last try, in the same scheduled round, for a model that did
+ * not answer within PROBE_TIMEOUT_MS. nvidia-nim/glm-5.3-flash timed out in
+ * every round we looked at while the same request, sent from a Mac and from a
+ * Cloudflare preview, answered in under 2 s. One silent request is therefore
+ * weak evidence, and what the retry records (see retryTimedOut) is how we find
+ * out whether the scheduled run is slow or gets no answer at all.
+ */
+export const PROBE_RETRY_TIMEOUT_MS = 45_000;
 export const STATUS_STALE_MS = 45 * 60 * 1000;
 
 /**
@@ -225,7 +234,8 @@ function failureReason(status) {
   return `服务器探测返回 HTTP ${status}`;
 }
 
-export async function probeModel(provider, model, env, fetcher = fetch, now = () => Date.now()) {
+export async function probeModel(provider, model, env, fetcher = fetch, now = () => Date.now(),
+  timeoutMs = PROBE_TIMEOUT_MS) {
   const checkedAt = new Date(now()).toISOString();
   const credential = credentialFor(provider.id, env);
   if (!credential && !KEYLESS_PROVIDERS.has(provider.id)) {
@@ -239,7 +249,7 @@ export async function probeModel(provider, model, env, fetcher = fetch, now = ()
   }
   const started = now();
   try {
-    const [url, options] = requestFor(provider, model, credential, AbortSignal.timeout(PROBE_TIMEOUT_MS));
+    const [url, options] = requestFor(provider, model, credential, AbortSignal.timeout(timeoutMs));
     const response = await fetcher(url, options);
     const latency = Math.max(0, Math.round(now() - started));
     if (response.ok) {
@@ -275,7 +285,7 @@ export async function probeModel(provider, model, env, fetcher = fetch, now = ()
       availability: "unverified",
       status: timeout ? "timeout" : error?.message === "invalid_endpoint" ? "invalid_endpoint" : "network_error",
       reason: timeout
-        ? `Cloudflare 服务器在 ${PROBE_TIMEOUT_MS / 1000} 秒预算内未收到响应`
+        ? `Cloudflare 服务器在 ${timeoutMs / 1000} 秒预算内未收到响应`
         : "Cloudflare 服务器无法连接提供商",
       latency_ms: null,
       checked_at: checkedAt,
@@ -381,6 +391,38 @@ async function inChunks(items, size, fn) {
   return output;
 }
 
+/** Where this run executes, e.g. "NRT". Diagnostic only, so any failure is null. */
+async function currentColo(fetcher) {
+  try {
+    const response = await fetcher("https://www.cloudflare.com/cdn-cgi/trace", { signal: AbortSignal.timeout(3_000) });
+    return /^colo=([A-Z]{3})$/m.exec(await response.text())?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Slowly probed models are left out: a second request would double what they
+ * spend of the small daily quota that put them on that list.
+ */
+async function retryTimedOut(selected, probed, env, fetcher) {
+  const pending = probed
+    .map((result, index) => ({ result, index }))
+    .filter(({ result }) => result.status === "timeout" && !(result.key in SLOW_PROBE_MINUTES));
+  if (!pending.length) return probed;
+  const colo = await currentColo(fetcher);
+  const output = [...probed];
+  await inChunks(pending, 5, async ({ result, index }) => {
+    const { provider, model } = selected[index];
+    const second = await probeModel(provider, model, env, fetcher, () => Date.now(), PROBE_RETRY_TIMEOUT_MS);
+    output[index] = { ...result, ...second, retried_after_timeout: true, probe_colo: colo };
+    console.log(JSON.stringify({
+      event: "provider_probe_retry", key: result.key, status: second.status, latency_ms: second.latency_ms, colo,
+    }));
+  });
+  return output;
+}
+
 export async function buildServerSnapshot(catalog, env, existing = null, options = {}) {
   const fetcher = options.fetcher || fetch;
   const nowMs = options.nowMs ?? Date.now();
@@ -394,12 +436,13 @@ export async function buildServerSnapshot(catalog, env, existing = null, options
     index % PROBE_BATCHES === batch && probeDue(modelKey(provider.id, model.id), nextProbes, nowMs));
   const prior = existing?.models && typeof existing.models === "object" ? existing.models : {};
   const results = Object.fromEntries(Object.entries(prior).filter(([key, value]) => recent(value, nowMs, key)));
-  const probed = await inChunks(selected, 5, async ({ provider, model }) => ({
+  let probed = await inChunks(selected, 5, async ({ provider, model }) => ({
     key: modelKey(provider.id, model.id),
     provider_id: provider.id,
     model_id: model.id,
     ...await probeModel(provider, model, env, fetcher, () => Date.now()),
   }));
+  if (options.retryTimeouts) probed = await retryTimedOut(selected, probed, env, fetcher);
   for (const result of probed) {
     // Without a credential no request was sent, so nothing was spent.
     if (result.key in SLOW_PROBE_MINUTES && result.status !== "no_server_credential") {
