@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T14:52:17+00:00",
-  "status_as_of": "2026-12-26T07:45:02.382Z",
+  "generated_at": "2026-12-29T04:38:40+00:00",
+  "status_as_of": "2026-12-29T04:30:01.639Z",
   "status_note": "Availability is the latest safe smoke-test snapshot, not an SLA. Capability score compares declared features only, not model intelligence. Free-tier claims require unexpired evidence; expired evidence is review_required.",
   "provider_count": 5,
   "model_count": 21,
@@ -12,9 +12,9 @@
       "prefix": "gai",
       "api": "https://generativelanguage.googleapis.com/v1beta/openai",
       "availability": "available",
-      "reason": "Cloudflare 服务器已验证 1/4 个模型可用",
-      "latency_ms": 1317,
-      "checked_at": "2026-12-26T07:45:02.382Z",
+      "reason": "Cloudflare 服务器已验证 3/4 个模型可用",
+      "latency_ms": 648,
+      "checked_at": "2026-12-29T04:30:01.639Z",
       "model_count": 4,
       "models": [
         {
@@ -84,12 +84,12 @@
           "input_modalities": [
             "text"
           ],
-          "availability": "unverified",
+          "availability": "available",
           "capability_score": 100,
           "family_zh": "Google Gemini",
           "description_zh": "Google Gemini 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
+          "speed_tier_zh": "快",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
             "type": "recurring_quota",
@@ -114,12 +114,12 @@
           "input_modalities": [
             "text"
           ],
-          "availability": "unverified",
+          "availability": "available",
           "capability_score": 100,
           "family_zh": "Google Gemini",
           "description_zh": "Google Gemini 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
+          "speed_tier_zh": "中等",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
             "type": "recurring_quota",
@@ -176,9 +176,9 @@
       "prefix": "gq",
       "api": "https://api.groq.com/openai/v1",
       "availability": "available",
-      "reason": "Cloudflare 服务器已验证 2/3 个模型可用",
-      "latency_ms": 77,
-      "checked_at": "2026-12-26T07:45:02.382Z",
+      "reason": "Cloudflare 服务器已验证 3/3 个模型可用",
+      "latency_ms": 150,
+      "checked_at": "2026-12-29T04:30:01.639Z",
       "model_count": 3,
       "models": [
         {
@@ -253,12 +253,12 @@
           "input_modalities": [
             "text"
           ],
-          "availability": "unverified",
+          "availability": "available",
           "capability_score": 100,
           "family_zh": "阿里 Qwen",
           "description_zh": "阿里 Qwen 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
+          "speed_tier_zh": "快",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
             "type": "recurring_quota",
@@ -309,14 +309,236 @@
       }
     },
     {
+      "id": "nvidia-nim",
+      "name": "Nvidia Nim",
+      "prefix": "nv",
+      "api": "https://integrate.api.nvidia.com/v1",
+      "availability": "available",
+      "reason": "Cloudflare 服务器已验证 5/6 个模型可用",
+      "latency_ms": 245,
+      "checked_at": "2026-12-29T04:30:01.639Z",
+      "model_count": 6,
+      "models": [
+        {
+          "id": "nemotron-3.5-super-vl",
+          "upstream_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "codex_alias": "ofr-nv-nemotron-3-5-super-vl",
+          "name": "nemotron-3.5-super-vl",
+          "context_window": 131072,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "available",
+          "capability_score": 100,
+          "family_zh": "NVIDIA Nemotron",
+          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "快",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
+          },
+          "free_availability": "verified_free"
+        },
+        {
+          "id": "nemotron-3.5-lightning",
+          "upstream_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "codex_alias": "ofr-nv-nemotron-3-5-lightning",
+          "name": "nemotron-3.5-lightning",
+          "context_window": 131072,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": false,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "available",
+          "capability_score": 75,
+          "family_zh": "NVIDIA Nemotron",
+          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "规划、推理、数学和复杂问题拆解",
+          "speed_tier_zh": "快",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
+          },
+          "free_availability": "verified_free"
+        },
+        {
+          "id": "nemotron-3-nano-omni",
+          "upstream_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "codex_alias": "ofr-nv-nemotron-3-nano-omni",
+          "name": "nemotron-3-nano-omni",
+          "context_window": 131072,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "available",
+          "capability_score": 100,
+          "family_zh": "NVIDIA Nemotron",
+          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "快",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
+          },
+          "free_availability": "verified_free"
+        },
+        {
+          "id": "qwen4-35b",
+          "upstream_id": "qwen/qwen4-35b-a3b",
+          "codex_alias": "ofr-nv-qwen4-35b",
+          "name": "qwen4-35b",
+          "context_window": 1048576,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "available",
+          "capability_score": 100,
+          "family_zh": "阿里 Qwen",
+          "description_zh": "阿里 Qwen 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "快",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
+          },
+          "free_availability": "verified_free"
+        },
+        {
+          "id": "glm-5.3-flash",
+          "upstream_id": "z-ai/glm-5.3-flash",
+          "codex_alias": "ofr-nv-glm-5-3-flash",
+          "name": "glm-5.3-flash",
+          "context_window": 131072,
+          "max_tokens": 8192,
+          "reasoning": true,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "unverified",
+          "capability_score": 100,
+          "family_zh": "智谱 GLM",
+          "description_zh": "智谱 GLM 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
+          "speed_tier_zh": "未测",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
+          },
+          "free_availability": "verified_free"
+        },
+        {
+          "id": "laguna-xs-2.1",
+          "upstream_id": "poolside/laguna-xs-2.1",
+          "codex_alias": "ofr-nv-laguna-xs-2-1",
+          "name": "laguna-xs-2.1",
+          "context_window": 131072,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "tool_calling": true,
+          "input_modalities": [
+            "text"
+          ],
+          "availability": "available",
+          "capability_score": 80,
+          "family_zh": "Poolside Laguna",
+          "description_zh": "Poolside Laguna 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
+          "recommended_for_zh": "函数调用、自动化流程和轻量代码任务",
+          "speed_tier_zh": "快",
+          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
+          "free_tier": {
+            "type": "trial",
+            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
+            "verified_at": "2026-12-26T00:00:00Z",
+            "expires_at": "2027-03-26T00:00:00Z",
+            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
+            "status": "verified"
+          },
+          "free_availability": "verified_free"
+        }
+      ],
+      "profile": {
+        "zh_name": "NVIDIA NIM",
+        "organization": "NVIDIA",
+        "region": "美国",
+        "background_zh": "NVIDIA 提供的模型推理微服务与托管 API 体系，覆盖多家模型厂商并针对 NVIDIA 加速栈优化。",
+        "strengths_zh": [
+          "模型覆盖广",
+          "GPU 优化推理",
+          "企业部署生态"
+        ],
+        "cautions_zh": "开发者试用额度和模型访问权限可能随账户、地区及许可变化。",
+        "official_url": "https://docs.nvidia.com/nim/",
+        "key_url": "https://build.nvidia.com/",
+        "key_steps_zh": [
+          "注册 NVIDIA 开发者账户并登录 build.nvidia.com",
+          "任选一个模型页面点击 Get API Key",
+          "生成 nvapi- 开头的 API Key"
+        ],
+        "free_quota_zh": "开发者账户提供免费调用额度（按请求数计），用于评估托管 NIM 端点。",
+        "free_tier": {
+          "has_free_tier": true,
+          "requests_per_day": null,
+          "tokens_per_minute": null,
+          "rate_limit_rpm": null,
+          "over_limit_behavior": "unknown",
+          "source": "docs/provider-profiles.json free_quota_zh",
+          "source_note_zh": "开发者账户提供按请求数计的免费调用额度；超限行为未在文档中明确。数值字段暂未收录公开可验证的确切数字，留空不编造；以各官方文档/控制台为准。",
+          "updated_at": "2026-10-18",
+          "confidence": "estimated"
+        }
+      },
+      "free_tier": {
+        "type": "unknown",
+        "status": "unknown"
+      }
+    },
+    {
       "id": "openrouter",
       "name": "Openrouter",
       "prefix": "or",
       "api": "https://openrouter.ai/api/v1",
       "availability": "available",
-      "reason": "Cloudflare 服务器已验证 1/7 个模型可用",
-      "latency_ms": 824,
-      "checked_at": "2026-12-26T07:45:02.382Z",
+      "reason": "Cloudflare 服务器已验证 4/7 个模型可用",
+      "latency_ms": 210,
+      "checked_at": "2026-12-29T04:30:01.639Z",
       "model_count": 7,
       "models": [
         {
@@ -331,12 +553,12 @@
           "input_modalities": [
             "text"
           ],
-          "availability": "unverified",
+          "availability": "available",
           "capability_score": 100,
           "family_zh": "NVIDIA Nemotron",
           "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 1,000,000 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
+          "speed_tier_zh": "快",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
             "type": "recurring_quota",
@@ -361,12 +583,12 @@
           "input_modalities": [
             "text"
           ],
-          "availability": "unverified",
+          "availability": "available",
           "capability_score": 100,
           "family_zh": "NVIDIA Nemotron",
           "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 1,000,000 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
+          "speed_tier_zh": "快",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
             "type": "recurring_quota",
@@ -451,12 +673,12 @@
           "input_modalities": [
             "text"
           ],
-          "availability": "unverified",
+          "availability": "available",
           "capability_score": 100,
           "family_zh": "Recursive Flint",
           "description_zh": "Recursive Flint 系列文本模型；声明上下文 262,144 tokens，最大输出 8,192 tokens。",
           "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
+          "speed_tier_zh": "快",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
             "type": "recurring_quota",
@@ -568,236 +790,14 @@
       }
     },
     {
-      "id": "nvidia-nim",
-      "name": "Nvidia Nim",
-      "prefix": "nv",
-      "api": "https://integrate.api.nvidia.com/v1",
-      "availability": "unverified",
-      "reason": "服务器探测返回 HTTP 410",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:02.382Z",
-      "model_count": 6,
-      "models": [
-        {
-          "id": "nemotron-3.5-super-vl",
-          "upstream_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-          "codex_alias": "ofr-nv-nemotron-3-5-super-vl",
-          "name": "nemotron-3.5-super-vl",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": true,
-          "tool_calling": true,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 100,
-          "family_zh": "NVIDIA Nemotron",
-          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "trial",
-            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
-            "verified_at": "2026-12-26T00:00:00Z",
-            "expires_at": "2027-03-26T00:00:00Z",
-            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
-            "status": "verified"
-          },
-          "free_availability": "verified_free"
-        },
-        {
-          "id": "nemotron-3.5-lightning",
-          "upstream_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
-          "codex_alias": "ofr-nv-nemotron-3-5-lightning",
-          "name": "nemotron-3.5-lightning",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": true,
-          "tool_calling": false,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 75,
-          "family_zh": "NVIDIA Nemotron",
-          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "规划、推理、数学和复杂问题拆解",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "trial",
-            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
-            "verified_at": "2026-12-26T00:00:00Z",
-            "expires_at": "2027-03-26T00:00:00Z",
-            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
-            "status": "verified"
-          },
-          "free_availability": "verified_free"
-        },
-        {
-          "id": "nemotron-3-nano-omni",
-          "upstream_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-          "codex_alias": "ofr-nv-nemotron-3-nano-omni",
-          "name": "nemotron-3-nano-omni",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": true,
-          "tool_calling": true,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 100,
-          "family_zh": "NVIDIA Nemotron",
-          "description_zh": "NVIDIA Nemotron 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "trial",
-            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
-            "verified_at": "2026-12-26T00:00:00Z",
-            "expires_at": "2027-03-26T00:00:00Z",
-            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
-            "status": "verified"
-          },
-          "free_availability": "verified_free"
-        },
-        {
-          "id": "qwen4-35b",
-          "upstream_id": "qwen/qwen4-35b-a3b",
-          "codex_alias": "ofr-nv-qwen4-35b",
-          "name": "qwen4-35b",
-          "context_window": 1048576,
-          "max_tokens": 8192,
-          "reasoning": true,
-          "tool_calling": true,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 100,
-          "family_zh": "阿里 Qwen",
-          "description_zh": "阿里 Qwen 系列文本模型；声明上下文 1,048,576 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "trial",
-            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
-            "verified_at": "2026-12-26T00:00:00Z",
-            "expires_at": "2027-03-26T00:00:00Z",
-            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
-            "status": "verified"
-          },
-          "free_availability": "verified_free"
-        },
-        {
-          "id": "glm-5.3-flash",
-          "upstream_id": "z-ai/glm-5.3-flash",
-          "codex_alias": "ofr-nv-glm-5-3-flash",
-          "name": "glm-5.3-flash",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": true,
-          "tool_calling": true,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 100,
-          "family_zh": "智谱 GLM",
-          "description_zh": "智谱 GLM 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "trial",
-            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
-            "verified_at": "2026-12-26T00:00:00Z",
-            "expires_at": "2027-03-26T00:00:00Z",
-            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
-            "status": "verified"
-          },
-          "free_availability": "verified_free"
-        },
-        {
-          "id": "laguna-xs-2.1",
-          "upstream_id": "poolside/laguna-xs-2.1",
-          "codex_alias": "ofr-nv-laguna-xs-2-1",
-          "name": "laguna-xs-2.1",
-          "context_window": 131072,
-          "max_tokens": 8192,
-          "reasoning": false,
-          "tool_calling": true,
-          "input_modalities": [
-            "text"
-          ],
-          "availability": "unverified",
-          "capability_score": 80,
-          "family_zh": "Poolside Laguna",
-          "description_zh": "Poolside Laguna 系列文本模型；声明上下文 131,072 tokens，最大输出 8,192 tokens。",
-          "recommended_for_zh": "函数调用、自动化流程和轻量代码任务",
-          "speed_tier_zh": "未测",
-          "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
-          "free_tier": {
-            "type": "trial",
-            "evidence_url": "https://docs.api.nvidia.com/nim/docs/product",
-            "verified_at": "2026-12-26T00:00:00Z",
-            "expires_at": "2027-03-26T00:00:00Z",
-            "terms_warning_zh": "NVIDIA 开发者计划成员可免费用于原型、研究、开发和测试，不得用于生产",
-            "status": "verified"
-          },
-          "free_availability": "verified_free"
-        }
-      ],
-      "profile": {
-        "zh_name": "NVIDIA NIM",
-        "organization": "NVIDIA",
-        "region": "美国",
-        "background_zh": "NVIDIA 提供的模型推理微服务与托管 API 体系，覆盖多家模型厂商并针对 NVIDIA 加速栈优化。",
-        "strengths_zh": [
-          "模型覆盖广",
-          "GPU 优化推理",
-          "企业部署生态"
-        ],
-        "cautions_zh": "开发者试用额度和模型访问权限可能随账户、地区及许可变化。",
-        "official_url": "https://docs.nvidia.com/nim/",
-        "key_url": "https://build.nvidia.com/",
-        "key_steps_zh": [
-          "注册 NVIDIA 开发者账户并登录 build.nvidia.com",
-          "任选一个模型页面点击 Get API Key",
-          "生成 nvapi- 开头的 API Key"
-        ],
-        "free_quota_zh": "开发者账户提供免费调用额度（按请求数计），用于评估托管 NIM 端点。",
-        "free_tier": {
-          "has_free_tier": true,
-          "requests_per_day": null,
-          "tokens_per_minute": null,
-          "rate_limit_rpm": null,
-          "over_limit_behavior": "unknown",
-          "source": "docs/provider-profiles.json free_quota_zh",
-          "source_note_zh": "开发者账户提供按请求数计的免费调用额度；超限行为未在文档中明确。数值字段暂未收录公开可验证的确切数字，留空不编造；以各官方文档/控制台为准。",
-          "updated_at": "2026-10-18",
-          "confidence": "estimated"
-        }
-      },
-      "free_tier": {
-        "type": "unknown",
-        "status": "unknown"
-      }
-    },
-    {
       "id": "sensenova",
       "name": "Sensenova",
       "prefix": "nova",
       "api": "https://token.sensenova.cn/v1",
-      "availability": "unverified",
-      "reason": "No recent smoke-test evidence",
-      "latency_ms": null,
-      "checked_at": "2026-12-26T07:45:02.382Z",
+      "availability": "available",
+      "reason": "Cloudflare 服务器已验证 1/1 个模型可用",
+      "latency_ms": 1449,
+      "checked_at": "2026-12-29T04:30:01.639Z",
       "model_count": 1,
       "models": [
         {
@@ -812,12 +812,12 @@
           "input_modalities": [
             "text"
           ],
-          "availability": "unverified",
+          "availability": "available",
           "capability_score": 100,
           "family_zh": "通用大语言模型",
           "description_zh": "通用大语言模型 系列文本模型；声明上下文 1,048,576 tokens，最大输出 16,384 tokens。",
           "recommended_for_zh": "复杂编码、Agent 工具链和多步分析",
-          "speed_tier_zh": "未测",
+          "speed_tier_zh": "快",
           "benchmark_note_zh": "暂无统一独立质量基准；功能指数不代表智力排名。",
           "free_tier": {
             "type": "trial",
