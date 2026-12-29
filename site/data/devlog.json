@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T15:31:21.235Z",
+  "updated_at": "2026-12-29T05:36:06.492Z",
   "project": "模力自由港 / open-free-router",
   "repository": "https://github.com/zhanglunet/open-free-router",
   "entries": [
+    {
+      "id": "2026-12-29-gemini-3-6-flash-探测改为约每-4-小时一次",
+      "date": "2026-12-29",
+      "type": "improvement",
+      "version": "开发更新",
+      "title": "Gemini 3.6 Flash 探测改为约每 4 小时一次",
+      "summary": "它的免费层每天只有 20 次请求，状态页原来每天要探测约 48 次，超过了额度。现在每天约 6 次，两次探测之间沿用上一次的结果。",
+      "items": [
+        "其他模型仍约每 30 分钟探测一次",
+        "状态页上，鼠标停在这个模型上会显示探测间隔和上次探测时间",
+        "超过约 4 小时 45 分钟没有新结果，就改回未验证"
+      ]
+    },
     {
       "id": "2026-12-28-v0-5-0-npm-升级真正生效-换模型更快",
       "date": "2026-12-28",
