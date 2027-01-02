@@ -1,182 +1,182 @@
 {
-  "as_of": "2026-12-29T04:30:01.639Z",
+  "as_of": "2027-01-02T11:30:01.849Z",
   "method": "Cloudflare 服务器端最小请求探测快照，经公开只读接口 /api/status 取回；不保留任何凭据。仅 available 原样通过，其余一律降级为 unverified，避免把一次采样的限流或未覆盖当成提供商故障发布。",
   "model_evidence": {
-    "covered": 21,
+    "covered": 20,
     "total": 21
   },
   "providers": {
     "google-ai-studio": {
       "availability": "available",
-      "latency_ms": 648,
+      "latency_ms": 311,
       "reason": "Cloudflare 服务器已验证 3/4 个模型可用"
     },
     "groq": {
       "availability": "available",
-      "latency_ms": 150,
+      "latency_ms": 110,
       "reason": "Cloudflare 服务器已验证 3/3 个模型可用"
-    },
-    "openrouter": {
-      "availability": "available",
-      "latency_ms": 210,
-      "reason": "Cloudflare 服务器已验证 4/7 个模型可用"
     },
     "nvidia-nim": {
       "availability": "available",
-      "latency_ms": 245,
+      "latency_ms": 216,
       "reason": "Cloudflare 服务器已验证 5/6 个模型可用"
+    },
+    "openrouter": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "reason": "提供商对服务器探测请求限流"
     },
     "sensenova": {
       "availability": "available",
-      "latency_ms": 1449,
+      "latency_ms": 1308,
       "reason": "Cloudflare 服务器已验证 1/1 个模型可用"
     }
   },
   "models": {
     "google-ai-studio/gemini-2.5-flash": {
       "availability": "available",
-      "latency_ms": 835,
-      "checked_at": "2026-12-29T04:30:01.639Z",
+      "latency_ms": 311,
+      "checked_at": "2027-01-02T11:30:01.849Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     },
     "google-ai-studio/gemini-3.6-flash": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "2026-12-29T04:15:02.315Z",
-      "status": "http_429",
-      "reason": "服务器探测账户在该提供商没有可用额度，未能取得该模型的证据"
+      "checked_at": "",
+      "status": "no_recent_evidence",
+      "reason": "本次快照未覆盖该模型"
     },
     "google-ai-studio/gemini-3.5-flash-lite": {
       "availability": "available",
-      "latency_ms": 648,
-      "checked_at": "2026-12-29T04:30:01.639Z",
+      "latency_ms": 637,
+      "checked_at": "2027-01-02T11:30:01.849Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     },
     "google-ai-studio/gemini-3.1-flash-lite": {
       "availability": "available",
-      "latency_ms": 1636,
-      "checked_at": "2026-12-29T04:15:02.315Z",
+      "latency_ms": 333,
+      "checked_at": "2027-01-02T11:15:01.819Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     },
     "groq/gpt-oss-20b": {
       "availability": "available",
-      "latency_ms": 243,
-      "checked_at": "2026-12-29T04:30:01.639Z",
+      "latency_ms": 148,
+      "checked_at": "2027-01-02T11:30:01.849Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     },
     "groq/gpt-oss-120b": {
       "availability": "available",
-      "latency_ms": 150,
-      "checked_at": "2026-12-29T04:15:02.315Z",
+      "latency_ms": 110,
+      "checked_at": "2027-01-02T11:15:01.819Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     },
     "groq/qwen3.8-27b": {
       "availability": "available",
-      "latency_ms": 349,
-      "checked_at": "2026-12-29T04:30:01.639Z",
+      "latency_ms": 143,
+      "checked_at": "2027-01-02T11:30:01.849Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
-    },
-    "openrouter/nemotron-3.5-super-vl:free": {
-      "availability": "available",
-      "latency_ms": 583,
-      "checked_at": "2026-12-29T04:15:02.315Z",
-      "status": "http_200",
-      "reason": "Cloudflare 服务器最小请求实测成功"
-    },
-    "openrouter/nemotron-3.5-lightning:free": {
-      "availability": "available",
-      "latency_ms": 579,
-      "checked_at": "2026-12-29T04:30:01.639Z",
-      "status": "http_200",
-      "reason": "Cloudflare 服务器最小请求实测成功"
-    },
-    "openrouter/intellect-4:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-29T04:15:02.315Z",
-      "status": "http_429",
-      "reason": "提供商对服务器探测请求限流"
-    },
-    "openrouter/nemotron-3-nano-r:free": {
-      "availability": "available",
-      "latency_ms": 210,
-      "checked_at": "2026-12-29T04:30:02.474Z",
-      "status": "http_200",
-      "reason": "Cloudflare 服务器最小请求实测成功"
-    },
-    "openrouter/flint-v1.1:free": {
-      "availability": "available",
-      "latency_ms": 772,
-      "checked_at": "2026-12-29T04:15:03.951Z",
-      "status": "http_200",
-      "reason": "Cloudflare 服务器最小请求实测成功"
-    },
-    "openrouter/gemma-4-26b:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-29T04:30:02.474Z",
-      "status": "http_429",
-      "reason": "提供商对服务器探测请求限流"
-    },
-    "openrouter/gemma-4-31b:free": {
-      "availability": "unverified",
-      "latency_ms": null,
-      "checked_at": "2026-12-29T04:15:03.951Z",
-      "status": "http_429",
-      "reason": "提供商对服务器探测请求限流"
     },
     "nvidia-nim/nemotron-3.5-super-vl": {
       "availability": "available",
-      "latency_ms": 412,
-      "checked_at": "2026-12-29T04:30:02.474Z",
+      "latency_ms": 425,
+      "checked_at": "2027-01-02T11:15:01.819Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     },
     "nvidia-nim/nemotron-3.5-lightning": {
       "availability": "available",
-      "latency_ms": 416,
-      "checked_at": "2026-12-29T04:15:03.951Z",
+      "latency_ms": 348,
+      "checked_at": "2027-01-02T11:30:01.849Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     },
     "nvidia-nim/nemotron-3-nano-omni": {
       "availability": "available",
-      "latency_ms": 245,
-      "checked_at": "2026-12-29T04:30:02.474Z",
+      "latency_ms": 216,
+      "checked_at": "2027-01-02T11:15:01.819Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     },
     "nvidia-nim/qwen4-35b": {
       "availability": "available",
-      "latency_ms": 477,
-      "checked_at": "2026-12-29T04:15:03.951Z",
+      "latency_ms": 573,
+      "checked_at": "2027-01-02T11:30:02.486Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     },
     "nvidia-nim/glm-5.3-flash": {
       "availability": "unverified",
       "latency_ms": null,
-      "checked_at": "2026-12-29T04:30:02.474Z",
+      "checked_at": "2027-01-02T11:15:13.916Z",
       "status": "timeout",
-      "reason": "Cloudflare 服务器在 12 秒预算内未收到响应"
+      "reason": "Cloudflare 服务器在 45 秒预算内未收到响应"
     },
     "nvidia-nim/laguna-xs-2.1": {
       "availability": "available",
-      "latency_ms": 357,
-      "checked_at": "2026-12-29T04:15:03.951Z",
+      "latency_ms": 259,
+      "checked_at": "2027-01-02T11:30:02.486Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     },
+    "openrouter/nemotron-3.5-super-vl:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2027-01-02T11:15:13.819Z",
+      "status": "http_429",
+      "reason": "提供商对服务器探测请求限流"
+    },
+    "openrouter/nemotron-3.5-lightning:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2027-01-02T11:30:02.486Z",
+      "status": "http_429",
+      "reason": "提供商对服务器探测请求限流"
+    },
+    "openrouter/intellect-4:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2027-01-02T11:15:13.819Z",
+      "status": "http_429",
+      "reason": "提供商对服务器探测请求限流"
+    },
+    "openrouter/nemotron-3-nano-r:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2027-01-02T11:30:02.486Z",
+      "status": "http_429",
+      "reason": "提供商对服务器探测请求限流"
+    },
+    "openrouter/flint-v1.1:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2027-01-02T11:15:13.819Z",
+      "status": "http_429",
+      "reason": "提供商对服务器探测请求限流"
+    },
+    "openrouter/gemma-4-26b:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2027-01-02T11:30:02.486Z",
+      "status": "http_429",
+      "reason": "提供商对服务器探测请求限流"
+    },
+    "openrouter/gemma-4-31b:free": {
+      "availability": "unverified",
+      "latency_ms": null,
+      "checked_at": "2027-01-02T11:15:13.819Z",
+      "status": "http_429",
+      "reason": "提供商对服务器探测请求限流"
+    },
     "sensenova/sensenova-6.9-flash": {
       "availability": "available",
-      "latency_ms": 1449,
-      "checked_at": "2026-12-29T04:30:14.474Z",
+      "latency_ms": 1308,
+      "checked_at": "2027-01-02T11:30:03.059Z",
       "status": "http_200",
       "reason": "Cloudflare 服务器最小请求实测成功"
     }
